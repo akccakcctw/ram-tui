@@ -1,0 +1,95 @@
+# ram-tui
+
+在終端機看 RAM 被誰吃掉、哪些可以放掉，並當場處理。只支援 macOS。
+
+```
+ram-tui
+```
+
+## 安裝
+
+```
+brew install akccakcctw/tap/ram-tui
+```
+
+需要 Node.js 22 以上（Homebrew 會一起裝）。
+
+從原始碼跑：`npm install` 後把 `bin` 加進 PATH，例如 `export PATH="/path/to/ram-tui/bin:$PATH"`。
+
+## 畫面
+
+- **可以釋放的**（最上面）：閒置超過 3 天的 Claude session、上層已經不在的孤兒行程、沒人存取的 colima。黃色 `?` 的只是提醒（例如 whisper-server：工具不知道你有沒有在開會）。
+- **變化量**：每一列旁邊標出跟基準相比長了（紅 ↑）或少了（綠 ↓）多少，基準之後才出現的標「新」。基準是打開時那一次，按 `r` 換成當下；標頭的 `11:15 → 11:20:19` 就是「基準 → 這次量測」。畫面每 10 秒自動刷新，確認框、對話或說明畫面開著時暫停。
+- **依 app 分組**：用量是 top 的 footprint（含壓縮與 swap），不是 RSS。Claude Code 依 session 分組，每個 session 顯示它的對話標題，子行程（MCP、背景 session、MCP 開的瀏覽器）算在 session 身上。小於 100 MB 的分組併進「其他」。
+
+| 鍵 | 動作 |
+|---|---|
+| j k / ↓ ↑ | 上下移動 |
+| l h | 展開／收合；在子列上按 h 回到上層並收合 |
+| gg / G | 跳到第一列／最後一列 |
+| Ctrl-d / Ctrl-u | 往下／往上半頁 |
+| PgUp PgDn | 一次移動 10 列 |
+| enter | 展開／收合分組或 session |
+| l／enter、h（在「… 另外 N 個」上） | 行程超過 15 個時沒列出的收成這一列；l／enter 多列一批（由大到小），h 收回 |
+| x | 結束選中的那一列（整棵行程樹）。先列出會結束哪些，按 `y` 才送 SIGTERM；超過 10 個行程或 1 GB 要按大寫 `Y` |
+| s | 看 Claude session 最後幾則對話，判斷能不能關 |
+| c | `colima stop`（同樣要按 `y`） |
+| r | 刷新：重新量一次，並把變化量的基準換成這一次 |
+| ? | 說明：每個鍵與畫面各部分的意思，任意鍵返回 |
+| q | 離開 |
+
+`x` 不會碰：別的使用者的行程、ram-tui 自己和它的上層（例如你在某個 Claude session 裡開它，那個 session 不會被結束）。送之前會再確認一次 pid 還是同一個執行檔。
+
+## 給 AI agent／腳本
+
+帶參數時不開畫面，結果以 JSON 印到 stdout。完整說明見 `ram-tui --help`。
+
+```
+ram-tui snapshot                  # 總量、可釋放清單（含 id）、各分組與 Claude session
+ram-tui kill <pid|id>...          # 只印會結束哪些
+ram-tui kill <pid|id>... --yes    # 送 SIGTERM；超過 10 個行程或 1 GB 還要 --force
+ram-tui transcript <pid>          # session 最後幾則對話
+ram-tui colima-stop --yes
+```
+
+保護規則跟 `x` 一樣。結束碼：0 成功、1 執行失敗、2 參數錯誤或找不到目標、3 少了 `--yes`／`--force`。
+
+## 設定
+
+在 `~/.config/ram-tui/config.json` 寫要改的欄位就好，沒寫的用預設值。路徑也可以用 `RAM_TUI_CONFIG` 指定（或跟著 `XDG_CONFIG_HOME`）。
+
+```json
+{
+  "idleSessionDays": 2,
+  "colimaIdleHours": 12,
+  "colimaAccessContainer": "nginx",
+  "orphanMatch": ["(^|/)deno$"],
+  "orphanIgnore": ["my-daemon\\.js"],
+  "appRules": [{ "name": "Postgres", "match": "(^|/)postgres$" }]
+}
+```
+
+- 數字：`idleSessionDays`、`colimaIdleHours`、`bigKillProcs`、`bigKillMb`、`refreshSeconds`、`deltaMinMb`、`orphanMinMb`、`minGroupMb`、`maxProcsPerGroup`、`transcriptMessages`、`titleTailBytes`。
+- regex 用字串寫。`orphanMatch`、`orphanIgnore` 加在預設規則之後；`appRules` 加在預設規則之前（先中先贏）。
+- `colimaAccessContainer`：哪個 container 的 nginx access log 代表 colima 有人在用；沒有符合的 container 就不判定 colima。
+- 寫錯（拼錯欄位、型別不對、regex 不合法）會說出是哪個欄位並以結束碼 2 離開，不會默默用預設值。
+
+預設值與每個欄位的說明在 `src/config.ts`。
+
+## 改它
+
+- 新的偵測規則：`src/detect/` 加一個檔，然後加進 `src/detect/index.ts`。
+- 畫面：`src/ui/App.tsx`、`src/ui/rows.ts`。
+- 非互動指令與 `--help`：`src/agent.ts`。
+- 碰到機器的地方（top、ps、kill、colima、讀對話紀錄）：`src/system.ts`。
+
+從原始碼跑（`bin/ram-tui`）改完存檔就生效，不需要 build。
+
+```
+npm test          # vitest
+npm run typecheck
+npm run build     # 打包成單一檔 dist/ram-tui.js，只需要 node
+npm run release   # 打出 dist/ram-tui-<版本>.tar.gz 並印出 sha256，給 Homebrew formula 用
+```
+
+Homebrew formula 範本在 `packaging/homebrew/ram-tui.rb`。
