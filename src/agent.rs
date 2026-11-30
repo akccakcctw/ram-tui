@@ -21,6 +21,7 @@ pub fn help(config: &Config) -> String {
   ram-tui transcript <pid>         Claude session 最後幾則對話（JSON）；pid 是 session 裡任一行程
   ram-tui colima-stop --yes        colima stop
   ram-tui --help                   這個說明
+  ram-tui --version                版本
 
 給 AI agent
   除了不帶參數的互動畫面，其他指令都不開畫面，結果以 JSON 印到 stdout，錯誤印到 stderr。
@@ -99,6 +100,9 @@ pub fn run_agent(argv: &[String], sys: &dyn System, config: &Config) -> Outcome 
 
     if has("--help") || has("-h") || cmd == Some("help") {
         return Outcome { stdout: help(config), ..out };
+    }
+    if has("--version") || has("-V") {
+        return Outcome { stdout: format!("ram-tui {}\n", env!("CARGO_PKG_VERSION")), ..out };
     }
     // 拼錯的 --yes 不能悄悄變成只印計畫：只看結束碼的 agent 會以為已經送了。
     let allowed: &[&str] = match cmd {

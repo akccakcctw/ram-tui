@@ -128,3 +128,14 @@ fn yes_sends() {
     assert_eq!(code, 0);
     assert!(calls.contains(&"terminate"));
 }
+
+#[test]
+fn version_flag() {
+    let g = golden("agent.json");
+    let sys = fake(&g, &Value::Null);
+    for flag in ["--version", "-V"] {
+        let out = run_agent(&[flag.to_string()], &sys, &Config::default());
+        assert_eq!((out.code, out.stdout.as_str(), out.stderr.as_str()), (0, concat!("ram-tui ", env!("CARGO_PKG_VERSION"), "\n"), ""));
+    }
+    assert!(sys.calls.lock().unwrap().is_empty(), "--version 不該量測或送訊號");
+}
