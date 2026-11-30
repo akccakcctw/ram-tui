@@ -1,0 +1,717 @@
+    1     0     0 23-00:13:01 ??       /sbin/launchd
+  333     1     0 23-00:10:51 ??       /usr/libexec/logd
+  335     1     0 23-00:10:51 ??       /usr/libexec/UserEventAgent
+  341     1     0 23-00:10:51 ??       /usr/sbin/systemstats
+  346     1     0 23-00:10:51 ??       /System/Library/CoreServices/powerd.bundle/powerd
+  347     1     0 23-00:10:51 ??       /usr/libexec/IOMFB_bics_daemon
+  355     1   306 23-00:10:51 ??       /System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd_system
+  357     1     0 23-00:10:51 ??       /usr/libexec/watchdogd
+  361     1     0 23-00:10:51 ??       /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+  363     1     0 23-00:10:51 ??       /usr/libexec/kernelmanagerd
+  364     1     0 23-00:10:51 ??       /usr/libexec/diskarbitrationd
+  369     1     0 23-00:10:51 ??       /usr/sbin/syslogd
+  372     1     0 23-00:10:51 ??       /usr/libexec/thermalmonitord
+  373     1     0 23-00:10:51 ??       /usr/libexec/opendirectoryd
+  375     1     0 23-00:10:51 ??       /System/Library/PrivateFrameworks/ApplePushService.framework/apsd
+  376     1     0 23-00:10:51 ??       /System/Library/CoreServices/launchservicesd
+  377     1   266 23-00:10:51 ??       /usr/libexec/timed
+  379     1     0 23-00:10:51 ??       /usr/sbin/securityd
+  382     1   205 23-00:10:51 ??       /usr/libexec/locationd
+  383     1     0 23-00:10:51 ??       /usr/libexec/nesessionmanager
+  385     1     0 23-00:10:51 ??       autofsd
+  386     1     0 23-00:10:51 ??       /usr/libexec/dasd
+  388     1   241 23-00:10:51 ??       /usr/sbin/distnoted
+  392     1     0 23-00:10:51 ??       /System/Library/CoreServices/logind
+  393     1     0 23-00:10:51 ??       /System/Library/PrivateFrameworks/GenerationalStorage.framework/Versions/A/Support/revisiond
+  394     1     0 23-00:10:51 ??       /usr/sbin/KernelEventAgent
+  397     1     0 23-00:10:51 ??       /usr/sbin/bluetoothd
+  398     1     0 23-00:10:51 ??       /usr/sbin/notifyd
+  400     1     0 23-00:10:51 ??       /usr/libexec/corebrightnessd
+  401     1     0 23-00:10:51 ??       /usr/libexec/AirPlayXPCHelper
+  402     1     0 23-00:10:51 ??       /System/Library/Frameworks/CoreMediaIO.framework/Versions/A/Resources/com.apple.cmio.registerassistantservice
+  408     1     0 23-00:10:50 ??       /usr/sbin/cfprefsd
+  409     1     0 23-00:10:50 ??       /usr/libexec/runningboardd
+  411     1     0 23-00:10:50 ??       /System/Library/PrivateFrameworks/CoreDuetContext.framework/Resources/contextstored
+  412     1     0 23-00:10:50 ??       /System/Library/CoreServices/coreservicesd
+  413     1     0 23-00:10:50 ??       /usr/libexec/lsd
+  414     1     0 23-00:10:50 ??       /usr/libexec/airportd
+  415     1   263 23-00:10:50 ??       /System/Library/PrivateFrameworks/CoreAnalytics.framework/Support/analyticsd
+  417     1   202 23-00:10:50 ??       /usr/sbin/coreaudiod
+  420     1     0 23-00:10:50 ??       /usr/libexec/eligibilityd
+  433     1     0 23-00:10:50 ??       /usr/sbin/distnoted
+  435     1    88 23-00:10:50 ??       /usr/sbin/distnoted
+  438     1   202 23-00:10:50 ??       /usr/sbin/distnoted
+  448     1     0 23-00:10:50 ??       /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/authd.xpc/Contents/MacOS/authd
+  457     1    65 23-00:10:49 ??       /usr/sbin/mDNSResponder
+  458     1     0 23-00:10:49 ??       /usr/libexec/audioclocksyncd
+  460     1    24 23-00:10:49 ??       /usr/libexec/symptomsd
+  483     1     0 23-00:10:49 ??       /usr/sbin/mDNSResponderHelper
+  493     1   205 23-00:10:49 ??       /usr/sbin/distnoted
+  496     1   242 23-00:10:49 ??       /usr/libexec/nsurlsessiond
+  498     1     0 23-00:10:49 ??       /usr/libexec/apfsd
+  513     1     0 23-00:10:49 ??       /usr/libexec/ApplicationFirewall/socketfilterfw
+  514     1   262 23-00:10:49 ??       /usr/sbin/distnoted
+  526     1   200 23-00:10:49 ??       /System/Library/CoreServices/Software Update.app/Contents/Resources/softwareupdated
+  529     1   301 23-00:10:49 ??       /usr/libexec/modelmanagerd
+  534     1   200 23-00:10:49 ??       /usr/sbin/distnoted
+  542     1     0 23-00:10:49 ??       /Library/Application Support/org.pqrs/Karabiner-DriverKit-VirtualHIDDevice/Applications/Karabiner-VirtualHIDDevice-Daemon.app/Contents/MacOS/Karabiner-VirtualHIDDevice-Daemon
+  543     1     0 23-00:10:49 ??       /Library/Application Support/org.pqrs/Karabiner-Elements/Karabiner-Core-Service.app/Contents/MacOS/Karabiner-Core-Service
+  544     1   262 23-00:10:49 ??       /usr/sbin/appleh13camerad
+  546     1   262 23-00:10:49 ??       /usr/libexec/cameracaptured
+  548     1   262 23-00:10:49 ??       /System/Library/Frameworks/CoreMediaIO.framework/Versions/A/Resources/UVCAssistant.systemextension/Contents/MacOS/UVCAssistant
+  555     1     0 23-00:10:49 ??       /usr/local/bin/SupportHelper
+  557     1     0 23-00:10:49 ??       /Library/PrivilegedHelperTools/com.crystalidea.macsfancontrol.smcwrite
+  559     1    55 23-00:10:49 ??       /System/Library/CoreServices/appleeventsd
+  567     1     0 23-00:10:48 ??       /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+  571     1     0 23-00:10:48 ??       /System/Library/CoreServices/Software Update.app/Contents/Resources/suhelperd
+  572     1   242 23-00:10:48 ??       /usr/sbin/distnoted
+  575     1     0 23-00:10:48 ??       /usr/libexec/searchpartyd
+  584     1   270 23-00:10:48 ??       /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN
+  590     1   270 23-00:10:48 ??       /System/Library/DriverExtensions/com.apple.DriverKit-IOUserDockChannelSerial.dext/com.apple.DriverKit-IOUserDockChannelSerial
+  591     1   270 23-00:10:48 ??       /System/Library/DriverExtensions/com.apple.AppleUserHIDDrivers.dext/com.apple.AppleUserHIDDrivers
+  593     1   270 23-00:10:47 ??       /Library/SystemExtensions/E7CB8B1C-D20C-4225-BD88-8D1B2E6BC09B/org.pqrs.Karabiner-DriverKit-VirtualHIDDevice.dext/org.pqrs.Karabiner-DriverKit-VirtualHIDDevice
+  596     1    89 23-00:10:47 ??       /usr/sbin/distnoted
+  630     1   278 23-00:10:47 ??       /usr/sbin/distnoted
+  662     1     0 23-00:10:46 ??       /System/Library/Frameworks/LocalAuthentication.framework/Support/coreauthd
+  699     1   501 23-00:10:45 ??       /usr/sbin/distnoted
+  730   341     0 23-00:10:44 ??       /usr/sbin/systemstats
+  731     1     0 23-00:10:44 ??       /usr/libexec/wifianalyticsd
+  744     1   501 23-00:10:44 ??       /usr/libexec/lsd
+  759     1    55 23-00:10:44 ??       /usr/sbin/distnoted
+  786     1     0 23-00:10:43 ??       /opt/homebrew/bin/cloudflared
+  787     1     0 23-00:10:43 ??       /usr/sbin/filecoordinationd
+  798     1     0 23-00:10:43 ??       automountd
+  808     1     0 23-00:10:43 ??       /System/Library/PrivateFrameworks/WirelessDiagnostics.framework/Support/awdd
+  813     1   259 23-00:10:43 ??       /System/Library/Frameworks/CryptoTokenKit.framework/ctkd
+  833     1   441 23-00:10:43 ??       /usr/libexec/rosetta/oahd
+  909     1     0 23-00:10:41 ??       /usr/libexec/gamepolicyd
+ 1539 44225   501    22:13:58 ??       claude bg-pty-host
+ 1545     1   501 23-00:10:36 ??       ssh-agent
+ 1546     1   501 23-00:10:36 ??       ssh-agent
+ 1650     1   260 23-00:10:35 ??       /usr/sbin/distnoted
+ 1653     1   247 23-00:10:35 ??       /usr/sbin/distnoted
+ 1677     1   501 23-00:10:33 ??       /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdbulkimport
+ 1896     1     0 23-00:10:28 ??       /System/Library/CoreServices/sharedfilelistd
+ 1897     1   270 23-00:10:27 ??       /System/Library/DriverExtensions/IOUserBluetoothSerialDriver.dext/IOUserBluetoothSerialDriver
+ 1999     1     0 23-00:10:17 ??       /System/Library/CoreServices/CrashReporterSupportHelper
+ 2120 44225   501    22:13:31 ??       claude bg-pty-host
+ 2131  2120   501    22:13:30 ??       claude bg-spare
+ 2829     1   222 02-22:54:46 ??       /usr/sbin/netbiosd
+ 2895     1     0 23-00:08:56 ??       /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/CVMServer
+ 3139     1   277 23-00:08:47 ??       /usr/sbin/distnoted
+ 3142  2958   501    22:13:01 ??       /Users/me/.local/share/mise/installs/node/22.12.0/bin/node
+ 3173     1   501 23-00:08:43 ??       /Users/me/.local/bin/herdr
+ 3542     1     0    12:33:09 ??       /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect
+ 3544     1     0    12:33:09 ??       /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+ 3571     1   501    12:33:05 ??       /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect
+ 3572     1   501    12:33:05 ??       /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+ 3960     1    33 09-09:26:13 ??       /System/Library/PrivateFrameworks/AppStoreDaemon.framework/Support/appstored
+ 4181     1     0 02-19:37:45 ??       /System/Library/CoreServices/TimeMachine/backupd
+ 5483     1   501 20-17:39:15 ??       /Library/Input Methods/Squirrel.app/Contents/MacOS/Squirrel
+ 7388     1   501    18:14:42 ??       /System/Library/PrivateFrameworks/AssistantServices.framework/Versions/A/Support/assistantd
+ 7799     1   294 23-00:06:34 ??       /usr/libexec/audiomxd
+ 8267     1     0    06:19:17 ??       /usr/libexec/dirhelper
+ 9610     1   501    12:10:00 ??       /usr/libexec/proactiveeventtrackerd
+ 9617     1   501    12:10:00 ??       /System/Library/Frameworks/CryptoTokenKit.framework/ctkd
+ 9618     1   501    12:10:00 ??       /System/Library/PrivateFrameworks/CloudServices.framework/Helpers/com.apple.sbd
+ 9625     1   247    12:09:59 ??       /System/Library/PrivateFrameworks/GameControllerFoundation.framework/Versions/A/XPCServices/GameControllerConfigService.xpc/Contents/MacOS/GameControllerConfigService
+ 9626     1   200    12:09:59 ??       /System/Library/PrivateFrameworks/MobileSoftwareUpdate.framework/Support/softwareupdated
+ 9627     1     0    12:09:59 ??       /System/Library/PrivateFrameworks/MobileSoftwareUpdate.framework/Versions/A/XPCServices/com.apple.MobileSoftwareUpdate.CleanupPreparePathService.xpc/Contents/MacOS/com.apple.MobileSoftwareUpdate.CleanupPreparePathService
+ 9638     1   501    12:09:57 ??       /System/Library/PrivateFrameworks/IASUtilities.framework/Versions/A/Resources/installerauthagent
+ 9639     1   200    12:09:57 ??       /usr/libexec/NRDUpdated
+ 9641     1     0    12:09:56 ??       /private/var/db/com.apple.xpc.roleaccountd.staging/exec/16777234.101146200.xpc/Contents/MacOS/com.apple.NRD.UpdateBrainService
+ 9642     1     0    12:09:56 ??       /usr/libexec/xpcroleaccountd
+ 9654     1   200    12:09:54 ??       /System/Library/PrivateFrameworks/UIFoundation.framework/Versions/A/XPCServices/nsattributedstringagent.xpc/Contents/MacOS/nsattributedstringagent
+ 9655     1   200    12:09:54 ??       /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/XPCServices/com.apple.hiservices-xpcservice.xpc/Contents/MacOS/com.apple.hiservices-xpcservice
+ 9658     1   200    12:09:54 ??       /System/Library/Frameworks/MediaAccessibility.framework/Versions/A/XPCServices/com.apple.accessibility.mediaaccessibilityd.xpc/Contents/MacOS/com.apple.accessibility.mediaaccessibilityd
+10599     1     0 23-00:04:25 ??       /System/Library/CoreServices/SubmitDiagInfo
+11949     1   501    12:02:15 ??       /usr/libexec/transparencyd
+11951     1     0    22:02:38 ??       /usr/libexec/mobileassetd
+11954     1   501    12:02:15 ??       /System/Library/PrivateFrameworks/ProtectedCloudStorage.framework/Helpers/ProtectedCloudKeySyncing
+12072     1   501    22:02:13 ??       /System/Library/PrivateFrameworks/CoreDuetContext.framework/Resources/ContextStoreAgent
+12195     1   501    22:01:50 ??       /usr/libexec/duetexpertd
+12212     1   501    22:01:48 ??       /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+12272 63013   501    23:29:55 ??       /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+12378     1   501    23:29:55 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/156.0.8078.80/Helpers/chrome_crashpad_handler
+12481 12272   501    23:29:55 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/156.0.8078.80/Helpers/Google Chrome Helper (GPU).app/Contents/MacOS/Google Chrome Helper (GPU)
+12482 12272   501    23:29:55 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/156.0.8078.80/Helpers/Google Chrome Helper.app/Contents/MacOS/Google Chrome Helper
+12483 12272   501    23:29:54 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/156.0.8078.80/Helpers/Google Chrome Helper.app/Contents/MacOS/Google Chrome Helper
+13028 12272   501    23:29:48 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/156.0.8078.80/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)
+14191     1   501    21:56:30 ??       /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd
+14204     1   501 05-16:54:09 ??       /Users/me/.local/share/claude/ClaudeCode.app/Contents/MacOS/claude
+15613 15600   501 05-16:54:01 ??       /Users/me/.local/share/mise/installs/node/22.12.0/bin/node
+16260     1   501 13-23:05:54 ??       /System/Library/CoreServices/UserNotificationCenter.app/Contents/MacOS/UserNotificationCenter
+16796     1   501    05:49:44 ??       /System/Library/PrivateFrameworks/TextToSpeechVoiceBankingSupport.framework/Support/voicebankingd
+16798     1   501    05:49:44 ??       /System/Library/CoreServices/EscrowSecurityAlert.app/Contents/MacOS/EscrowSecurityAlert
+17838     1     0    05:45:44 ??       /System/Library/PrivateFrameworks/AppStoreDaemon.framework/Versions/A/XPCServices/com.apple.AppStoreDaemon.StorePrivilegedTaskService.xpc/Contents/MacOS/com.apple.AppStoreDaemon.StorePrivilegedTaskService
+18329 18054   501 01-18:44:50 ??       /Users/me/.local/share/mise/installs/node/24.12.0/bin/node
+21817     1   501 15-16:23:48 ??       /usr/bin/ssh-agent
+22025     1   501 20-17:32:57 ??       /System/Cryptexes/App/usr/libexec/PasswordBreachAgent
+22076     1   501 20-05:43:47 ??       /System/Library/PrivateFrameworks/IMDPersistence.framework/IMAutomaticHistoryDeletionAgent.app/Contents/MacOS/IMAutomaticHistoryDeletionAgent
+22125     1   501 03-09:54:33 ??       /usr/libexec/searchpartyuseragent
+23463     1   501 20-17:32:42 ??       /usr/libexec/seserviced
+23478     1   501 05-16:13:04 ??       /Users/me/.local/share/claude/ClaudeCode.app/Contents/MacOS/claude
+23987     1     0    11:17:14 ??       /System/Library/PrivateFrameworks/CoreKDL.framework/Support/corekdld
+24988     1   501    11:13:11 ??       /System/Library/PrivateFrameworks/AppStoreDaemon.framework/Support/appstoreagent
+24992     1   274    11:13:10 ??       /System/Library/PrivateFrameworks/InstallCoordination.framework/Support/installcoordinationd
+24993     1     0    11:13:10 ??       /System/Library/PrivateFrameworks/AppStoreDaemon.framework/Versions/A/XPCServices/com.apple.AppStoreDaemon.StorePrivilegedODRService.xpc/Contents/MacOS/com.apple.AppStoreDaemon.StorePrivilegedODRService
+26256 25731   501 05-16:13:01 ??       /Users/me/.local/share/mise/installs/node/22.12.0/bin/node
+26669     1   501    15:54:40 ??       /System/Library/Frameworks/CoreTelephony.framework/Support/CommCenter
+27045     1   501    21:50:01 ??       /System/Library/Services/AppleSpell.service/Contents/MacOS/AppleSpell
+27695     1   501 20-17:30:50 ??       /System/Library/PrivateFrameworks/AuthKit.framework/Versions/A/Support/akd
+28466     1     0 14-21:52:04 ??       /System/Library/PrivateFrameworks/DiskImages.framework/Resources/hdiejectd
+28471     1     0 14-21:52:04 ??       /System/Library/PrivateFrameworks/DiskImages.framework/Resources/diskimages-helper
+29158 85958   501 06-04:51:44 ??       /Users/me/.codex/packages/app-server-daemon/releases/0.166.0-aarch64-apple-darwin/bin/codex
+30001     1     0    20:30:40 ??       /usr/libexec/PerfPowerServices
+30410     1   501    17:46:26 ??       /System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod
+30421     1   501    17:46:24 ??       /System/Applications/Weather.app/Contents/PlugIns/WeatherWidget.appex/Contents/MacOS/WeatherWidget
+30422     1   501    17:46:24 ??       /System/Applications/Stocks.app/Contents/PlugIns/StocksWidget.appex/Contents/MacOS/StocksWidget
+30423     1   501    17:46:24 ??       /System/Applications/Home.app/Contents/PlugIns/HomeEnergyWidgetsExtension.appex/Contents/MacOS/HomeEnergyWidgetsExtension
+30427     1   501    17:46:24 ??       /System/Applications/FindMy.app/Contents/PlugIns/FindMyWidgetItems.appex/Contents/MacOS/FindMyWidgetItems
+30432     1   501    17:46:24 ??       /System/Applications/FindMy.app/Contents/PlugIns/FindMyWidgetPeople.appex/Contents/MacOS/FindMyWidgetPeople
+30440     1   501    17:46:23 ??       /System/Applications/Calendar.app/Contents/PlugIns/CalendarWidgetExtension.appex/Contents/MacOS/CalendarWidgetExtension
+30446     1   501    17:46:23 ??       /System/Applications/Clock.app/Contents/PlugIns/WorldClockWidget.appex/Contents/MacOS/WorldClockWidget
+30460     1   501    17:46:23 ??       /System/Library/CoreServices/Screen Time.app/Contents/PlugIns/ScreenTimeWidgetExtension.appex/Contents/MacOS/ScreenTimeWidgetExtension
+30521     1   501    17:46:19 ??       /System/Applications/Podcasts.app/Contents/PlugIns/PodcastsWidget.appex/Contents/MacOS/PodcastsWidget
+30523     1   501    17:46:19 ??       /System/Applications/Photos.app/Contents/PlugIns/PhotosReliveWidget.appex/Contents/MacOS/PhotosReliveWidget
+30526     1   501    20:28:38 ??       /System/Library/CoreServices/Keychain Circle Notification.app/Contents/MacOS/Keychain Circle Notification
+30527     1   501    17:46:19 ??       /usr/libexec/swcd
+30530     1   501    17:46:19 ??       /System/Applications/Shortcuts.app/Contents/PlugIns/ShortcutsWidgetExtension.appex/Contents/MacOS/ShortcutsWidgetExtension
+30535     1   501    17:46:18 ??       /System/Library/CoreServices/PeopleViewService.app/Contents/PlugIns/PeopleWidget_macOSExtension.appex/Contents/MacOS/PeopleWidget_macOSExtension
+30538     1   501    17:46:18 ??       /System/Applications/Tips.app/Contents/PlugIns/TipsWidgetExtension.appex/Contents/MacOS/TipsWidgetExtension
+30540     1   501    17:46:18 ??       /System/Applications/Home.app/Contents/PlugIns/HomeWidget.appex/Contents/MacOS/HomeWidget
+30542     1   501    17:46:18 ??       /System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app/Contents/Extensions/SafariWidgetExtension.appex/Contents/MacOS/SafariWidgetExtension
+30545     1   501    17:46:18 ??       /System/Applications/Reminders.app/Contents/PlugIns/RemindersWidgetExtension.appex/Contents/MacOS/RemindersWidgetExtension
+30548     1   501    17:46:17 ??       /System/Applications/Notes.app/Contents/PlugIns/com.apple.Notes.WidgetExtension.appex/Contents/MacOS/com.apple.Notes.WidgetExtension
+30554     1   501    17:46:16 ??       /System/Library/CoreServices/Batteries.app/Contents/PlugIns/BatteriesAvocadoWidgetExtension.appex/Contents/MacOS/BatteriesAvocadoWidgetExtension
+31106     1     0    17:45:53 ??       /usr/libexec/biometrickitd
+31393     1   501 20-17:29:26 ??       /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/managedcorespotlightd
+31408     1   501 20-17:29:25 ??       /Applications/Snipaste.app/Contents/MacOS/Snipaste
+31518     1   501    04:58:34 ??       /System/Library/PrivateFrameworks/DeviceCheckInternal.framework/devicecheckd
+32118     1   501 19-17:46:41 ??       /System/Library/PrivateFrameworks/KerberosHelper/Helpers/DiskUnmountWatcher
+32492     1   501 04-22:12:56 ??       /System/Library/PrivateFrameworks/PassKitCore.framework/passd
+32565     1   501    20:25:32 ??       /System/Library/CoreServices/TextInputSwitcher.app/Contents/MacOS/TextInputSwitcher
+32642 32400   501 05-18:14:54 ??       /Users/me/.local/share/mise/installs/node/22.12.0/bin/node
+33487 33472   501 08-23:02:26 ??       /Users/me/.local/share/mise/installs/node/22.12.0/bin/node
+33520     1   501 13-14:37:59 ??       /System/Library/CoreServices/UIKitSystem.app/Contents/MacOS/UIKitSystem
+33627 33466   501 05-23:48:48 ??       /Users/me/.local/share/mise/installs/node/22.12.0/bin/node
+34006     1   501    20:24:21 ??       /System/Library/CoreServices/CoreLocationAgent.app/Contents/MacOS/CoreLocationAgent
+34632     1     0 02-11:25:14 ??       /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync
+35354     1   501    20:21:58 ??       /usr/libexec/routined
+35371     1     0    20:21:57 ??       /usr/libexec/wifip2pd
+35772     1   265 22-23:26:48 ??       /System/Library/PrivateFrameworks/CoreFP.framework/Versions/A/fairplayd
+35904     1     0    15:45:18 ??       /System/Library/CoreServices/osanalyticshelper
+35907     1   501    15:45:18 ??       /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd
+35910     1   501    15:45:18 ??       /System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/XPCServices/com.apple.geod.xpc/Contents/MacOS/com.apple.geod
+35912     1   265    15:45:18 ??       /System/Library/PrivateFrameworks/CoreADI.framework/adid
+35913     1   501    15:45:18 ??       /System/Library/PrivateFrameworks/MapsSync.framework/mapssyncd
+35915     1   262    15:45:18 ??       /System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/XPCServices/com.apple.geod.xpc/Contents/MacOS/com.apple.geod
+35916     1   205    15:45:18 ??       /System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/XPCServices/com.apple.geod.xpc/Contents/MacOS/com.apple.geod
+35921     1   205    15:45:18 ??       /usr/libexec/trustd
+35925     1   205    15:45:17 ??       /usr/libexec/containermanagerd
+35989     1   501    15:45:02 ??       /System/Library/PrivateFrameworks/SafariSafeBrowsing.framework/com.apple.Safari.SafeBrowsing.Service
+35990     1     0    15:45:02 ??       /usr/libexec/ospredictiond
+35991     1   501    15:45:01 ??       /usr/libexec/triald
+36008     1   501    15:44:58 ??       /usr/libexec/feedbackd
+36146     1   501    15:44:55 ??       /System/iOSSupport/System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.Networking.xpc/Contents/MacOS/com.apple.WebKit.Networking
+36147     1   501    15:44:55 ??       /System/iOSSupport/System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
+36148     1   501    15:44:55 ??       /System/Library/Frameworks/MediaAccessibility.framework/Versions/A/XPCServices/com.apple.accessibility.mediaaccessibilityd.xpc/Contents/MacOS/com.apple.accessibility.mediaaccessibilityd
+36152     1   501    15:44:55 ??       /System/iOSSupport/System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU
+36164     1   247    15:44:52 ??       /usr/libexec/gamecontrollerd
+36165     1   501    15:44:52 ??       /usr/libexec/gamecontrolleragentd
+36208     1   501    15:44:44 ??       /System/Library/PrivateFrameworks/GenerativeExperiencesRuntime.framework/Versions/A/generativeexperiencesd
+36224     1   501    15:44:39 ??       /usr/libexec/replayd
+36225     1   501    15:44:39 ??       /System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/ModelCatalogAgent
+36227     1   501    15:44:39 ??       /usr/libexec/siriknowledged
+36234     1     0    15:44:39 ??       /usr/libexec/aned
+36237     1   501    15:44:38 ??       /System/Library/PrivateFrameworks/CoreCDP.framework/Versions/A/Resources/cdpd
+36238     1   501    15:44:38 ??       /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/TrustedPeersHelper.xpc/Contents/MacOS/TrustedPeersHelper
+36239     1   501    15:44:38 ??       /System/Library/PrivateFrameworks/AssetCacheServices.framework/Versions/A/XPCServices/AssetCacheLocatorService.xpc/Contents/MacOS/AssetCacheLocatorService
+36241     1   501    15:44:37 ??       /System/Library/PrivateFrameworks/CloudTelemetry.framework/Versions/A/XPCServices/CloudTelemetryService.xpc/Contents/MacOS/CloudTelemetryService
+36251     1     0    15:44:35 ??       /usr/libexec/countryd
+36255     1   501    15:44:34 ??       /System/Library/PrivateFrameworks/EmailDaemon.framework/Versions/A/maild
+36257     1   501    15:44:34 ??       /System/Library/PrivateFrameworks/SyncedDefaults.framework/Support/syncdefaultsd
+36258     1     0    15:44:34 ??       /usr/libexec/usermanagerd
+36281     1     0    15:44:28 ??       /usr/libexec/amfid
+36288     1   501 20-17:26:28 ??       /System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged
+36319     1    33 21-00:15:18 ??       /usr/sbin/distnoted
+36330     1     0    15:44:17 ??       /usr/libexec/online-auth-agent
+36332     1     0    15:44:17 ??       /System/Library/PrivateFrameworks/TVIdleServices.framework/idleassetsd
+36363     1     0    15:44:10 ??       /System/Library/PrivateFrameworks/PackageKit.framework/Resources/installd
+36373     1     0    15:44:08 ??       /System/Library/CoreServices/ReportCrash
+36375     1     0    15:44:07 ??       /System/Library/PrivateFrameworks/CoreSymbolication.framework/coresymbolicationd
+36377     1     0    15:44:07 ??       /usr/libexec/sandboxd
+36379     1     0    15:44:07 ??       /System/Library/PrivateFrameworks/PackageKit.framework/Versions/A/XPCServices/package_script_service.xpc/Contents/MacOS/package_script_service
+36380     1     0    15:44:06 ??       /usr/libexec/logd_helper
+36382     1     0    15:44:06 ??       /System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XprotectService.xpc/Contents/MacOS/XprotectService
+36396     1   296    15:44:06 ??       /usr/libexec/aneuserd
+36413     1    89    15:44:06 ??       /usr/libexec/trustd
+36418     1   501    15:44:06 ??       /System/Library/PrivateFrameworks/iCloudDriveCore.framework/Versions/A/Support/bird
+36419     1   501    15:44:06 ??       /System/Library/PrivateFrameworks/VoiceShortcuts.framework/Versions/A/Support/siriactionsd
+36420     1   501    15:44:06 ??       /usr/libexec/MTLAssetUpgraderD
+36421     1   501 05-20:21:14 ??       /System/Applications/TextEdit.app/Contents/MacOS/TextEdit
+36422     1   501    15:44:06 ??       /usr/libexec/networkserviceproxy
+36423     1   501    15:44:06 ??       /usr/libexec/dmd
+36424     1   501    15:44:06 ??       /System/Library/Frameworks/MediaExtension.framework/Versions/A/Helpers/MENotificationAgent
+36425     1   501    15:44:05 ??       /System/Library/PrivateFrameworks/OnDeviceStorage.framework/Support/amsondevicestoraged
+36426     1   501    15:44:05 ??       /System/Library/PrivateFrameworks/MobileTimer.framework/Executables/mobiletimerd
+36428     1   501    15:44:05 ??       /System/Library/Frameworks/ManagedSettings.framework/Versions/A/ManagedSettingsAgent
+36431     1     0    15:44:05 ??       /usr/libexec/trustdFileHelper
+36437     1   501    15:44:05 ??       /System/Library/PrivateFrameworks/iCloudDriveService.framework/XPCServices/ContainerMetadataExtractor.xpc/Contents/MacOS/ContainerMetadataExtractor
+36438     1   501    15:44:05 ??       /usr/libexec/swtransparencyd
+36442     1   501    15:44:05 ??       /System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged
+36443     1   501    15:44:05 ??       /System/Library/PrivateFrameworks/CloudTelemetry.framework/Versions/A/XPCServices/CloudTelemetryService.xpc/Contents/MacOS/CloudTelemetryService
+36448     1   501    15:44:05 ??       /System/Library/PrivateFrameworks/CacheDelete.framework/deleted
+36449     1   501    15:44:05 ??       /usr/libexec/pkd
+36450     1     0    15:44:05 ??       /System/Library/PrivateFrameworks/CacheDelete.framework/deleted_helper
+36452     1   501    15:44:05 ??       /System/Library/PrivateFrameworks/CascadeSets.framework/Versions/A/XPCServices/SetStoreUpdateService.xpc/Contents/MacOS/SetStoreUpdateService
+36456     1   501    15:44:04 ??       /System/Library/PrivateFrameworks/AppleMediaServices.framework/Resources/amsaccountsd
+36457     1     0    15:44:04 ??       /System/Library/PrivateFrameworks/CloudTelemetry.framework/Versions/A/XPCServices/CloudTelemetryService.xpc/Contents/MacOS/CloudTelemetryService
+36458     1     0    15:44:04 ??       /System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XProtectBridgeService.xpc/Contents/MacOS/XProtectBridgeService
+36459     1   235    15:44:04 ??       /usr/libexec/AssetCache/AssetCache
+36460     1   501    15:44:04 ??       /System/Library/PrivateFrameworks/GeoServices.framework/geodMachServiceBridge
+36462     1     0    15:44:04 ??       /System/Library/PrivateFrameworks/PackageKit.framework/Resources/system_installd
+36463     1     0    15:44:04 ??       /System/Library/CoreServices/TimeMachine/backupd-helper
+36464     1   501    15:44:04 ??       /System/Library/Frameworks/QuickLookThumbnailing.framework/Support/com.apple.quicklook.ThumbnailsAgent
+36465     1     0    15:44:04 ??       /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd
+36467     1     0    15:44:04 ??       /usr/libexec/storagekitd
+36470     1   501    15:44:04 ??       /usr/libexec/secinitd
+36471     1   501    15:44:04 ??       /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/XPCServices/csnameddatad.xpc/Contents/MacOS/csnameddatad
+36475     1   501    15:44:04 ??       /System/Library/PrivateFrameworks/AppleMediaServicesUI.framework/amsengagementd
+36489     1     0    15:44:03 ??       /usr/libexec/containermanagerd_system
+36497     1   501    15:44:03 ??       /System/Library/Frameworks/NetFS.framework/Versions/A/XPCServices/PlugInLibraryService.xpc/Contents/MacOS/PlugInLibraryService
+36502     1   277    15:44:02 ??       /System/Library/PrivateFrameworks/RemoteManagement.framework/remotemanagementd
+36511     1     0    15:44:02 ??       /usr/libexec/securityd_system
+36513     1   277    15:44:02 ??       /System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/BackgroundTaskManagementSubscriber.xpc/Contents/MacOS/BackgroundTaskManagementSubscriber
+36520     1   277    15:44:00 ??       /System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/DiskManagementSubscriber.xpc/Contents/MacOS/DiskManagementSubscriber
+36534     1   501    15:43:59 ??       /System/Library/PrivateFrameworks/AppPredictionFoundation.framework/Versions/A/XPCServices/AppPredictionIntentsHelperService.xpc/Contents/MacOS/AppPredictionIntentsHelperService
+36537     1     0    15:43:59 ??       /usr/libexec/coreduetd
+36538     1     0    15:43:59 ??       /usr/libexec/triald_system
+36550     1   501    15:43:55 ??       /System/Library/PrivateFrameworks/AXAssetLoader.framework/Support/axassetsd
+36551     1   501    15:43:55 ??       /System/Library/CoreServices/pbs
+36552     1   501    15:43:55 ??       /System/Library/Frameworks/ExtensionFoundation.framework/Versions/A/XPCServices/extensionkitservice.xpc/Contents/MacOS/extensionkitservice
+36553     1   501    15:43:55 ??       /System/Library/ExtensionKit/Extensions/PackageThumbnailExtension.appex/Contents/MacOS/PackageThumbnailExtension
+36554     1   501    15:43:55 ??       /System/Library/Frameworks/AudioToolbox.framework/AudioComponentRegistrar
+36616     1     0    15:43:51 ??       /usr/libexec/secinitd
+36617     1   501    15:43:51 ??       /System/Library/PrivateFrameworks/DoNotDisturbServer.framework/Support/donotdisturbd
+36618     1   501    15:43:51 ??       /usr/libexec/findmylocateagent
+36620     1   501    15:43:51 ??       /System/Library/Frameworks/Contacts.framework/Support/contactsd
+36750     1   501    15:43:24 ??       /System/Library/CoreServices/iconservicesagent
+36751     1   240    15:43:24 ??       /System/Library/CoreServices/iconservicesd
+36874     1   501    15:42:55 ??       /System/Library/Frameworks/ExtensionFoundation.framework/Versions/A/XPCServices/extensionkitservice.xpc/Contents/MacOS/extensionkitservice
+36875     1     0    15:42:54 ??       /usr/libexec/rtcreportingd
+37078     1   501    15:42:05 ??       /System/Library/PrivateFrameworks/IntelligencePlatformCompute.framework/Versions/A/XPCServices/IntelligencePlatformComputeService.xpc/Contents/MacOS/IntelligencePlatformComputeService
+37665     1   501    20:17:56 ??       /System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Support/BackgroundTaskManagementAgent.app/Contents/MacOS/BackgroundTaskManagementAgent
+37752     1     0    15:39:21 ??       /usr/libexec/findmybeaconingd
+37918     1     0    15:39:05 ??       /usr/libexec/findmydeviced
+37919     1   501    15:39:05 ??       /usr/libexec/findmydevice-user-agent
+37920     1     0    15:39:05 ??       /usr/libexec/mobileactivationd
+38060     1   501    10:25:57 ??       /usr/libexec/metrickitd
+38130     1   501    15:38:23 ??       /System/Library/PrivateFrameworks/ScreenTimeCore.framework/Versions/A/ScreenTimeAgent
+38355     1   261       12:59 ??       /usr/libexec/hidd
+38471     1     0       12:38 ??       /System/Library/CryptoTokenKit/com.apple.ifdreader.slotd/Contents/MacOS/com.apple.ifdreader
+38472     1     0       12:38 ??       /usr/libexec/usbd
+38837     1     0    15:35:36 ??       /usr/libexec/sysmond
+39071     1   501       10:49 ??       /System/Library/PrivateFrameworks/CloudTelemetry.framework/Versions/A/XPCServices/CloudTelemetryService.xpc/Contents/MacOS/CloudTelemetryService
+39074     1   501       10:49 ??       /System/Library/PrivateFrameworks/CloudTelemetry.framework/Versions/A/XPCServices/CloudTelemetryService.xpc/Contents/MacOS/CloudTelemetryService
+39300     1   501       10:32 ??       /System/Library/Frameworks/FinanceKit.framework/financed
+39316     1   501       10:27 ??       /System/Library/PrivateFrameworks/ContinuousDialogManagerService.framework/assistant_cdmd
+39317     1   501       10:27 ??       /System/Library/PrivateFrameworks/AssistantServices.framework/Versions/A/XPCServices/media-indexer.xpc/Contents/MacOS/media-indexer
+39318     1   501       10:27 ??       /System/Library/PrivateFrameworks/AMPLibrary.framework/Versions/A/Support/AMPLibraryAgent
+39327     1   501       10:26 ??       /System/Library/PrivateFrameworks/PodcastServices.framework/XPCServices/PodcastContentService.xpc/Contents/MacOS/PodcastContentService
+39328     1   501       10:26 ??       /System/Library/PrivateFrameworks/BookKit.framework/Versions/A/XPCServices/com.apple.BKAgentService.xpc/Contents/MacOS/com.apple.BKAgentService
+39329     1   501       10:26 ??       /System/Library/PrivateFrameworks/AMPLibrary.framework/Versions/A/Support/AMPArtworkAgent
+39405     1     0 03-08:24:27 ??       /usr/libexec/smd
+39668     1     0       09:45 ??       /usr/libexec/sysdiagnosed
+39951     1   501 22-23:15:32 ??       keyboxd
+40591     1   501    15:30:16 ??       /usr/libexec/mlhostd
+41257     1   289    23:12:57 ??       /System/Library/PrivateFrameworks/BiomeStreams.framework/Support/biomed
+41530     1   501 13-11:40:28 ??       /Applications/Outline.app/Contents/MacOS/Outline
+41665     1     0 03-04:50:54 ??       /System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Resources/backgroundtaskmanagementd
+42243     1   501    23:10:39 ??       /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/MacOS/CoreServicesUIAgent
+42863     1   501    20:12:30 ??       /System/Library/PrivateFrameworks/CalendarDaemon.framework/Support/calaccessd
+43188     1   501       06:26 ??       /System/Library/CoreServices/APFSUserAgent
+43233     1     0       06:21 ??       /System/Library/Frameworks/NetFS.framework/Versions/A/XPCServices/PlugInLibraryService.xpc/Contents/MacOS/PlugInLibraryService
+43533     1   501       06:03 ??       /System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService
+43534     1   501       06:03 ??       /System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService
+43774     1   501 03-00:19:00 ??       /usr/libexec/tipsd
+43840     1   501    20:08:48 ??       /usr/libexec/linkd
+43947     1   501       05:42 ??       /System/Library/PrivateFrameworks/Categories.framework/Versions/A/XPCServices/CategoriesService.xpc/Contents/MacOS/CategoriesService
+44225 32800   501 01-01:53:40 ??       /Users/me/.local/bin/claude
+45845     1   501       04:30 ??       /Applications/Slack.app/Contents/MacOS/Slack
+46038     1   501       04:26 ??       /Applications/Slack.app/Contents/Frameworks/Electron Framework.framework/Helpers/chrome_crashpad_handler
+46041 45845   501       04:26 ??       /Applications/Slack.app/Contents/Frameworks/Slack Helper.app/Contents/MacOS/Slack Helper
+46042 45845   501       04:26 ??       /Applications/Slack.app/Contents/Frameworks/Slack Helper.app/Contents/MacOS/Slack Helper
+46052 45845   501       04:26 ??       /Applications/Slack.app/Contents/Frameworks/Slack Helper (Renderer).app/Contents/MacOS/Slack Helper (Renderer)
+46072 45845   501       04:25 ??       /Applications/Slack.app/Contents/Frameworks/Slack Helper.app/Contents/MacOS/Slack Helper
+46073 45845   501       04:25 ??       /Applications/Slack.app/Contents/Frameworks/Slack Helper.app/Contents/MacOS/Slack Helper
+46280     1   501       04:17 ??       /System/Library/PrivateFrameworks/SiriTTSService.framework/Versions/A/XPCServices/com.apple.SiriTTSService.TrialProxy.xpc/Contents/MacOS/com.apple.SiriTTSService.TrialProxy
+46626     1     0    09:54:22 ??       aslmanager
+46866     1   501       04:08 ??       /System/Library/Frameworks/CoreGraphics.framework/Versions/A/XPCServices/CGPDFService.xpc/Contents/MacOS/CGPDFService
+46889     1   501       04:01 ??       /System/Library/ExtensionKit/Extensions/TextThumbnailExtension.appex/Contents/MacOS/TextThumbnailExtension
+47538     1     0    15:26:31 ??       /System/Library/Frameworks/AudioToolbox.framework/AudioComponentRegistrar
+48052     1     0    15:26:25 ??       /usr/libexec/audioanalyticsd
+48117     1     0    15:26:11 ??       /System/Library/PrivateFrameworks/AppleCredentialManager.framework/AppleCredentialManagerDaemon
+48118     1   501    15:26:11 ??       /System/Library/PrivateFrameworks/CoreFollowUp.framework/Versions/A/Support/followupd
+48120     1   501    15:26:11 ??       /usr/libexec/milod
+48122     1   501    15:26:11 ??       /System/Library/PrivateFrameworks/IntlPreferences.framework/Support/localizationswitcherd
+48123     1   501    15:26:11 ??       /usr/libexec/appleaccountd
+48124     1   501    15:26:11 ??       /System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService
+48125     1   501    15:26:11 ??       /usr/libexec/inputanalyticsd
+48182     1     0    15:26:04 ??       /System/Library/CoreServices/liquiddetectiond.app/liquiddetectiond
+48206     1   501    15:25:59 ??       /usr/libexec/keychainsharingmessagingd
+48221     1     0    15:25:58 ??       /usr/libexec/colorsync.displayservices
+48222     1     0    15:25:58 ??       /System/Library/Frameworks/ColorSync.framework/Versions/A/XPCServices/com.apple.ColorSyncXPCAgent.xpc/Contents/MacOS/com.apple.ColorSyncXPCAgent
+48223     1     0    15:25:58 ??       /usr/libexec/colorsyncd
+48245     1   501    15:25:56 ??       /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd
+48248     1   501    15:25:56 ??       /System/Library/Frameworks/ColorSync.framework/Support/colorsync.useragent
+48249     1   501    15:25:56 ??       /System/Library/Frameworks/ColorSync.framework/Versions/A/XPCServices/com.apple.ColorSyncXPCAgent.xpc/Contents/MacOS/com.apple.ColorSyncXPCAgent
+48289     1     0    15:25:47 ??       /usr/libexec/powerexperienced
+48295     1   501    15:25:44 ??       /System/Library/PrivateFrameworks/ReplicatorCore.framework/Support/replicatord
+48345     1   501    15:25:35 ??       /System/Library/PrivateFrameworks/UsageTracking.framework/Versions/A/UsageTrackingAgent
+48413     1   501    19:55:00 ??       /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/XPCServices/com.apple.hiservices-xpcservice.xpc/Contents/MacOS/com.apple.hiservices-xpcservice
+48415     1   501    19:55:00 ??       /usr/libexec/proactived
+48417     1   501    19:55:00 ??       /System/Cryptexes/App/usr/libexec/AuthenticationServicesAgent
+48433     1     0    15:25:17 ??       /usr/libexec/PowerUIAgent
+48449     1   501    15:25:14 ??       /usr/libexec/dprivacyd
+48450     1     0    15:25:14 ??       /usr/libexec/symptomsd-diag
+48451     1   277    15:25:14 ??       /usr/sbin/cfprefsd
+48452     1   501    15:25:14 ??       /System/Library/PrivateFrameworks/PhotoLibraryServices.framework/Versions/A/Support/photolibraryd
+48453     1   278    15:25:14 ??       /usr/sbin/cfprefsd
+48454     1    33    15:25:14 ??       /usr/sbin/cfprefsd
+48455     1    92    15:25:14 ??       /usr/sbin/cfprefsd
+48456     1   501    15:25:14 ??       /System/Library/CoreServices/ScopedBookmarkAgent
+48457     1   501    15:25:14 ??       /System/Library/Frameworks/ExtensionFoundation.framework/Versions/A/XPCServices/extensionkitservice.xpc/Contents/MacOS/extensionkitservice
+48459     1     0    15:25:14 ??       /System/Library/PrivateFrameworks/CloudTelemetry.framework/Versions/A/XPCServices/CloudTelemetryService.xpc/Contents/MacOS/CloudTelemetryService
+48479     1   200    15:25:13 ??       /usr/sbin/cfprefsd
+48481     1   242    15:25:13 ??       /usr/sbin/cfprefsd
+48482     1   260    15:25:13 ??       /usr/sbin/cfprefsd
+48483     1   262    15:25:13 ??       /usr/sbin/cfprefsd
+48484     1   205    15:25:13 ??       /usr/sbin/cfprefsd
+48487     1   296    15:25:13 ??       /usr/sbin/cfprefsd
+48490     1     0    15:25:12 ??       /usr/libexec/mmaintenanced
+48492     1   501    15:25:12 ??       /System/Library/PrivateFrameworks/PhotoAnalysis.framework/Versions/A/Support/photoanalysisd
+48519     1   501 19-22:51:37 ??       /System/Library/CoreServices/PowerChime.app/Contents/MacOS/PowerChime
+48522     1   501    15:25:07 ??       cloudphotod
+48525     1   501    15:25:05 ??       /System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/Versions/A/intelligenceplatformd
+48909     1   262    09:45:13 ??       /usr/libexec/trustd
+49150     1   501    15:23:07 ??       /System/Library/PrivateFrameworks/MediaAnalysisAccess.framework/Versions/A/XPCServices/mediaanalysisd-access.xpc/Contents/MacOS/mediaanalysisd-access
+50388     1   501    15:18:46 ??       /System/Library/PrivateFrameworks/IMDPersistence.framework/XPCServices/IMDPersistenceAgent.xpc/Contents/MacOS/IMDPersistenceAgent
+50498 50340   501       03:04 ??       /Users/me/.local/share/mise/installs/node/22.12.0/bin/node
+50711     1   501    15:17:46 ??       /usr/libexec/keyboardservicesd
+51268     1     0       02:30 ??       /usr/libexec/microstackshot
+51269     1   501       02:30 ??       /System/Library/PrivateFrameworks/Noticeboard.framework/Versions/A/Resources/nbagent.app/Contents/MacOS/nbagent
+51351     1     0       02:30 ??       /System/Library/PrivateFrameworks/Noticeboard.framework/Versions/A/Resources/nbstated
+51511     1     0    15:14:42 ??       /usr/libexec/keybagd
+51985     1   501 20-17:15:41 ??       /usr/libexec/USBAgent
+52656     1   501    19:50:04 ??       /System/Library/PrivateFrameworks/Synapse.framework/Support/contentlinkingd
+52663     1     0    09:32:45 ??       /usr/libexec/dprivacyd
+53316     1   501 15-21:40:29 ??       /System/Library/CoreServices/Dock.app/Contents/XPCServices/com.apple.dock.extra.xpc/Contents/MacOS/com.apple.dock.extra
+53324     1   501 15-21:40:29 ??       /usr/libexec/secd
+53330     1   501 15-21:40:29 ??       /System/Library/PrivateFrameworks/BiomeStreams.framework/Support/BiomeAgent
+53332     1   501 15-21:40:29 ??       /usr/libexec/containermanagerd
+53346     1     0 15-21:40:29 ??       /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+53353     1     0 15-21:40:29 ??       /usr/sbin/WirelessRadioManagerd
+53354     1   501 15-21:40:29 ??       /usr/sbin/cfprefsd
+53769     1   501 02-10:32:01 ??       /System/Library/CoreServices/audioaccessoryd
+55879     1     0 16-17:41:00 ??       /usr/libexec/warmd
+56452     1   501 01-23:37:44 ??       /System/Library/PrivateFrameworks/HomeKitDaemon.framework/Support/homed
+56984     1   501 03-18:48:06 ??       /usr/libexec/nsurlsessiond
+58390 58233   501 03-00:12:22 ??       /Users/me/.local/share/mise/installs/node/22.12.0/bin/node
+58869     1     0 04-08:39:29 ??       /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/com.apple.CodeSigningHelper.xpc/Contents/MacOS/com.apple.CodeSigningHelper
+59961     1   501       00:47 ??       /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+59962     1     0       00:47 ??       /usr/libexec/taskgated-helper
+59966     1   501       00:46 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/chrome_crashpad_handler
+59973 59961   501       00:46 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)
+59974 59961   501       00:46 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)
+59975 59961   501       00:46 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)
+59998 59961   501       00:43 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+59999 59961   501       00:43 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60001 59961   501       00:43 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60002 59961   501       00:43 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60005 59961   501       00:43 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60006 59961   501       00:43 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60007 59961   501       00:43 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60008 59961   501       00:43 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60009 59961   501       00:43 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60010 59961   501       00:43 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60013 59961   501       00:43 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60015 59961   501       00:43 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60017 59961   501       00:43 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60022 59961   501       00:42 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60027 59961   501       00:42 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60029 59961   501       00:42 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60037 59961   501       00:41 ??       /Applications/Claude.app/Contents/Helpers/chrome-native-host
+60048 59961   501       00:40 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60051 59961   501       00:39 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60053 59961   501       00:39 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)
+60054 59961   501       00:39 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)
+60055     1   501       00:39 ??       /System/Library/PrivateFrameworks/SiriTTSService.framework/Versions/A/XPCServices/com.apple.SiriTTSService.TrialProxy.xpc/Contents/MacOS/com.apple.SiriTTSService.TrialProxy
+60064 59961   501       00:39 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60065 59961   501       00:38 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60068 59961   501       00:38 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60069 59961   501       00:38 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60070     1   501       00:37 ??       /System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService
+60072 59961   501       00:37 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60073 59961   501       00:37 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60076 59961   501       00:36 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60079 59961   501       00:36 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60089 59961   501       00:35 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60094 59961   501       00:33 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60110 59961   501       00:31 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60134 59961   501       00:29 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60455 59961   501       00:25 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60536 59961   501       00:24 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60544 59961   501       00:24 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60589 59961   501       00:21 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60608 59961   501       00:20 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60617     1   501       00:20 ??       /System/Library/PrivateFrameworks/NewDeviceOutreach.framework/ndoagent
+60663     1   501       00:17 ??       /System/Library/PrivateFrameworks/BusinessChatService.framework/businessservicesd
+60666     1   501       00:17 ??       /System/Library/PrivateFrameworks/MessagesBlastDoorSupport.framework/Versions/A/XPCServices/MessagesBlastDoorService.xpc/Contents/MacOS/MessagesBlastDoorService
+60675     1   260       00:16 ??       /usr/libexec/nfcd
+60681     1   260       00:16 ??       /System/Library/PrivateFrameworks/NearFieldPrivateServices.framework/Versions/A/XPCServices/NFStorageServer.xpc/Contents/MacOS/NFStorageServer
+60741 59961   501       00:13 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+60757 59961   501       00:12 ??       (Google Chrome He)
+61030     1   501       00:09 ??       /System/Library/PrivateFrameworks/UniversalAccess.framework/Versions/A/Resources/AXVisualSupportAgent.app/Contents/MacOS/AXVisualSupportAgent
+61802     1   296 22-22:02:01 ??       /usr/sbin/distnoted
+62271     1   501       00:04 ??       /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+62766     1   501       00:02 ??       /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+62810 59961   501       00:02 ??       /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+62849     1   501 01-13:07:35 ??       /System/Library/PrivateFrameworks/DataAccess.framework/Support/dataaccessd
+62987 64698   501       00:01 ??       /bin/zsh
+63070     1   501       00:01 ??       sh
+63071 63070   501       00:01 ??       /Users/me/.local/share/mise/installs/node/24.12.0/bin/node
+63078     1   501       00:01 ??       /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+63079     1   501       00:01 ??       /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+63236     1   501       00:01 ??       sh
+63237 63236   501       00:01 ??       /Users/me/.local/share/mise/installs/node/24.12.0/bin/node
+63244     1   501       00:01 ??       /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+63245     1   501       00:01 ??       /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+63286     1   501       00:01 ??       /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+63288 62987     0       00:00 ??       ps
+63302 63012   501 01-16:42:20 ??       /Users/me/.local/share/mise/installs/node/24.12.0/bin/node
+65024     1   501    14:42:06 ??       /usr/libexec/ciphermld
+65028     1   501    14:42:06 ??       /usr/libexec/promotedcontentd
+65033     1   265    14:42:05 ??       /usr/libexec/fairplaydeviceidentityd
+65172     1   501    21:16:08 ??       /System/Library/Frameworks/LocalAuthentication.framework/Support/coreautha.bundle/Contents/MacOS/coreautha
+65856 65657   501 03-00:11:06 ??       /Users/me/.local/share/mise/installs/node/22.12.0/bin/node
+66790     1   501 03-20:17:40 ??       /System/Library/Frameworks/QuickLookUI.framework/Versions/A/PlugIns/QLPreviewGenerationExtension.appex/Contents/MacOS/QLPreviewGenerationExtension
+66904     1   501 01-20:40:57 ??       /System/Library/CoreServices/talagentd
+70990     1   501    16:46:17 ??       /System/Library/PrivateFrameworks/SoftwareUpdate.framework/Resources/SoftwareUpdateNotificationManager.app/Contents/MacOS/SoftwareUpdateNotificationManager
+70991     1   501    16:46:17 ??       /System/Library/PrivateFrameworks/UIFoundation.framework/Versions/A/XPCServices/nsattributedstringagent.xpc/Contents/MacOS/nsattributedstringagent
+71048     1   271 20-19:31:46 ??       /usr/libexec/diskimagesiod
+71058     1     0 22-21:07:57 ??       /Library/SystemExtensions/E3794E1B-C1D3-45D8-892E-38AF17D8AAB0/io.tailscale.ipn.macsys.network-extension.systemextension/Contents/MacOS/io.tailscale.ipn.macsys.network-extension
+71883     1   501    16:43:26 ??       /usr/sbin/BTLEServerAgent
+72314     1   271 20-19:29:04 ??       /usr/libexec/diskimagesiod
+72672     1   501 20-19:28:36 ??       /opt/homebrew/Cellar/python@3.13/3.13.16/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python
+72852     1   501 20-19:28:32 ??       /opt/homebrew/Cellar/python@3.13/3.13.16/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python
+72853     1   501 20-19:28:32 ??       /opt/homebrew/Cellar/python@3.13/3.13.16/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python
+73070     1   501 20-19:28:27 ??       /opt/homebrew/Cellar/python@3.13/3.13.16/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python
+73071     1   501 20-19:28:27 ??       /opt/homebrew/Cellar/python@3.13/3.13.16/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python
+73567     1   501    14:20:47 ??       /usr/libexec/adprivacyd
+74296     1   501 20-22:25:09 ??       gpg-agent
+74297 74296   501 20-22:25:09 ??       scdaemon
+76383     1     0    19:16:14 ??       /System/Library/PrivateFrameworks/SystemStatusServer.framework/Support/systemstatusd
+76467     1   501    02:20:45 ??       /System/Library/PrivateFrameworks/CoreEmbeddedSpeechRecognition.framework/Versions/A/XPCServices/com.apple.siri.embeddedspeech.xpc/Contents/MacOS/com.apple.siri.embeddedspeech
+77266     1   501 01-18:09:03 ??       /System/Library/Frameworks/LocalAuthentication.framework/Support/coreauthd
+77846     1     0    02:15:43 ??       /System/Library/PrivateFrameworks/Categories.framework/Versions/A/XPCServices/CategoriesService.xpc/Contents/MacOS/CategoriesService
+77847     1     0    02:15:43 ??       /System/Library/PrivateFrameworks/ContextKit.framework/Versions/A/XPCServices/ContextService.xpc/Contents/MacOS/ContextService
+77848     1   501    02:15:43 ??       /System/Library/PrivateFrameworks/ContextKit.framework/Versions/A/XPCServices/ContextService.xpc/Contents/MacOS/ContextService
+78632     1     0 19-21:36:20 ??       /usr/sbin/BTLEServer
+80214     1     0    07:57:24 ??       /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/XPCServices/com.apple.hiservices-xpcservice.xpc/Contents/MacOS/com.apple.hiservices-xpcservice
+80217     1     0    07:57:24 ??       /usr/libexec/pkd
+80218     1     0    07:57:24 ??       /System/Library/Frameworks/MediaAccessibility.framework/Versions/A/XPCServices/com.apple.accessibility.mediaaccessibilityd.xpc/Contents/MacOS/com.apple.accessibility.mediaaccessibilityd
+80221     1     0    07:57:24 ??       /usr/libexec/containermanagerd
+80439     1     0    07:57:00 ??       /System/Library/PrivateFrameworks/SystemAdministration.framework/XPCServices/writeconfig.xpc/Contents/MacOS/writeconfig
+80440     1     0    07:57:00 ??       /System/Library/PrivateFrameworks/RecoveryOS.framework/Versions/A/XPCServices/recoveryos_lockout_service.xpc/Contents/MacOS/recoveryos_lockout_service
+80442     1     0    07:56:59 ??       /System/Library/PrivateFrameworks/AssetCacheServicesExtensions.framework/XPCServices/AssetCacheManagerService.xpc/Contents/MacOS/AssetCacheManagerService
+82575     1   501    07:48:45 ??       /System/Library/PrivateFrameworks/SiriTTSService.framework/sirittsd
+84079     1   501    16:18:15 ??       /System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd
+84586     1     0    16:18:03 ??       /usr/libexec/nehelper
+84589     1   501    16:18:03 ??       /usr/libexec/neagent
+85291     1   501    16:15:49 ??       /usr/libexec/knowledge-agent
+85958     1   501 13-10:00:09 ??       /Users/me/.codex/packages/app-server-daemon/releases/0.166.0-aarch64-apple-darwin/bin/codex
+87460     1   501    13:30:23 ??       /System/Library/PrivateFrameworks/PrivateCloudCompute.framework/privatecloudcomputed.app/Contents/MacOS/privatecloudcomputed
+88804     1   501    18:50:17 ??       /System/Library/CoreServices/ControlCenter.app/Contents/XPCServices/ControlCenterHelper.xpc/Contents/MacOS/ControlCenterHelper
+88866     1   501    18:50:03 ??       /System/Library/CoreServices/OSDUIHelper.app/Contents/MacOS/OSDUIHelper
+89650     1   501    13:22:32 ??       /System/Library/PrivateFrameworks/GeoAnalytics.framework/geoanalyticsd
+89986     1   501    13:21:12 ??       /System/Library/PrivateFrameworks/CoreParsec.framework/parsecd
+89987     1   501    13:21:12 ??       /System/Library/PrivateFrameworks/iTunesCloud.framework/Support/itunescloudd
+90383     1   501    01:32:50 ??       /System/Cryptexes/App/System/Library/CoreServices/SafariSupport.bundle/Contents/MacOS/SafariBookmarksSyncAgent
+90384     1   501    01:32:49 ??       /System/Library/PrivateFrameworks/SocialLayer.framework/sociallayerd.app/Contents/MacOS/sociallayerd
+90404     1   501    01:32:47 ??       /System/Cryptexes/App/usr/libexec/SafariLaunchAgent
+90805     1     0    13:18:31 ??       /System/Library/PrivateFrameworks/PerfPowerServicesReader.framework/Versions/A/XPCServices/PerfPowerTelemetryReaderService.xpc/Contents/MacOS/PerfPowerTelemetryReaderService
+91181     1   501 07-16:13:37 ??       node
+91183 91181   501 07-16:13:37 ??       /Users/me/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing
+91185     1   501 07-16:13:37 ??       /Users/me/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/149.0.7827.55/Helpers/chrome_crashpad_handler
+91187     1   501 07-16:13:37 ??       /Users/me/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/149.0.7827.55/Helpers/chrome_crashpad_handler
+91198 91183   501 07-16:13:36 ??       /Users/me/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/149.0.7827.55/Helpers/Google Chrome for Testing Helper (GPU).app/Contents/MacOS/Google Chrome for Testing Helper (GPU)
+91200 91183   501 07-16:13:36 ??       /Users/me/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/149.0.7827.55/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper
+91207 91183   501 07-16:13:36 ??       /Users/me/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/149.0.7827.55/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper
+91208 91183   501 07-16:13:36 ??       <defunct>
+91850     1   501    22:18:49 ??       /System/Library/PrivateFrameworks/AppSSO.framework/Support/AppSSOAgent.app/Contents/MacOS/AppSSOAgent
+91972     1   501    07:15:46 ??       /System/Library/PrivateFrameworks/iCloudNotification.framework/iCloudNotificationAgent
+91981     1     0    07:15:45 ??       /System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/modelcatalogd
+92189     1   501    13:13:06 ??       /System/Library/CoreServices/ReportCrash
+92190     1   302    13:13:06 ??       /System/Library/CoreServices/ReportSystemMemory
+92432     1   501 17-00:10:49 ??       /System/Library/CoreServices/Setup Assistant.app/Contents/Resources/mbuseragent
+92559     1   501 03-13:20:00 ??       /usr/libexec/trustd
+92776     1   282 03-13:03:49 ??       /usr/libexec/trustd
+93811     1     0 20-17:51:47 ??       /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd
+93819     1     0 20-17:51:47 ??       /usr/libexec/syspolicyd
+93982     1    88 20-17:50:44 ??       /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+93993     1   501 20-17:50:44 ??       /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow
+94022     1     0 20-17:50:40 ??       /usr/libexec/configd
+94064     1     0 20-17:50:30 ??       /System/Library/PrivateFrameworks/AmbientDisplay.framework/Versions/A/XPCServices/com.apple.AmbientDisplayAgent.xpc/Contents/MacOS/com.apple.AmbientDisplayAgent
+94067     1    92 20-17:50:29 ??       /usr/sbin/distnoted
+94076     1   213 20-17:50:14 ??       /System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/Resources/usbmuxd
+94473     1   501 20-17:49:54 ??       /usr/libexec/UserEventAgent
+94476     1   501 20-17:49:53 ??       /System/Library/PrivateFrameworks/FamilyCircle.framework/Versions/A/Resources/familycircled
+94507     1   501 20-17:49:53 ??       /usr/sbin/universalaccessd
+94508     1   501 20-17:49:53 ??       /System/Library/CoreServices/WindowManager.app/Contents/MacOS/WindowManager
+94513     1   501 20-17:49:53 ??       /usr/libexec/pboard
+94561     1   501 20-17:49:52 ??       /System/Library/PrivateFrameworks/UserNotificationsCore.framework/Support/usernotificationsd
+94571     1   501 20-17:49:52 ??       /usr/libexec/rapportd
+94573     1   501 20-17:49:52 ??       /usr/sbin/usernoted
+94579     1   501 20-17:49:52 ??       /System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/Contents/MacOS/identityservicesd
+94605     1   501 20-17:49:51 ??       /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd
+94634     1   501 20-17:49:51 ??       /Applications/WezTerm.app/Contents/MacOS/wezterm-gui
+94637     1   501 20-17:49:51 ??       /System/Library/CoreServices/NotificationCenter.app/Contents/MacOS/NotificationCenter
+94640     1   501 20-17:49:51 ??       /System/Library/PrivateFrameworks/StatusKit.framework/StatusKitAgent
+94642     1   501 20-17:49:51 ??       /System/Library/CoreServices/sharedfilelistd
+94644     1   501 20-17:49:51 ??       /System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd
+94671     1   501 20-17:49:51 ??       /System/Library/CoreServices/WiFiAgent.app/Contents/MacOS/WiFiAgent
+94676     1   501 20-17:49:51 ??       /Applications/Tailscale.app/Contents/MacOS/Tailscale
+94677     1   501 20-17:49:51 ??       /usr/libexec/sharingd
+94728     1   501 20-17:49:50 ??       /System/Library/CoreServices/Dock.app/Contents/MacOS/Dock
+94730     1   501 20-17:49:50 ??       /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter
+94731     1   501 20-17:49:50 ??       /System/Library/CoreServices/SystemUIServer.app/Contents/MacOS/SystemUIServer
+94732     1   501 20-17:49:50 ??       /System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Support/fontd
+94733     1   501 20-17:49:50 ??       /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder
+94739     1     0 20-17:49:50 ??       /System/Library/PrivateFrameworks/MediaRemote.framework/Support/mediaremoted
+94750     1   501 20-17:49:50 ??       /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/Support/fontworker
+94762     1   501 20-17:49:50 ??       /System/Library/Frameworks/InputMethodKit.framework/Resources/imklaunchagent
+94765     1   501 20-17:49:50 ??       /usr/libexec/ContinuityCaptureAgent
+94784     1   501 20-17:49:49 ??       /System/Library/CoreServices/WallpaperAgent.app/Contents/MacOS/WallpaperAgent
+94785     1   501 20-17:49:49 ??       /System/Library/PrivateFrameworks/ViewBridge.framework/Versions/A/XPCServices/ViewBridgeAuxiliary.xpc/Contents/MacOS/ViewBridgeAuxiliary
+94789     1   501 20-17:49:49 ??       /System/Library/PrivateFrameworks/AMPDevices.framework/Versions/A/Support/AMPDeviceDiscoveryAgent
+94790     1   501 20-17:49:49 ??       /System/Library/PrivateFrameworks/IMCore.framework/imagent.app/Contents/MacOS/imagent
+94797     1   501 20-17:49:49 ??       /System/Library/ExtensionKit/Extensions/WallpaperVideoExtension.appex/Contents/MacOS/WallpaperVideoExtension
+94799     1   268 20-17:49:49 ??       /usr/libexec/nearbyd
+94839     1   501 20-17:49:48 ??       /System/Library/PrivateFrameworks/UserActivity.framework/Agents/useractivityd
+94841     1   501 20-17:49:48 ??       /System/Library/PrivateFrameworks/MediaRemote.framework/Support/mediaremoteagent
+94852     1   501 20-17:49:48 ??       /usr/libexec/avconferenced
+94882     1   501 20-17:49:48 ??       /System/Library/PrivateFrameworks/CloudDocs.framework/PlugIns/com.apple.CloudDocs.iCloudDriveFileProvider.appex/Contents/MacOS/com.apple.CloudDocs.iCloudDriveFileProvider
+94899     1   501 20-17:49:48 ??       /System/Library/Input Methods/PressAndHold.app/Contents/PlugIns/PAH_Extension.appex/Contents/MacOS/PAH_Extension
+94900     1   501 20-17:49:48 ??       /System/Library/PrivateFrameworks/TextInputUIMacHelper.framework/Versions/A/XPCServices/CursorUIViewService.xpc/Contents/MacOS/CursorUIViewService
+94907     1   501 20-17:49:47 ??       /System/Library/CoreServices/Spotlight.app/Contents/MacOS/Spotlight
+94970     1   501 20-17:49:45 ??       /System/Library/CoreServices/Dock.app/Contents/XPCServices/com.apple.dock.external.extra.arm64.xpc/Contents/MacOS/com.apple.dock.external.extra.arm64
+95002     1   501 20-17:49:45 ??       /System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/Resources/commerce
+95065     1   501 20-17:49:43 ??       /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdwrite
+95281     1   501 20-17:49:41 ??       /System/Library/Image Capture/Support/icdd
+95926     1   501 20-17:49:27 ??       /System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd
+95929     1   501 20-17:49:27 ??       Contents/MacOS/Support
+95933     1   501 20-17:49:27 ??       /Library/Application Support/org.pqrs/Karabiner-Elements/Karabiner-Core-Service.app/Contents/MacOS/Karabiner-Core-Service
+95937     1   501 20-17:49:27 ??       /Library/Application Support/org.pqrs/Karabiner-Elements/Karabiner-Console-User-Server.app/Contents/MacOS/Karabiner-Console-User-Server
+95938     1   501 20-17:49:27 ??       /System/Library/CoreServices/AirPlayUIAgent.app/Contents/MacOS/AirPlayUIAgent
+95940     1   501 20-17:49:27 ??       /System/Library/CoreServices/diagnostics_agent
+95942     1   501 20-17:49:27 ??       /System/Library/CoreServices/TextInputMenuAgent.app/Contents/MacOS/TextInputMenuAgent
+95946     1     0 20-17:49:27 ??       /System/Library/Frameworks/CryptoTokenKit.framework/ctkahp.bundle/Contents/MacOS/ctkahp
+95948     1   501 20-17:49:27 ??       /System/Library/Frameworks/CryptoTokenKit.framework/ctkahp.bundle/Contents/MacOS/ctkahp
+95954     1   501 20-17:49:26 ??       /Applications/Rectangle.app/Contents/MacOS/Rectangle
+95959     1   501 20-17:49:26 ??       /Applications/Albert.app/Contents/MacOS/Albert
+96375     1   501 20-17:49:11 ??       /System/Cryptexes/App/usr/libexec/webinspectord
+96861     1   501    01:09:06 ??       /System/Library/PrivateFrameworks/FileProviderDaemon.framework/XPCServices/FPCKService.xpc/Contents/MacOS/FPCKService
+96879     1   501    01:09:04 ??       /usr/libexec/remindd
+97158     1     0 14-14:56:13 ??       /usr/libexec/wifivelocityd
+98132 98047   501 01-23:48:41 ??       /Users/me/.local/share/mise/installs/node/22.12.0/bin/node
+99451     1     0    12:46:50 ??       /usr/libexec/misagent
+99500     1   307    12:46:44 ??       /System/Library/CoreServices/diagnosticservicesd
+  351     1     0 23-00:10:51 ??       /usr/libexec/remoted
+ 8229 94634   501 20-17:36:12 ttys000  -zsh
+97109  8229   501 06-20:36:09 ttys000  herdr
+73156 94634   501 01-19:53:37 ttys001  -zsh
+39977  3173   501       09:17 ttys002  -zsh
+49314  3173   501       03:10 ttys003  -zsh
+49721 49314   501       03:06 ttys003  claude
+50120 49721   501       03:05 ttys003  npm exec chrome-devtools-mcp@latest --autoConnect
+50121 49721   501       03:05 ttys003  npm exec @playwright/mcp@latest
+50122 49721   501       03:05 ttys003  node
+50340 50120   501       03:04 ttys003  chrome-devtools-mcp
+50371 50121   501       03:04 ttys003  node
+60795 49721   501       00:11 ttys003  caffeinate
+ 1551  1539   501    22:13:58 ttys004  claude bg-spare
+ 2410  1551   501    22:13:22 ttys004  npm exec chrome-devtools-mcp@latest --autoConnect
+ 2411  1551   501    22:13:22 ttys004  npm exec @playwright/mcp@latest
+ 2412  1551   501    22:13:22 ttys004  node
+ 2958  2410   501    22:13:07 ttys004  chrome-devtools-mcp
+ 2992  2411   501    22:13:06 ttys004  node
+97039  3173   501 01-23:48:47 ttys005  -zsh
+97394 97039   501 01-23:48:43 ttys005  claude
+97784 97394   501 01-23:48:43 ttys005  npm exec chrome-devtools-mcp@latest --autoConnect
+97785 97394   501 01-23:48:43 ttys005  npm exec @playwright/mcp@latest
+97786 97394   501 01-23:48:43 ttys005  node
+98047 97784   501 01-23:48:42 ttys005  chrome-devtools-mcp
+98078 97785   501 01-23:48:42 ttys005  node
+ 3709  3173   501 23-00:08:42 ttys006  -zsh
+32800  3709   501 05-23:48:50 ttys006  claude
+33168 32800   501 05-23:48:50 ttys006  npm exec chrome-devtools-mcp@latest --autoConnect
+33169 32800   501 05-23:48:50 ttys006  npm exec @playwright/mcp@latest
+33170 32800   501 05-23:48:50 ttys006  node
+33466 33168   501 05-23:48:49 ttys006  chrome-devtools-mcp
+33499 33169   501 05-23:48:49 ttys006  node
+31750 96695   501 05-18:14:57 ttys007  claude
+32141 31750   501 05-18:14:56 ttys007  npm exec chrome-devtools-mcp@latest --autoConnect
+32142 31750   501 05-18:14:56 ttys007  npm exec @playwright/mcp@latest
+32143 31750   501 05-18:14:56 ttys007  node
+32400 32141   501 05-18:14:55 ttys007  chrome-devtools-mcp
+32431 32142   501 05-18:14:55 ttys007  node
+96695  3173   501 05-18:34:54 ttys007  -zsh
+ 4079  3173   501 23-00:08:42 ttys008  -zsh
+57563  4079   501 03-00:12:24 ttys008  claude
+57955 57563   501 03-00:12:23 ttys008  npm exec chrome-devtools-mcp@latest --autoConnect
+57956 57563   501 03-00:12:23 ttys008  npm exec @playwright/mcp@latest
+57957 57563   501 03-00:12:23 ttys008  node
+58233 57955   501 03-00:12:22 ttys008  chrome-devtools-mcp
+58265 57956   501 03-00:12:22 ttys008  node
+61721 65081   501 01-16:42:22 ttys009  claude
+62295 61721   501 01-16:42:21 ttys009  npm exec chrome-devtools-mcp@latest --autoConnect
+62296 61721   501 01-16:42:21 ttys009  npm exec @playwright/mcp@latest
+62297 61721   501 01-16:42:21 ttys009  node
+63012 62295   501 01-16:42:20 ttys009  chrome-devtools-mcp
+63013 62296   501 01-16:42:20 ttys009  node
+65081  3173   501 03-20:17:58 ttys009  -zsh
+58533  3173   501       01:22 ttys010  -zsh
+16441 29411   501 01-18:44:52 ttys012  claude
+16882 16441   501 01-18:44:51 ttys012  npm exec chrome-devtools-mcp@latest --autoConnect
+16896 16441   501 01-18:44:51 ttys012  npm exec @playwright/mcp@latest
+16898 16441   501 01-18:44:51 ttys012  node
+17799 16896   501 01-18:44:50 ttys012  node
+18054 16882   501 01-18:44:50 ttys012  chrome-devtools-mcp
+29411  3173   501 06-22:02:28 ttys012  -zsh
+33315 54491   501 08-23:02:28 ttys013  claude
+33365 33315   501 08-23:02:27 ttys013  npm exec chrome-devtools-mcp@latest --autoConnect
+33366 33315   501 08-23:02:27 ttys013  npm exec @playwright/mcp@latest
+33441 33366   501 08-23:02:26 ttys013  node
+33472 33365   501 08-23:02:26 ttys013  chrome-devtools-mcp
+54491  3173   501 19-23:49:21 ttys013  -zsh
+14520 14204   501 05-16:54:07 ttys014  /Users/me/.local/share/claude/versions/2.1.314
+14806 14520   501 05-16:54:05 ttys014  npm exec chrome-devtools-mcp@latest --autoConnect
+14813 14520   501 05-16:54:05 ttys014  npm exec @playwright/mcp@latest
+14814 14520   501 05-16:54:05 ttys014  node
+15569 14813   501 05-16:54:03 ttys014  node
+15600 14806   501 05-16:54:02 ttys014  chrome-devtools-mcp
+44857  3173   501 03-00:15:55 ttys015  -zsh
+55104 64698   501       01:43 ttys015  caffeinate
+64698 44857   501 03-00:11:08 ttys015  claude
+65227 64698   501 03-00:11:07 ttys015  npm exec chrome-devtools-mcp@latest --autoConnect
+65228 64698   501 03-00:11:07 ttys015  npm exec @playwright/mcp@latest
+65229 64698   501 03-00:11:07 ttys015  node
+65657 65227   501 03-00:11:07 ttys015  chrome-devtools-mcp
+65688 65228   501 03-00:11:07 ttys015  node
+23493 23478   501 05-16:13:04 ttys016  /Users/me/.local/share/claude/versions/2.1.314
+24190 23493   501 05-16:13:03 ttys016  npm exec chrome-devtools-mcp@latest --autoConnect
+24195 23493   501 05-16:13:03 ttys016  npm exec @playwright/mcp@latest
+24199 23493   501 05-16:13:03 ttys016  node
+25731 24190   501 05-16:13:01 ttys016  chrome-devtools-mcp
+25922 24195   501 05-16:13:01 ttys016  node

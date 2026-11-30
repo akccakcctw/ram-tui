@@ -38,7 +38,7 @@ describe('A-P2 說明與 README', () => {
   });
 
   it('README 用刷新', () => {
-    const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+    const readme = readFileSync(new URL('../../README.md', import.meta.url), 'utf8');
     expect(readme).toMatch(/^\| r \| 刷新/m);
     expect(readme).not.toContain('重量');
   });

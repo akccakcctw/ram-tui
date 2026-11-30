@@ -1,0 +1,5439 @@
+{
+  "at": "2026-11-05T00:00:00.000Z",
+  "totalMb": 22533,
+  "physMem": "15G used (3200M wired, 6783M compressor), 152M unused.",
+  "swap": "3.0 / 4.0 GB",
+  "reclaimable": [
+    {
+      "id": "orphan:91181",
+      "kind": "orphan",
+      "title": "node",
+      "reason": "孤兒 7 天",
+      "memMb": 227,
+      "pids": [
+        91181,
+        91183,
+        91208,
+        91207,
+        91200,
+        91198
+      ],
+      "action": "kill",
+      "advisory": false
+    },
+    {
+      "id": "orphan:72672",
+      "kind": "orphan",
+      "title": "Python",
+      "reason": "孤兒 20 天",
+      "memMb": 101,
+      "pids": [
+        72672
+      ],
+      "action": "kill",
+      "advisory": false
+    },
+    {
+      "id": "orphan:72852",
+      "kind": "orphan",
+      "title": "Python",
+      "reason": "孤兒 20 天",
+      "memMb": 49,
+      "pids": [
+        72852
+      ],
+      "action": "kill",
+      "advisory": false
+    },
+    {
+      "id": "orphan:72853",
+      "kind": "orphan",
+      "title": "Python",
+      "reason": "孤兒 20 天",
+      "memMb": 48,
+      "pids": [
+        72853
+      ],
+      "action": "kill",
+      "advisory": false
+    },
+    {
+      "id": "orphan:73070",
+      "kind": "orphan",
+      "title": "Python",
+      "reason": "孤兒 20 天",
+      "memMb": 48,
+      "pids": [
+        73070
+      ],
+      "action": "kill",
+      "advisory": false
+    },
+    {
+      "id": "orphan:73071",
+      "kind": "orphan",
+      "title": "Python",
+      "reason": "孤兒 20 天",
+      "memMb": 48,
+      "pids": [
+        73071
+      ],
+      "action": "kill",
+      "advisory": false
+    }
+  ],
+  "groups": [
+    {
+      "name": "Claude Code",
+      "memMb": 8213,
+      "sessions": [
+        {
+          "rootPid": 32800,
+          "pids": [
+            1539,
+            2120,
+            2131,
+            3142,
+            33627,
+            44225,
+            1551,
+            2410,
+            2411,
+            2412,
+            2958,
+            2992,
+            32800,
+            33168,
+            33169,
+            33170,
+            33466,
+            33499
+          ],
+          "memMb": 1481,
+          "status": "未知",
+          "cwd": "?",
+          "title": null,
+          "sessionId": null,
+          "background": false,
+          "tty": "ttys006",
+          "etimeSec": 517730
+        },
+        {
+          "rootPid": 14204,
+          "pids": [
+            14204,
+            15613,
+            14520,
+            14806,
+            14813,
+            14814,
+            15569,
+            15600
+          ],
+          "memMb": 808,
+          "status": "未知",
+          "cwd": "?",
+          "title": null,
+          "sessionId": null,
+          "background": true,
+          "tty": "??",
+          "etimeSec": 492849
+        },
+        {
+          "rootPid": 61721,
+          "pids": [
+            12272,
+            12481,
+            12482,
+            12483,
+            13028,
+            63302,
+            61721,
+            62295,
+            62296,
+            62297,
+            63012,
+            63013
+          ],
+          "memMb": 760,
+          "status": "未知",
+          "cwd": "?",
+          "title": null,
+          "sessionId": null,
+          "background": false,
+          "tty": "ttys009",
+          "etimeSec": 146542
+        },
+        {
+          "rootPid": 23478,
+          "pids": [
+            23478,
+            26256,
+            23493,
+            24190,
+            24195,
+            24199,
+            25731,
+            25922
+          ],
+          "memMb": 742,
+          "status": "未知",
+          "cwd": "?",
+          "title": null,
+          "sessionId": null,
+          "background": true,
+          "tty": "??",
+          "etimeSec": 490384
+        },
+        {
+          "rootPid": 49721,
+          "pids": [
+            50498,
+            49721,
+            50120,
+            50121,
+            50122,
+            50340,
+            50371,
+            60795
+          ],
+          "memMb": 673,
+          "status": "未知",
+          "cwd": "?",
+          "title": null,
+          "sessionId": null,
+          "background": false,
+          "tty": "ttys003",
+          "etimeSec": 186
+        },
+        {
+          "rootPid": 31750,
+          "pids": [
+            32642,
+            31750,
+            32141,
+            32142,
+            32143,
+            32400,
+            32431
+          ],
+          "memMb": 659,
+          "status": "未知",
+          "cwd": "?",
+          "title": null,
+          "sessionId": null,
+          "background": false,
+          "tty": "ttys007",
+          "etimeSec": 497697
+        },
+        {
+          "rootPid": 33315,
+          "pids": [
+            33487,
+            33315,
+            33365,
+            33366,
+            33441,
+            33472
+          ],
+          "memMb": 654,
+          "status": "未知",
+          "cwd": "?",
+          "title": null,
+          "sessionId": null,
+          "background": false,
+          "tty": "ttys013",
+          "etimeSec": 774148
+        },
+        {
+          "rootPid": 57563,
+          "pids": [
+            58390,
+            57563,
+            57955,
+            57956,
+            57957,
+            58233,
+            58265
+          ],
+          "memMb": 631,
+          "status": "未知",
+          "cwd": "?",
+          "title": null,
+          "sessionId": null,
+          "background": false,
+          "tty": "ttys008",
+          "etimeSec": 259944
+        },
+        {
+          "rootPid": 16441,
+          "pids": [
+            18329,
+            16441,
+            16882,
+            16896,
+            16898,
+            17799,
+            18054
+          ],
+          "memMb": 605,
+          "status": "未知",
+          "cwd": "?",
+          "title": null,
+          "sessionId": null,
+          "background": false,
+          "tty": "ttys012",
+          "etimeSec": 153892
+        },
+        {
+          "rootPid": 64698,
+          "pids": [
+            62987,
+            63288,
+            65856,
+            55104,
+            64698,
+            65227,
+            65228,
+            65229,
+            65657,
+            65688
+          ],
+          "memMb": 604,
+          "status": "未知",
+          "cwd": "?",
+          "title": null,
+          "sessionId": null,
+          "background": false,
+          "tty": "ttys015",
+          "etimeSec": 259868
+        },
+        {
+          "rootPid": 97394,
+          "pids": [
+            98132,
+            97394,
+            97784,
+            97785,
+            97786,
+            98047,
+            98078
+          ],
+          "memMb": 597,
+          "status": "未知",
+          "cwd": "?",
+          "title": null,
+          "sessionId": null,
+          "background": false,
+          "tty": "ttys005",
+          "etimeSec": 172123
+        }
+      ],
+      "procs": [
+        {
+          "pid": 14520,
+          "ppid": 14204,
+          "comm": "/Users/me/.local/share/claude/versions/2.1.314",
+          "memMb": 510,
+          "etimeSec": 492847
+        },
+        {
+          "pid": 23493,
+          "ppid": 23478,
+          "comm": "/Users/me/.local/share/claude/versions/2.1.314",
+          "memMb": 444,
+          "etimeSec": 490384
+        },
+        {
+          "pid": 33315,
+          "ppid": 54491,
+          "comm": "claude",
+          "memMb": 432,
+          "etimeSec": 774148
+        },
+        {
+          "pid": 57563,
+          "ppid": 4079,
+          "comm": "claude",
+          "memMb": 373,
+          "etimeSec": 259944
+        },
+        {
+          "pid": 1551,
+          "ppid": 1539,
+          "comm": "claude bg-spare",
+          "memMb": 370,
+          "etimeSec": 80038
+        },
+        {
+          "pid": 49721,
+          "ppid": 49314,
+          "comm": "claude",
+          "memMb": 360,
+          "etimeSec": 186
+        },
+        {
+          "pid": 31750,
+          "ppid": 96695,
+          "comm": "claude",
+          "memMb": 347,
+          "etimeSec": 497697
+        },
+        {
+          "pid": 32800,
+          "ppid": 3709,
+          "comm": "claude",
+          "memMb": 342,
+          "etimeSec": 517730
+        },
+        {
+          "pid": 64698,
+          "ppid": 44857,
+          "comm": "claude",
+          "memMb": 341,
+          "etimeSec": 259868
+        },
+        {
+          "pid": 97394,
+          "ppid": 97039,
+          "comm": "claude",
+          "memMb": 338,
+          "etimeSec": 172123
+        },
+        {
+          "pid": 16441,
+          "ppid": 29411,
+          "comm": "claude",
+          "memMb": 325,
+          "etimeSec": 153892
+        },
+        {
+          "pid": 61721,
+          "ppid": 65081,
+          "comm": "claude",
+          "memMb": 283,
+          "etimeSec": 146542
+        },
+        {
+          "pid": 32400,
+          "ppid": 32141,
+          "comm": "chrome-devtools-mcp",
+          "memMb": 115,
+          "etimeSec": 497695
+        },
+        {
+          "pid": 44225,
+          "ppid": 32800,
+          "comm": "/Users/me/.local/bin/claude",
+          "memMb": 95,
+          "etimeSec": 93220
+        },
+        {
+          "pid": 50340,
+          "ppid": 50120,
+          "comm": "chrome-devtools-mcp",
+          "memMb": 78,
+          "etimeSec": 184
+        },
+        {
+          "pid": 50371,
+          "ppid": 50121,
+          "comm": "node",
+          "memMb": 73,
+          "etimeSec": 184
+        },
+        {
+          "pid": 12272,
+          "ppid": 63013,
+          "comm": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+          "memMb": 71,
+          "etimeSec": 84595
+        },
+        {
+          "pid": 2131,
+          "ppid": 2120,
+          "comm": "claude bg-spare",
+          "memMb": 69,
+          "etimeSec": 80010
+        },
+        {
+          "pid": 63013,
+          "ppid": 62296,
+          "comm": "node",
+          "memMb": 66,
+          "etimeSec": 146540
+        },
+        {
+          "pid": 63012,
+          "ppid": 62295,
+          "comm": "chrome-devtools-mcp",
+          "memMb": 63,
+          "etimeSec": 146540
+        },
+        {
+          "pid": 18054,
+          "ppid": 16882,
+          "comm": "chrome-devtools-mcp",
+          "memMb": 62,
+          "etimeSec": 153890
+        },
+        {
+          "pid": 2958,
+          "ppid": 2410,
+          "comm": "chrome-devtools-mcp",
+          "memMb": 61,
+          "etimeSec": 79987
+        },
+        {
+          "pid": 98047,
+          "ppid": 97784,
+          "comm": "chrome-devtools-mcp",
+          "memMb": 61,
+          "etimeSec": 172122
+        },
+        {
+          "pid": 33466,
+          "ppid": 33168,
+          "comm": "chrome-devtools-mcp",
+          "memMb": 61,
+          "etimeSec": 517729
+        },
+        {
+          "pid": 58233,
+          "ppid": 57955,
+          "comm": "chrome-devtools-mcp",
+          "memMb": 61,
+          "etimeSec": 259942
+        },
+        {
+          "pid": 17799,
+          "ppid": 16896,
+          "comm": "node",
+          "memMb": 61,
+          "etimeSec": 153890
+        },
+        {
+          "pid": 15600,
+          "ppid": 14806,
+          "comm": "chrome-devtools-mcp",
+          "memMb": 61,
+          "etimeSec": 492842
+        },
+        {
+          "pid": 65657,
+          "ppid": 65227,
+          "comm": "chrome-devtools-mcp",
+          "memMb": 61,
+          "etimeSec": 259867
+        },
+        {
+          "pid": 25731,
+          "ppid": 24190,
+          "comm": "chrome-devtools-mcp",
+          "memMb": 61,
+          "etimeSec": 490381
+        },
+        {
+          "pid": 98078,
+          "ppid": 97785,
+          "comm": "node",
+          "memMb": 60,
+          "etimeSec": 172122
+        },
+        {
+          "pid": 33472,
+          "ppid": 33365,
+          "comm": "chrome-devtools-mcp",
+          "memMb": 60,
+          "etimeSec": 774146
+        },
+        {
+          "pid": 50120,
+          "ppid": 49721,
+          "comm": "npm exec chrome-devtools-mcp@latest --autoConnect",
+          "memMb": 58,
+          "etimeSec": 185
+        },
+        {
+          "pid": 2992,
+          "ppid": 2411,
+          "comm": "node",
+          "memMb": 58,
+          "etimeSec": 79986
+        },
+        {
+          "pid": 32431,
+          "ppid": 32142,
+          "comm": "node",
+          "memMb": 58,
+          "etimeSec": 497695
+        },
+        {
+          "pid": 58265,
+          "ppid": 57956,
+          "comm": "node",
+          "memMb": 58,
+          "etimeSec": 259942
+        },
+        {
+          "pid": 15569,
+          "ppid": 14813,
+          "comm": "node",
+          "memMb": 58,
+          "etimeSec": 492843
+        },
+        {
+          "pid": 65688,
+          "ppid": 65228,
+          "comm": "node",
+          "memMb": 58,
+          "etimeSec": 259867
+        },
+        {
+          "pid": 50121,
+          "ppid": 49721,
+          "comm": "npm exec @playwright/mcp@latest",
+          "memMb": 57,
+          "etimeSec": 185
+        },
+        {
+          "pid": 33499,
+          "ppid": 33169,
+          "comm": "node",
+          "memMb": 57,
+          "etimeSec": 517729
+        },
+        {
+          "pid": 33441,
+          "ppid": 33366,
+          "comm": "node",
+          "memMb": 57,
+          "etimeSec": 774146
+        },
+        {
+          "pid": 25922,
+          "ppid": 24195,
+          "comm": "node",
+          "memMb": 57,
+          "etimeSec": 490381
+        },
+        {
+          "pid": 12481,
+          "ppid": 12272,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/156.0.8078.80/Helpers/Google Chrome Helper (GPU).app/Contents/MacOS/Google Chrome Helper (GPU)",
+          "memMb": 53,
+          "etimeSec": 84595
+        },
+        {
+          "pid": 16898,
+          "ppid": 16441,
+          "comm": "node",
+          "memMb": 50,
+          "etimeSec": 153891
+        },
+        {
+          "pid": 1539,
+          "ppid": 44225,
+          "comm": "claude bg-pty-host",
+          "memMb": 49,
+          "etimeSec": 80038
+        },
+        {
+          "pid": 62297,
+          "ppid": 61721,
+          "comm": "node",
+          "memMb": 49,
+          "etimeSec": 146541
+        },
+        {
+          "pid": 2120,
+          "ppid": 44225,
+          "comm": "claude bg-pty-host",
+          "memMb": 46,
+          "etimeSec": 80011
+        },
+        {
+          "pid": 16882,
+          "ppid": 16441,
+          "comm": "npm exec chrome-devtools-mcp@latest --autoConnect",
+          "memMb": 43,
+          "etimeSec": 153891
+        },
+        {
+          "pid": 16896,
+          "ppid": 16441,
+          "comm": "npm exec @playwright/mcp@latest",
+          "memMb": 43,
+          "etimeSec": 153891
+        },
+        {
+          "pid": 23478,
+          "ppid": 1,
+          "comm": "/Users/me/.local/share/claude/ClaudeCode.app/Contents/MacOS/claude",
+          "memMb": 42,
+          "etimeSec": 490384
+        },
+        {
+          "pid": 2410,
+          "ppid": 1551,
+          "comm": "npm exec chrome-devtools-mcp@latest --autoConnect",
+          "memMb": 42,
+          "etimeSec": 80002
+        },
+        {
+          "pid": 2411,
+          "ppid": 1551,
+          "comm": "npm exec @playwright/mcp@latest",
+          "memMb": 42,
+          "etimeSec": 80002
+        },
+        {
+          "pid": 97785,
+          "ppid": 97394,
+          "comm": "npm exec @playwright/mcp@latest",
+          "memMb": 42,
+          "etimeSec": 172123
+        },
+        {
+          "pid": 33169,
+          "ppid": 32800,
+          "comm": "npm exec @playwright/mcp@latest",
+          "memMb": 42,
+          "etimeSec": 517730
+        },
+        {
+          "pid": 32141,
+          "ppid": 31750,
+          "comm": "npm exec chrome-devtools-mcp@latest --autoConnect",
+          "memMb": 42,
+          "etimeSec": 497696
+        },
+        {
+          "pid": 32142,
+          "ppid": 31750,
+          "comm": "npm exec @playwright/mcp@latest",
+          "memMb": 42,
+          "etimeSec": 497696
+        },
+        {
+          "pid": 57955,
+          "ppid": 57563,
+          "comm": "npm exec chrome-devtools-mcp@latest --autoConnect",
+          "memMb": 42,
+          "etimeSec": 259943
+        },
+        {
+          "pid": 62295,
+          "ppid": 61721,
+          "comm": "npm exec chrome-devtools-mcp@latest --autoConnect",
+          "memMb": 42,
+          "etimeSec": 146541
+        },
+        {
+          "pid": 62296,
+          "ppid": 61721,
+          "comm": "npm exec @playwright/mcp@latest",
+          "memMb": 42,
+          "etimeSec": 146541
+        },
+        {
+          "pid": 33365,
+          "ppid": 33315,
+          "comm": "npm exec chrome-devtools-mcp@latest --autoConnect",
+          "memMb": 42,
+          "etimeSec": 774147
+        },
+        {
+          "pid": 33366,
+          "ppid": 33315,
+          "comm": "npm exec @playwright/mcp@latest",
+          "memMb": 42,
+          "etimeSec": 774147
+        },
+        {
+          "pid": 14806,
+          "ppid": 14520,
+          "comm": "npm exec chrome-devtools-mcp@latest --autoConnect",
+          "memMb": 42,
+          "etimeSec": 492845
+        },
+        {
+          "pid": 14813,
+          "ppid": 14520,
+          "comm": "npm exec @playwright/mcp@latest",
+          "memMb": 42,
+          "etimeSec": 492845
+        },
+        {
+          "pid": 65227,
+          "ppid": 64698,
+          "comm": "npm exec chrome-devtools-mcp@latest --autoConnect",
+          "memMb": 42,
+          "etimeSec": 259867
+        },
+        {
+          "pid": 65228,
+          "ppid": 64698,
+          "comm": "npm exec @playwright/mcp@latest",
+          "memMb": 42,
+          "etimeSec": 259867
+        },
+        {
+          "pid": 24190,
+          "ppid": 23493,
+          "comm": "npm exec chrome-devtools-mcp@latest --autoConnect",
+          "memMb": 42,
+          "etimeSec": 490383
+        },
+        {
+          "pid": 24195,
+          "ppid": 23493,
+          "comm": "npm exec @playwright/mcp@latest",
+          "memMb": 42,
+          "etimeSec": 490383
+        },
+        {
+          "pid": 97784,
+          "ppid": 97394,
+          "comm": "npm exec chrome-devtools-mcp@latest --autoConnect",
+          "memMb": 41,
+          "etimeSec": 172123
+        },
+        {
+          "pid": 33168,
+          "ppid": 32800,
+          "comm": "npm exec chrome-devtools-mcp@latest --autoConnect",
+          "memMb": 41,
+          "etimeSec": 517730
+        },
+        {
+          "pid": 57956,
+          "ppid": 57563,
+          "comm": "npm exec @playwright/mcp@latest",
+          "memMb": 41,
+          "etimeSec": 259943
+        },
+        {
+          "pid": 14204,
+          "ppid": 1,
+          "comm": "/Users/me/.local/share/claude/ClaudeCode.app/Contents/MacOS/claude",
+          "memMb": 40,
+          "etimeSec": 492849
+        },
+        {
+          "pid": 57957,
+          "ppid": 57563,
+          "comm": "node",
+          "memMb": 35,
+          "etimeSec": 259943
+        },
+        {
+          "pid": 97786,
+          "ppid": 97394,
+          "comm": "node",
+          "memMb": 34,
+          "etimeSec": 172123
+        },
+        {
+          "pid": 32143,
+          "ppid": 31750,
+          "comm": "node",
+          "memMb": 34,
+          "etimeSec": 497696
+        },
+        {
+          "pid": 14814,
+          "ppid": 14520,
+          "comm": "node",
+          "memMb": 34,
+          "etimeSec": 492845
+        },
+        {
+          "pid": 65229,
+          "ppid": 64698,
+          "comm": "node",
+          "memMb": 34,
+          "etimeSec": 259867
+        },
+        {
+          "pid": 2412,
+          "ppid": 1551,
+          "comm": "node",
+          "memMb": 33,
+          "etimeSec": 80002
+        },
+        {
+          "pid": 24199,
+          "ppid": 23493,
+          "comm": "node",
+          "memMb": 33,
+          "etimeSec": 490383
+        },
+        {
+          "pid": 33170,
+          "ppid": 32800,
+          "comm": "node",
+          "memMb": 32,
+          "etimeSec": 517730
+        },
+        {
+          "pid": 50122,
+          "ppid": 49721,
+          "comm": "node",
+          "memMb": 31,
+          "etimeSec": 185
+        },
+        {
+          "pid": 13028,
+          "ppid": 12272,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/156.0.8078.80/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+          "memMb": 26,
+          "etimeSec": 84588
+        },
+        {
+          "pid": 12482,
+          "ppid": 12272,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/156.0.8078.80/Helpers/Google Chrome Helper.app/Contents/MacOS/Google Chrome Helper",
+          "memMb": 24,
+          "etimeSec": 84595
+        },
+        {
+          "pid": 15613,
+          "ppid": 15600,
+          "comm": "/Users/me/.local/share/mise/installs/node/22.12.0/bin/node",
+          "memMb": 21,
+          "etimeSec": 492841
+        },
+        {
+          "pid": 18329,
+          "ppid": 18054,
+          "comm": "/Users/me/.local/share/mise/installs/node/24.12.0/bin/node",
+          "memMb": 21,
+          "etimeSec": 153890
+        },
+        {
+          "pid": 26256,
+          "ppid": 25731,
+          "comm": "/Users/me/.local/share/mise/installs/node/22.12.0/bin/node",
+          "memMb": 21,
+          "etimeSec": 490381
+        },
+        {
+          "pid": 32642,
+          "ppid": 32400,
+          "comm": "/Users/me/.local/share/mise/installs/node/22.12.0/bin/node",
+          "memMb": 21,
+          "etimeSec": 497694
+        },
+        {
+          "pid": 33487,
+          "ppid": 33472,
+          "comm": "/Users/me/.local/share/mise/installs/node/22.12.0/bin/node",
+          "memMb": 21,
+          "etimeSec": 774146
+        },
+        {
+          "pid": 33627,
+          "ppid": 33466,
+          "comm": "/Users/me/.local/share/mise/installs/node/22.12.0/bin/node",
+          "memMb": 21,
+          "etimeSec": 517728
+        },
+        {
+          "pid": 58390,
+          "ppid": 58233,
+          "comm": "/Users/me/.local/share/mise/installs/node/22.12.0/bin/node",
+          "memMb": 21,
+          "etimeSec": 259942
+        },
+        {
+          "pid": 63302,
+          "ppid": 63012,
+          "comm": "/Users/me/.local/share/mise/installs/node/24.12.0/bin/node",
+          "memMb": 21,
+          "etimeSec": 146540
+        },
+        {
+          "pid": 65856,
+          "ppid": 65657,
+          "comm": "/Users/me/.local/share/mise/installs/node/22.12.0/bin/node",
+          "memMb": 21,
+          "etimeSec": 259866
+        },
+        {
+          "pid": 98132,
+          "ppid": 98047,
+          "comm": "/Users/me/.local/share/mise/installs/node/22.12.0/bin/node",
+          "memMb": 21,
+          "etimeSec": 172121
+        },
+        {
+          "pid": 3142,
+          "ppid": 2958,
+          "comm": "/Users/me/.local/share/mise/installs/node/22.12.0/bin/node",
+          "memMb": 20,
+          "etimeSec": 79981
+        },
+        {
+          "pid": 12483,
+          "ppid": 12272,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/156.0.8078.80/Helpers/Google Chrome Helper.app/Contents/MacOS/Google Chrome Helper",
+          "memMb": 20,
+          "etimeSec": 84594
+        },
+        {
+          "pid": 50498,
+          "ppid": 50340,
+          "comm": "/Users/me/.local/share/mise/installs/node/22.12.0/bin/node",
+          "memMb": 13,
+          "etimeSec": 184
+        },
+        {
+          "pid": 62987,
+          "ppid": 64698,
+          "comm": "/bin/zsh",
+          "memMb": 3,
+          "etimeSec": 1
+        },
+        {
+          "pid": 60795,
+          "ppid": 49721,
+          "comm": "caffeinate",
+          "memMb": 3,
+          "etimeSec": 11
+        },
+        {
+          "pid": 55104,
+          "ppid": 64698,
+          "comm": "caffeinate",
+          "memMb": 2,
+          "etimeSec": 103
+        },
+        {
+          "pid": 63288,
+          "ppid": 62987,
+          "comm": "ps",
+          "memMb": 0,
+          "etimeSec": 0
+        }
+      ]
+    },
+    {
+      "name": "Google Chrome",
+      "memMb": 5940,
+      "procs": [
+        {
+          "pid": 59973,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)",
+          "memMb": 838,
+          "etimeSec": 46
+        },
+        {
+          "pid": 60089,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 801,
+          "etimeSec": 35
+        },
+        {
+          "pid": 60134,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 426,
+          "etimeSec": 29
+        },
+        {
+          "pid": 60536,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 394,
+          "etimeSec": 24
+        },
+        {
+          "pid": 59961,
+          "ppid": 1,
+          "comm": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+          "memMb": 377,
+          "etimeSec": 47
+        },
+        {
+          "pid": 60068,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 372,
+          "etimeSec": 38
+        },
+        {
+          "pid": 60589,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 352,
+          "etimeSec": 21
+        },
+        {
+          "pid": 60608,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 342,
+          "etimeSec": 20
+        },
+        {
+          "pid": 60065,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 329,
+          "etimeSec": 38
+        },
+        {
+          "pid": 60022,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 201,
+          "etimeSec": 42
+        },
+        {
+          "pid": 60073,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 176,
+          "etimeSec": 37
+        },
+        {
+          "pid": 60017,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 120,
+          "etimeSec": 43
+        },
+        {
+          "pid": 60094,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 93,
+          "etimeSec": 33
+        },
+        {
+          "pid": 60013,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 88,
+          "etimeSec": 43
+        },
+        {
+          "pid": 60741,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 88,
+          "etimeSec": 13
+        },
+        {
+          "pid": 60455,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 83,
+          "etimeSec": 25
+        },
+        {
+          "pid": 60110,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 78,
+          "etimeSec": 31
+        },
+        {
+          "pid": 60544,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 78,
+          "etimeSec": 24
+        },
+        {
+          "pid": 60015,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 65,
+          "etimeSec": 43
+        },
+        {
+          "pid": 60001,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 61,
+          "etimeSec": 43
+        },
+        {
+          "pid": 59998,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 52,
+          "etimeSec": 43
+        },
+        {
+          "pid": 59974,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)",
+          "memMb": 42,
+          "etimeSec": 46
+        },
+        {
+          "pid": 60072,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 31,
+          "etimeSec": 37
+        },
+        {
+          "pid": 60079,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 30,
+          "etimeSec": 36
+        },
+        {
+          "pid": 60029,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 29,
+          "etimeSec": 42
+        },
+        {
+          "pid": 60069,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 29,
+          "etimeSec": 38
+        },
+        {
+          "pid": 60076,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 29,
+          "etimeSec": 36
+        },
+        {
+          "pid": 60051,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 28,
+          "etimeSec": 39
+        },
+        {
+          "pid": 60064,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 28,
+          "etimeSec": 39
+        },
+        {
+          "pid": 60007,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 26,
+          "etimeSec": 43
+        },
+        {
+          "pid": 62810,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 25,
+          "etimeSec": 2
+        },
+        {
+          "pid": 60005,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 24,
+          "etimeSec": 43
+        },
+        {
+          "pid": 60027,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 23,
+          "etimeSec": 42
+        },
+        {
+          "pid": 59999,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 22,
+          "etimeSec": 43
+        },
+        {
+          "pid": 60006,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 20,
+          "etimeSec": 43
+        },
+        {
+          "pid": 60009,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 20,
+          "etimeSec": 43
+        },
+        {
+          "pid": 60010,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 20,
+          "etimeSec": 43
+        },
+        {
+          "pid": 60008,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 19,
+          "etimeSec": 43
+        },
+        {
+          "pid": 60048,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 19,
+          "etimeSec": 40
+        },
+        {
+          "pid": 59975,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)",
+          "memMb": 18,
+          "etimeSec": 46
+        },
+        {
+          "pid": 60002,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+          "memMb": 17,
+          "etimeSec": 43
+        },
+        {
+          "pid": 60054,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)",
+          "memMb": 12,
+          "etimeSec": 39
+        },
+        {
+          "pid": 60053,
+          "ppid": 59961,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)",
+          "memMb": 9,
+          "etimeSec": 39
+        },
+        {
+          "pid": 12378,
+          "ppid": 1,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/156.0.8078.80/Helpers/chrome_crashpad_handler",
+          "memMb": 3,
+          "etimeSec": 84595
+        },
+        {
+          "pid": 59966,
+          "ppid": 1,
+          "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.39/Helpers/chrome_crashpad_handler",
+          "memMb": 3,
+          "etimeSec": 46
+        }
+      ]
+    },
+    {
+      "name": "其他",
+      "memMb": 5893,
+      "procs": [
+        {
+          "pid": 93982,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+          "memMb": 579,
+          "etimeSec": 1792244
+        },
+        {
+          "pid": 49150,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/MediaAnalysisAccess.framework/Versions/A/XPCServices/mediaanalysisd-access.xpc/Contents/MacOS/mediaanalysisd-access",
+          "memMb": 137,
+          "etimeSec": 55387
+        },
+        {
+          "pid": 567,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+          "memMb": 118,
+          "etimeSec": 1987848
+        },
+        {
+          "pid": 39405,
+          "ppid": 1,
+          "comm": "/usr/libexec/smd",
+          "memMb": 107,
+          "etimeSec": 289467
+        },
+        {
+          "pid": 36147,
+          "ppid": 1,
+          "comm": "/System/iOSSupport/System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent",
+          "memMb": 102,
+          "etimeSec": 56695
+        },
+        {
+          "pid": 31408,
+          "ppid": 1,
+          "comm": "/Applications/Snipaste.app/Contents/MacOS/Snipaste",
+          "memMb": 91,
+          "etimeSec": 1790965
+        },
+        {
+          "pid": 3173,
+          "ppid": 1,
+          "comm": "/Users/me/.local/bin/herdr",
+          "memMb": 90,
+          "etimeSec": 1987723
+        },
+        {
+          "pid": 95959,
+          "ppid": 1,
+          "comm": "/Applications/Albert.app/Contents/MacOS/Albert",
+          "memMb": 88,
+          "etimeSec": 1792166
+        },
+        {
+          "pid": 93819,
+          "ppid": 1,
+          "comm": "/usr/libexec/syspolicyd",
+          "memMb": 85,
+          "etimeSec": 1792307
+        },
+        {
+          "pid": 71058,
+          "ppid": 1,
+          "comm": "/Library/SystemExtensions/E3794E1B-C1D3-45D8-892E-38AF17D8AAB0/io.tailscale.ipn.macsys.network-extension.systemextension/Contents/MacOS/io.tailscale.ipn.macsys.network-extension",
+          "memMb": 82,
+          "etimeSec": 1976877
+        },
+        {
+          "pid": 94637,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/NotificationCenter.app/Contents/MacOS/NotificationCenter",
+          "memMb": 81,
+          "etimeSec": 1792191
+        },
+        {
+          "pid": 361,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds",
+          "memMb": 73,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 94730,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter",
+          "memMb": 63,
+          "etimeSec": 1792190
+        },
+        {
+          "pid": 7799,
+          "ppid": 1,
+          "comm": "/usr/libexec/audiomxd",
+          "memMb": 62,
+          "etimeSec": 1987594
+        },
+        {
+          "pid": 94676,
+          "ppid": 1,
+          "comm": "/Applications/Tailscale.app/Contents/MacOS/Tailscale",
+          "memMb": 62,
+          "etimeSec": 1792191
+        },
+        {
+          "pid": 93993,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+          "memMb": 60,
+          "etimeSec": 1792244
+        },
+        {
+          "pid": 93811,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd",
+          "memMb": 55,
+          "etimeSec": 1792307
+        },
+        {
+          "pid": 29158,
+          "ppid": 85958,
+          "comm": "/Users/me/.codex/packages/app-server-daemon/releases/0.166.0-aarch64-apple-darwin/bin/codex",
+          "memMb": 51,
+          "etimeSec": 535904
+        },
+        {
+          "pid": 94605,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd",
+          "memMb": 47,
+          "etimeSec": 1792191
+        },
+        {
+          "pid": 95937,
+          "ppid": 1,
+          "comm": "/Library/Application Support/org.pqrs/Karabiner-Elements/Karabiner-Console-User-Server.app/Contents/MacOS/Karabiner-Console-User-Server",
+          "memMb": 44,
+          "etimeSec": 1792167
+        },
+        {
+          "pid": 72314,
+          "ppid": 1,
+          "comm": "/usr/libexec/diskimagesiod",
+          "memMb": 41,
+          "etimeSec": 1798144
+        },
+        {
+          "pid": 571,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/Software Update.app/Contents/Resources/suhelperd",
+          "memMb": 41,
+          "etimeSec": 1987848
+        },
+        {
+          "pid": 71048,
+          "ppid": 1,
+          "comm": "/usr/libexec/diskimagesiod",
+          "memMb": 40,
+          "etimeSec": 1798306
+        },
+        {
+          "pid": 526,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/Software Update.app/Contents/Resources/softwareupdated",
+          "memMb": 40,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 5483,
+          "ppid": 1,
+          "comm": "/Library/Input Methods/Squirrel.app/Contents/MacOS/Squirrel",
+          "memMb": 40,
+          "etimeSec": 1791555
+        },
+        {
+          "pid": 97109,
+          "ppid": 8229,
+          "comm": "herdr",
+          "memMb": 38,
+          "etimeSec": 592569
+        },
+        {
+          "pid": 48124,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService",
+          "memMb": 36,
+          "etimeSec": 55571
+        },
+        {
+          "pid": 584,
+          "ppid": 1,
+          "comm": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN",
+          "memMb": 33,
+          "etimeSec": 1987848
+        },
+        {
+          "pid": 82575,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/SiriTTSService.framework/sirittsd",
+          "memMb": 33,
+          "etimeSec": 28125
+        },
+        {
+          "pid": 48245,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+          "memMb": 32,
+          "etimeSec": 55556
+        },
+        {
+          "pid": 91181,
+          "ppid": 1,
+          "comm": "node",
+          "memMb": 30,
+          "etimeSec": 663217
+        },
+        {
+          "pid": 95954,
+          "ppid": 1,
+          "comm": "/Applications/Rectangle.app/Contents/MacOS/Rectangle",
+          "memMb": 30,
+          "etimeSec": 1792166
+        },
+        {
+          "pid": 543,
+          "ppid": 1,
+          "comm": "/Library/Application Support/org.pqrs/Karabiner-Elements/Karabiner-Core-Service.app/Contents/MacOS/Karabiner-Core-Service",
+          "memMb": 29,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 31393,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/managedcorespotlightd",
+          "memMb": 28,
+          "etimeSec": 1790966
+        },
+        {
+          "pid": 786,
+          "ppid": 1,
+          "comm": "/opt/homebrew/bin/cloudflared",
+          "memMb": 27,
+          "etimeSec": 1987843
+        },
+        {
+          "pid": 36421,
+          "ppid": 1,
+          "comm": "/System/Applications/TextEdit.app/Contents/MacOS/TextEdit",
+          "memMb": 27,
+          "etimeSec": 505274
+        },
+        {
+          "pid": 94508,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/WindowManager.app/Contents/MacOS/WindowManager",
+          "memMb": 27,
+          "etimeSec": 1792193
+        },
+        {
+          "pid": 95942,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/TextInputMenuAgent.app/Contents/MacOS/TextInputMenuAgent",
+          "memMb": 27,
+          "etimeSec": 1792167
+        },
+        {
+          "pid": 417,
+          "ppid": 1,
+          "comm": "/usr/sbin/coreaudiod",
+          "memMb": 26,
+          "etimeSec": 1987850
+        },
+        {
+          "pid": 95929,
+          "ppid": 1,
+          "comm": "Contents/MacOS/Support",
+          "memMb": 25,
+          "etimeSec": 1792167
+        },
+        {
+          "pid": 376,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/launchservicesd",
+          "memMb": 24,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 36363,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/PackageKit.framework/Resources/installd",
+          "memMb": 24,
+          "etimeSec": 56650
+        },
+        {
+          "pid": 30421,
+          "ppid": 1,
+          "comm": "/System/Applications/Weather.app/Contents/PlugIns/WeatherWidget.appex/Contents/MacOS/WeatherWidget",
+          "memMb": 24,
+          "etimeSec": 63984
+        },
+        {
+          "pid": 333,
+          "ppid": 1,
+          "comm": "/usr/libexec/logd",
+          "memMb": 23,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 30422,
+          "ppid": 1,
+          "comm": "/System/Applications/Stocks.app/Contents/PlugIns/StocksWidget.appex/Contents/MacOS/StocksWidget",
+          "memMb": 23,
+          "etimeSec": 63984
+        },
+        {
+          "pid": 53346,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+          "memMb": 22,
+          "etimeSec": 1374029
+        },
+        {
+          "pid": 94900,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/TextInputUIMacHelper.framework/Versions/A/XPCServices/CursorUIViewService.xpc/Contents/MacOS/CursorUIViewService",
+          "memMb": 22,
+          "etimeSec": 1792188
+        },
+        {
+          "pid": 36152,
+          "ppid": 1,
+          "comm": "/System/iOSSupport/System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU",
+          "memMb": 21,
+          "etimeSec": 56695
+        },
+        {
+          "pid": 1,
+          "ppid": 0,
+          "comm": "/sbin/launchd",
+          "memMb": 20,
+          "etimeSec": 1987981
+        },
+        {
+          "pid": 94784,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/WallpaperAgent.app/Contents/MacOS/WallpaperAgent",
+          "memMb": 20,
+          "etimeSec": 1792189
+        },
+        {
+          "pid": 662,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/LocalAuthentication.framework/Support/coreauthd",
+          "memMb": 19,
+          "etimeSec": 1987846
+        },
+        {
+          "pid": 94797,
+          "ppid": 1,
+          "comm": "/System/Library/ExtensionKit/Extensions/WallpaperVideoExtension.appex/Contents/MacOS/WallpaperVideoExtension",
+          "memMb": 19,
+          "etimeSec": 1792189
+        },
+        {
+          "pid": 42243,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/CoreServicesUIAgent.app/Contents/MacOS/CoreServicesUIAgent",
+          "memMb": 19,
+          "etimeSec": 83439
+        },
+        {
+          "pid": 16260,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/UserNotificationCenter.app/Contents/MacOS/UserNotificationCenter",
+          "memMb": 18,
+          "etimeSec": 1206354
+        },
+        {
+          "pid": 48492,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/PhotoAnalysis.framework/Versions/A/Support/photoanalysisd",
+          "memMb": 17,
+          "etimeSec": 55512
+        },
+        {
+          "pid": 60070,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService",
+          "memMb": 17,
+          "etimeSec": 37
+        },
+        {
+          "pid": 95933,
+          "ppid": 1,
+          "comm": "/Library/Application Support/org.pqrs/Karabiner-Elements/Karabiner-Core-Service.app/Contents/MacOS/Karabiner-Core-Service",
+          "memMb": 17,
+          "etimeSec": 1792167
+        },
+        {
+          "pid": 48519,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/PowerChime.app/Contents/MacOS/PowerChime",
+          "memMb": 17,
+          "etimeSec": 1723897
+        },
+        {
+          "pid": 357,
+          "ppid": 1,
+          "comm": "/usr/libexec/watchdogd",
+          "memMb": 16,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 27045,
+          "ppid": 1,
+          "comm": "/System/Library/Services/AppleSpell.service/Contents/MacOS/AppleSpell",
+          "memMb": 16,
+          "etimeSec": 78601
+        },
+        {
+          "pid": 28471,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/DiskImages.framework/Resources/diskimages-helper",
+          "memMb": 16,
+          "etimeSec": 1288324
+        },
+        {
+          "pid": 35354,
+          "ppid": 1,
+          "comm": "/usr/libexec/routined",
+          "memMb": 16,
+          "etimeSec": 73318
+        },
+        {
+          "pid": 46889,
+          "ppid": 1,
+          "comm": "/System/Library/ExtensionKit/Extensions/TextThumbnailExtension.appex/Contents/MacOS/TextThumbnailExtension",
+          "memMb": 16,
+          "etimeSec": 241
+        },
+        {
+          "pid": 48452,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/PhotoLibraryServices.framework/Versions/A/Support/photolibraryd",
+          "memMb": 16,
+          "etimeSec": 55514
+        },
+        {
+          "pid": 56452,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/HomeKitDaemon.framework/Support/homed",
+          "memMb": 16,
+          "etimeSec": 171464
+        },
+        {
+          "pid": 0,
+          "ppid": 0,
+          "comm": "(pid 0 已結束)",
+          "memMb": 16,
+          "etimeSec": 0
+        },
+        {
+          "pid": 30440,
+          "ppid": 1,
+          "comm": "/System/Applications/Calendar.app/Contents/PlugIns/CalendarWidgetExtension.appex/Contents/MacOS/CalendarWidgetExtension",
+          "memMb": 16,
+          "etimeSec": 63983
+        },
+        {
+          "pid": 94579,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/Contents/MacOS/identityservicesd",
+          "memMb": 16,
+          "etimeSec": 1792192
+        },
+        {
+          "pid": 30001,
+          "ppid": 1,
+          "comm": "/usr/libexec/PerfPowerServices",
+          "memMb": 15,
+          "etimeSec": 73840
+        },
+        {
+          "pid": 30410,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod",
+          "memMb": 15,
+          "etimeSec": 63986
+        },
+        {
+          "pid": 37078,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/IntelligencePlatformCompute.framework/Versions/A/XPCServices/IntelligencePlatformComputeService.xpc/Contents/MacOS/IntelligencePlatformComputeService",
+          "memMb": 15,
+          "etimeSec": 56525
+        },
+        {
+          "pid": 65172,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/LocalAuthentication.framework/Support/coreautha.bundle/Contents/MacOS/coreautha",
+          "memMb": 15,
+          "etimeSec": 76568
+        },
+        {
+          "pid": 70991,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/UIFoundation.framework/Versions/A/XPCServices/nsattributedstringagent.xpc/Contents/MacOS/nsattributedstringagent",
+          "memMb": 15,
+          "etimeSec": 60377
+        },
+        {
+          "pid": 94677,
+          "ppid": 1,
+          "comm": "/usr/libexec/sharingd",
+          "memMb": 15,
+          "etimeSec": 1792191
+        },
+        {
+          "pid": 30446,
+          "ppid": 1,
+          "comm": "/System/Applications/Clock.app/Contents/PlugIns/WorldClockWidget.appex/Contents/MacOS/WorldClockWidget",
+          "memMb": 15,
+          "etimeSec": 63983
+        },
+        {
+          "pid": 30460,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/Screen Time.app/Contents/PlugIns/ScreenTimeWidgetExtension.appex/Contents/MacOS/ScreenTimeWidgetExtension",
+          "memMb": 15,
+          "etimeSec": 63983
+        },
+        {
+          "pid": 94731,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/SystemUIServer.app/Contents/MacOS/SystemUIServer",
+          "memMb": 15,
+          "etimeSec": 1792190
+        },
+        {
+          "pid": 363,
+          "ppid": 1,
+          "comm": "/usr/libexec/kernelmanagerd",
+          "memMb": 14,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 386,
+          "ppid": 1,
+          "comm": "/usr/libexec/dasd",
+          "memMb": 14,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 14191,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+          "memMb": 14,
+          "etimeSec": 78990
+        },
+        {
+          "pid": 36750,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/iconservicesagent",
+          "memMb": 14,
+          "etimeSec": 56604
+        },
+        {
+          "pid": 85958,
+          "ppid": 1,
+          "comm": "/Users/me/.codex/packages/app-server-daemon/releases/0.166.0-aarch64-apple-darwin/bin/codex",
+          "memMb": 14,
+          "etimeSec": 1159209
+        },
+        {
+          "pid": 32565,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/TextInputSwitcher.app/Contents/MacOS/TextInputSwitcher",
+          "memMb": 14,
+          "etimeSec": 73532
+        },
+        {
+          "pid": 33520,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/UIKitSystem.app/Contents/MacOS/UIKitSystem",
+          "memMb": 14,
+          "etimeSec": 1175879
+        },
+        {
+          "pid": 88866,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/OSDUIHelper.app/Contents/MacOS/OSDUIHelper",
+          "memMb": 14,
+          "etimeSec": 67803
+        },
+        {
+          "pid": 91850,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/AppSSO.framework/Support/AppSSOAgent.app/Contents/MacOS/AppSSOAgent",
+          "memMb": 14,
+          "etimeSec": 80329
+        },
+        {
+          "pid": 95938,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/AirPlayUIAgent.app/Contents/MacOS/AirPlayUIAgent",
+          "memMb": 14,
+          "etimeSec": 1792167
+        },
+        {
+          "pid": 373,
+          "ppid": 1,
+          "comm": "/usr/libexec/opendirectoryd",
+          "memMb": 13,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 397,
+          "ppid": 1,
+          "comm": "/usr/sbin/bluetoothd",
+          "memMb": 13,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 414,
+          "ppid": 1,
+          "comm": "/usr/libexec/airportd",
+          "memMb": 13,
+          "etimeSec": 1987850
+        },
+        {
+          "pid": 3960,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/AppStoreDaemon.framework/Support/appstored",
+          "memMb": 13,
+          "etimeSec": 811573
+        },
+        {
+          "pid": 12195,
+          "ppid": 1,
+          "comm": "/usr/libexec/duetexpertd",
+          "memMb": 13,
+          "etimeSec": 79310
+        },
+        {
+          "pid": 36422,
+          "ppid": 1,
+          "comm": "/usr/libexec/networkserviceproxy",
+          "memMb": 13,
+          "etimeSec": 56646
+        },
+        {
+          "pid": 36475,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/AppleMediaServicesUI.framework/amsengagementd",
+          "memMb": 13,
+          "etimeSec": 56644
+        },
+        {
+          "pid": 43534,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService",
+          "memMb": 13,
+          "etimeSec": 363
+        },
+        {
+          "pid": 94507,
+          "ppid": 1,
+          "comm": "/usr/sbin/universalaccessd",
+          "memMb": 13,
+          "etimeSec": 1792193
+        },
+        {
+          "pid": 94644,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd",
+          "memMb": 13,
+          "etimeSec": 1792191
+        },
+        {
+          "pid": 94732,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Support/fontd",
+          "memMb": 13,
+          "etimeSec": 1792190
+        },
+        {
+          "pid": 96879,
+          "ppid": 1,
+          "comm": "/usr/libexec/remindd",
+          "memMb": 13,
+          "etimeSec": 4144
+        },
+        {
+          "pid": 94899,
+          "ppid": 1,
+          "comm": "/System/Library/Input Methods/PressAndHold.app/Contents/PlugIns/PAH_Extension.appex/Contents/MacOS/PAH_Extension",
+          "memMb": 13,
+          "etimeSec": 1792188
+        },
+        {
+          "pid": 412,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/coreservicesd",
+          "memMb": 12,
+          "etimeSec": 1987850
+        },
+        {
+          "pid": 11949,
+          "ppid": 1,
+          "comm": "/usr/libexec/transparencyd",
+          "memMb": 12,
+          "etimeSec": 43335
+        },
+        {
+          "pid": 22125,
+          "ppid": 1,
+          "comm": "/usr/libexec/searchpartyuseragent",
+          "memMb": 12,
+          "etimeSec": 294873
+        },
+        {
+          "pid": 36419,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/VoiceShortcuts.framework/Versions/A/Support/siriactionsd",
+          "memMb": 12,
+          "etimeSec": 56646
+        },
+        {
+          "pid": 43533,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService",
+          "memMb": 12,
+          "etimeSec": 363
+        },
+        {
+          "pid": 60757,
+          "ppid": 59961,
+          "comm": "(Google Chrome He)",
+          "memMb": 12,
+          "etimeSec": 12
+        },
+        {
+          "pid": 70990,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/SoftwareUpdate.framework/Resources/SoftwareUpdateNotificationManager.app/Contents/MacOS/SoftwareUpdateNotificationManager",
+          "memMb": 12,
+          "etimeSec": 60377
+        },
+        {
+          "pid": 94671,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/WiFiAgent.app/Contents/MacOS/WiFiAgent",
+          "memMb": 12,
+          "etimeSec": 1792191
+        },
+        {
+          "pid": 94790,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/IMCore.framework/imagent.app/Contents/MacOS/imagent",
+          "memMb": 12,
+          "etimeSec": 1792189
+        },
+        {
+          "pid": 382,
+          "ppid": 1,
+          "comm": "/usr/libexec/locationd",
+          "memMb": 11,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 575,
+          "ppid": 1,
+          "comm": "/usr/libexec/searchpartyd",
+          "memMb": 11,
+          "etimeSec": 1987848
+        },
+        {
+          "pid": 24988,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/AppStoreDaemon.framework/Support/appstoreagent",
+          "memMb": 11,
+          "etimeSec": 40391
+        },
+        {
+          "pid": 36620,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/Contacts.framework/Support/contactsd",
+          "memMb": 11,
+          "etimeSec": 56631
+        },
+        {
+          "pid": 85291,
+          "ppid": 1,
+          "comm": "/usr/libexec/knowledge-agent",
+          "memMb": 11,
+          "etimeSec": 58549
+        },
+        {
+          "pid": 94573,
+          "ppid": 1,
+          "comm": "/usr/sbin/usernoted",
+          "memMb": 11,
+          "etimeSec": 1792192
+        },
+        {
+          "pid": 51269,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/Noticeboard.framework/Versions/A/Resources/nbagent.app/Contents/MacOS/nbagent",
+          "memMb": 11,
+          "etimeSec": 150
+        },
+        {
+          "pid": 409,
+          "ppid": 1,
+          "comm": "/usr/libexec/runningboardd",
+          "memMb": 10,
+          "etimeSec": 1987850
+        },
+        {
+          "pid": 7388,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/AssistantServices.framework/Versions/A/Support/assistantd",
+          "memMb": 10,
+          "etimeSec": 65682
+        },
+        {
+          "pid": 9654,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/UIFoundation.framework/Versions/A/XPCServices/nsattributedstringagent.xpc/Contents/MacOS/nsattributedstringagent",
+          "memMb": 10,
+          "etimeSec": 43794
+        },
+        {
+          "pid": 11951,
+          "ppid": 1,
+          "comm": "/usr/libexec/mobileassetd",
+          "memMb": 10,
+          "etimeSec": 79358
+        },
+        {
+          "pid": 32492,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/PassKitCore.framework/passd",
+          "memMb": 10,
+          "etimeSec": 425576
+        },
+        {
+          "pid": 35907,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd",
+          "memMb": 10,
+          "etimeSec": 56718
+        },
+        {
+          "pid": 36617,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/DoNotDisturbServer.framework/Support/donotdisturbd",
+          "memMb": 10,
+          "etimeSec": 56631
+        },
+        {
+          "pid": 43774,
+          "ppid": 1,
+          "comm": "/usr/libexec/tipsd",
+          "memMb": 10,
+          "etimeSec": 260340
+        },
+        {
+          "pid": 62849,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/DataAccess.framework/Support/dataaccessd",
+          "memMb": 10,
+          "etimeSec": 133655
+        },
+        {
+          "pid": 84079,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd",
+          "memMb": 10,
+          "etimeSec": 58695
+        },
+        {
+          "pid": 94473,
+          "ppid": 1,
+          "comm": "/usr/libexec/UserEventAgent",
+          "memMb": 10,
+          "etimeSec": 1792194
+        },
+        {
+          "pid": 94571,
+          "ppid": 1,
+          "comm": "/usr/libexec/rapportd",
+          "memMb": 10,
+          "etimeSec": 1792192
+        },
+        {
+          "pid": 34006,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/CoreLocationAgent.app/Contents/MacOS/CoreLocationAgent",
+          "memMb": 10,
+          "etimeSec": 73461
+        },
+        {
+          "pid": 335,
+          "ppid": 1,
+          "comm": "/usr/libexec/UserEventAgent",
+          "memMb": 10,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 36227,
+          "ppid": 1,
+          "comm": "/usr/libexec/siriknowledged",
+          "memMb": 10,
+          "etimeSec": 56679
+        },
+        {
+          "pid": 36146,
+          "ppid": 1,
+          "comm": "/System/iOSSupport/System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.Networking.xpc/Contents/MacOS/com.apple.WebKit.Networking",
+          "memMb": 10,
+          "etimeSec": 56695
+        },
+        {
+          "pid": 53324,
+          "ppid": 1,
+          "comm": "/usr/libexec/secd",
+          "memMb": 10,
+          "etimeSec": 1374029
+        },
+        {
+          "pid": 42863,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CalendarDaemon.framework/Support/calaccessd",
+          "memMb": 9,
+          "etimeSec": 72750
+        },
+        {
+          "pid": 66790,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/QuickLookUI.framework/Versions/A/PlugIns/QLPreviewGenerationExtension.appex/Contents/MacOS/QLPreviewGenerationExtension",
+          "memMb": 9,
+          "etimeSec": 332260
+        },
+        {
+          "pid": 92559,
+          "ppid": 1,
+          "comm": "/usr/libexec/trustd",
+          "memMb": 9,
+          "etimeSec": 307200
+        },
+        {
+          "pid": 36464,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/QuickLookThumbnailing.framework/Support/com.apple.quicklook.ThumbnailsAgent",
+          "memMb": 9,
+          "etimeSec": 56644
+        },
+        {
+          "pid": 36241,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CloudTelemetry.framework/Versions/A/XPCServices/CloudTelemetryService.xpc/Contents/MacOS/CloudTelemetryService",
+          "memMb": 9,
+          "etimeSec": 56677
+        },
+        {
+          "pid": 61030,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/UniversalAccess.framework/Versions/A/Resources/AXVisualSupportAgent.app/Contents/MacOS/AXVisualSupportAgent",
+          "memMb": 9,
+          "etimeSec": 9
+        },
+        {
+          "pid": 39300,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/FinanceKit.framework/financed",
+          "memMb": 9,
+          "etimeSec": 632
+        },
+        {
+          "pid": 92776,
+          "ppid": 1,
+          "comm": "/usr/libexec/trustd",
+          "memMb": 9,
+          "etimeSec": 306229
+        },
+        {
+          "pid": 89986,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CoreParsec.framework/parsecd",
+          "memMb": 9,
+          "etimeSec": 48072
+        },
+        {
+          "pid": 27695,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/AuthKit.framework/Versions/A/Support/akd",
+          "memMb": 9,
+          "etimeSec": 1791050
+        },
+        {
+          "pid": 94640,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/StatusKit.framework/StatusKitAgent",
+          "memMb": 9,
+          "etimeSec": 1792191
+        },
+        {
+          "pid": 89987,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/iTunesCloud.framework/Support/itunescloudd",
+          "memMb": 9,
+          "etimeSec": 48072
+        },
+        {
+          "pid": 39318,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/AMPLibrary.framework/Versions/A/Support/AMPLibraryAgent",
+          "memMb": 9,
+          "etimeSec": 627
+        },
+        {
+          "pid": 48525,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/Versions/A/intelligenceplatformd",
+          "memMb": 9,
+          "etimeSec": 55505
+        },
+        {
+          "pid": 53769,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/audioaccessoryd",
+          "memMb": 9,
+          "etimeSec": 210721
+        },
+        {
+          "pid": 36224,
+          "ppid": 1,
+          "comm": "/usr/libexec/replayd",
+          "memMb": 9,
+          "etimeSec": 56679
+        },
+        {
+          "pid": 66904,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/talagentd",
+          "memMb": 9,
+          "etimeSec": 160857
+        },
+        {
+          "pid": 36550,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/AXAssetLoader.framework/Support/axassetsd",
+          "memMb": 9,
+          "etimeSec": 56635
+        },
+        {
+          "pid": 88804,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/ControlCenter.app/Contents/XPCServices/ControlCenterHelper.xpc/Contents/MacOS/ControlCenterHelper",
+          "memMb": 9,
+          "etimeSec": 67817
+        },
+        {
+          "pid": 50388,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/IMDPersistence.framework/XPCServices/IMDPersistenceAgent.xpc/Contents/MacOS/IMDPersistenceAgent",
+          "memMb": 8,
+          "etimeSec": 55126
+        },
+        {
+          "pid": 53330,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/BiomeStreams.framework/Support/BiomeAgent",
+          "memMb": 8,
+          "etimeSec": 1374029
+        },
+        {
+          "pid": 30526,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/Keychain Circle Notification.app/Contents/MacOS/Keychain Circle Notification",
+          "memMb": 8,
+          "etimeSec": 73718
+        },
+        {
+          "pid": 36418,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/iCloudDriveCore.framework/Versions/A/Support/bird",
+          "memMb": 8,
+          "etimeSec": 56646
+        },
+        {
+          "pid": 37665,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Support/BackgroundTaskManagementAgent.app/Contents/MacOS/BackgroundTaskManagementAgent",
+          "memMb": 8,
+          "etimeSec": 73076
+        },
+        {
+          "pid": 29411,
+          "ppid": 3173,
+          "comm": "-zsh",
+          "memMb": 8,
+          "etimeSec": 597748
+        },
+        {
+          "pid": 54491,
+          "ppid": 3173,
+          "comm": "-zsh",
+          "memMb": 8,
+          "etimeSec": 1727361
+        },
+        {
+          "pid": 65081,
+          "ppid": 3173,
+          "comm": "-zsh",
+          "memMb": 8,
+          "etimeSec": 332278
+        },
+        {
+          "pid": 94852,
+          "ppid": 1,
+          "comm": "/usr/libexec/avconferenced",
+          "memMb": 8,
+          "etimeSec": 1792188
+        },
+        {
+          "pid": 95926,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd",
+          "memMb": 8,
+          "etimeSec": 1792167
+        },
+        {
+          "pid": 4079,
+          "ppid": 3173,
+          "comm": "-zsh",
+          "memMb": 8,
+          "etimeSec": 1987722
+        },
+        {
+          "pid": 36443,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CloudTelemetry.framework/Versions/A/XPCServices/CloudTelemetryService.xpc/Contents/MacOS/CloudTelemetryService",
+          "memMb": 8,
+          "etimeSec": 56645
+        },
+        {
+          "pid": 375,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/ApplePushService.framework/apsd",
+          "memMb": 8,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 36442,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+          "memMb": 8,
+          "etimeSec": 56645
+        },
+        {
+          "pid": 73156,
+          "ppid": 94634,
+          "comm": "-zsh",
+          "memMb": 8,
+          "etimeSec": 158017
+        },
+        {
+          "pid": 48120,
+          "ppid": 1,
+          "comm": "/usr/libexec/milod",
+          "memMb": 8,
+          "etimeSec": 55571
+        },
+        {
+          "pid": 44857,
+          "ppid": 3173,
+          "comm": "-zsh",
+          "memMb": 8,
+          "etimeSec": 260155
+        },
+        {
+          "pid": 58533,
+          "ppid": 3173,
+          "comm": "-zsh",
+          "memMb": 8,
+          "etimeSec": 82
+        },
+        {
+          "pid": 97039,
+          "ppid": 3173,
+          "comm": "-zsh",
+          "memMb": 8,
+          "etimeSec": 172127
+        },
+        {
+          "pid": 3709,
+          "ppid": 3173,
+          "comm": "-zsh",
+          "memMb": 8,
+          "etimeSec": 1987722
+        },
+        {
+          "pid": 457,
+          "ppid": 1,
+          "comm": "/usr/sbin/mDNSResponder",
+          "memMb": 8,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 36456,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/AppleMediaServices.framework/Resources/amsaccountsd",
+          "memMb": 8,
+          "etimeSec": 56644
+        },
+        {
+          "pid": 49314,
+          "ppid": 3173,
+          "comm": "-zsh",
+          "memMb": 8,
+          "etimeSec": 190
+        },
+        {
+          "pid": 30521,
+          "ppid": 1,
+          "comm": "/System/Applications/Podcasts.app/Contents/PlugIns/PodcastsWidget.appex/Contents/MacOS/PodcastsWidget",
+          "memMb": 8,
+          "etimeSec": 63979
+        },
+        {
+          "pid": 8229,
+          "ppid": 94634,
+          "comm": "-zsh",
+          "memMb": 8,
+          "etimeSec": 1791372
+        },
+        {
+          "pid": 12072,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CoreDuetContext.framework/Resources/ContextStoreAgent",
+          "memMb": 8,
+          "etimeSec": 79333
+        },
+        {
+          "pid": 460,
+          "ppid": 1,
+          "comm": "/usr/libexec/symptomsd",
+          "memMb": 8,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 36618,
+          "ppid": 1,
+          "comm": "/usr/libexec/findmylocateagent",
+          "memMb": 8,
+          "etimeSec": 56631
+        },
+        {
+          "pid": 39977,
+          "ppid": 3173,
+          "comm": "-zsh",
+          "memMb": 8,
+          "etimeSec": 557
+        },
+        {
+          "pid": 73567,
+          "ppid": 1,
+          "comm": "/usr/libexec/adprivacyd",
+          "memMb": 8,
+          "etimeSec": 51647
+        },
+        {
+          "pid": 35910,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/XPCServices/com.apple.geod.xpc/Contents/MacOS/com.apple.geod",
+          "memMb": 8,
+          "etimeSec": 56718
+        },
+        {
+          "pid": 48123,
+          "ppid": 1,
+          "comm": "/usr/libexec/appleaccountd",
+          "memMb": 7,
+          "etimeSec": 55571
+        },
+        {
+          "pid": 95002,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/Resources/commerce",
+          "memMb": 7,
+          "etimeSec": 1792185
+        },
+        {
+          "pid": 96695,
+          "ppid": 3173,
+          "comm": "-zsh",
+          "memMb": 7,
+          "etimeSec": 498894
+        },
+        {
+          "pid": 94785,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/ViewBridge.framework/Versions/A/XPCServices/ViewBridgeAuxiliary.xpc/Contents/MacOS/ViewBridgeAuxiliary",
+          "memMb": 7,
+          "etimeSec": 1792189
+        },
+        {
+          "pid": 379,
+          "ppid": 1,
+          "comm": "/usr/sbin/securityd",
+          "memMb": 7,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 30423,
+          "ppid": 1,
+          "comm": "/System/Applications/Home.app/Contents/PlugIns/HomeEnergyWidgetsExtension.appex/Contents/MacOS/HomeEnergyWidgetsExtension",
+          "memMb": 7,
+          "etimeSec": 63984
+        },
+        {
+          "pid": 38130,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/ScreenTimeCore.framework/Versions/A/ScreenTimeAgent",
+          "memMb": 7,
+          "etimeSec": 56303
+        },
+        {
+          "pid": 65028,
+          "ppid": 1,
+          "comm": "/usr/libexec/promotedcontentd",
+          "memMb": 7,
+          "etimeSec": 52926
+        },
+        {
+          "pid": 91972,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/iCloudNotification.framework/iCloudNotificationAgent",
+          "memMb": 7,
+          "etimeSec": 26146
+        },
+        {
+          "pid": 542,
+          "ppid": 1,
+          "comm": "/Library/Application Support/org.pqrs/Karabiner-DriverKit-VirtualHIDDevice/Applications/Karabiner-VirtualHIDDevice-Daemon.app/Contents/MacOS/Karabiner-VirtualHIDDevice-Daemon",
+          "memMb": 7,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 402,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreMediaIO.framework/Versions/A/Resources/com.apple.cmio.registerassistantservice",
+          "memMb": 7,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 53332,
+          "ppid": 1,
+          "comm": "/usr/libexec/containermanagerd",
+          "memMb": 7,
+          "etimeSec": 1374029
+        },
+        {
+          "pid": 56984,
+          "ppid": 1,
+          "comm": "/usr/libexec/nsurlsessiond",
+          "memMb": 7,
+          "etimeSec": 326886
+        },
+        {
+          "pid": 496,
+          "ppid": 1,
+          "comm": "/usr/libexec/nsurlsessiond",
+          "memMb": 7,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 36424,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/MediaExtension.framework/Versions/A/Helpers/MENotificationAgent",
+          "memMb": 7,
+          "etimeSec": 56646
+        },
+        {
+          "pid": 411,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CoreDuetContext.framework/Resources/contextstored",
+          "memMb": 7,
+          "etimeSec": 1987850
+        },
+        {
+          "pid": 94476,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/FamilyCircle.framework/Versions/A/Resources/familycircled",
+          "memMb": 7,
+          "etimeSec": 1792193
+        },
+        {
+          "pid": 36208,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/GenerativeExperiencesRuntime.framework/Versions/A/generativeexperiencesd",
+          "memMb": 7,
+          "etimeSec": 56684
+        },
+        {
+          "pid": 35913,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/MapsSync.framework/mapssyncd",
+          "memMb": 7,
+          "etimeSec": 56718
+        },
+        {
+          "pid": 30554,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/Batteries.app/Contents/PlugIns/BatteriesAvocadoWidgetExtension.appex/Contents/MacOS/BatteriesAvocadoWidgetExtension",
+          "memMb": 7,
+          "etimeSec": 63976
+        },
+        {
+          "pid": 36257,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/SyncedDefaults.framework/Support/syncdefaultsd",
+          "memMb": 7,
+          "etimeSec": 56674
+        },
+        {
+          "pid": 744,
+          "ppid": 1,
+          "comm": "/usr/libexec/lsd",
+          "memMb": 7,
+          "etimeSec": 1987844
+        },
+        {
+          "pid": 30540,
+          "ppid": 1,
+          "comm": "/System/Applications/Home.app/Contents/PlugIns/HomeWidget.appex/Contents/MacOS/HomeWidget",
+          "memMb": 7,
+          "etimeSec": 63978
+        },
+        {
+          "pid": 30432,
+          "ppid": 1,
+          "comm": "/System/Applications/FindMy.app/Contents/PlugIns/FindMyWidgetPeople.appex/Contents/MacOS/FindMyWidgetPeople",
+          "memMb": 7,
+          "etimeSec": 63984
+        },
+        {
+          "pid": 346,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/powerd.bundle/powerd",
+          "memMb": 7,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 30427,
+          "ppid": 1,
+          "comm": "/System/Applications/FindMy.app/Contents/PlugIns/FindMyWidgetItems.appex/Contents/MacOS/FindMyWidgetItems",
+          "memMb": 7,
+          "etimeSec": 63984
+        },
+        {
+          "pid": 36425,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/OnDeviceStorage.framework/Support/amsondevicestoraged",
+          "memMb": 7,
+          "etimeSec": 56645
+        },
+        {
+          "pid": 731,
+          "ppid": 1,
+          "comm": "/usr/libexec/wifianalyticsd",
+          "memMb": 7,
+          "etimeSec": 1987844
+        },
+        {
+          "pid": 94762,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/InputMethodKit.framework/Resources/imklaunchagent",
+          "memMb": 7,
+          "etimeSec": 1792190
+        },
+        {
+          "pid": 1677,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdbulkimport",
+          "memMb": 7,
+          "etimeSec": 1987833
+        },
+        {
+          "pid": 94739,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/MediaRemote.framework/Support/mediaremoted",
+          "memMb": 7,
+          "etimeSec": 1792190
+        },
+        {
+          "pid": 48522,
+          "ppid": 1,
+          "comm": "cloudphotod",
+          "memMb": 7,
+          "etimeSec": 55507
+        },
+        {
+          "pid": 90383,
+          "ppid": 1,
+          "comm": "/System/Cryptexes/App/System/Library/CoreServices/SafariSupport.bundle/Contents/MacOS/SafariBookmarksSyncAgent",
+          "memMb": 7,
+          "etimeSec": 5570
+        },
+        {
+          "pid": 36413,
+          "ppid": 1,
+          "comm": "/usr/libexec/trustd",
+          "memMb": 7,
+          "etimeSec": 56646
+        },
+        {
+          "pid": 48295,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/ReplicatorCore.framework/Support/replicatord",
+          "memMb": 7,
+          "etimeSec": 55544
+        },
+        {
+          "pid": 35991,
+          "ppid": 1,
+          "comm": "/usr/libexec/triald",
+          "memMb": 7,
+          "etimeSec": 56701
+        },
+        {
+          "pid": 415,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CoreAnalytics.framework/Support/analyticsd",
+          "memMb": 7,
+          "etimeSec": 1987850
+        },
+        {
+          "pid": 36537,
+          "ppid": 1,
+          "comm": "/usr/libexec/coreduetd",
+          "memMb": 7,
+          "etimeSec": 56639
+        },
+        {
+          "pid": 95940,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/diagnostics_agent",
+          "memMb": 6,
+          "etimeSec": 1792167
+        },
+        {
+          "pid": 94765,
+          "ppid": 1,
+          "comm": "/usr/libexec/ContinuityCaptureAgent",
+          "memMb": 6,
+          "etimeSec": 1792190
+        },
+        {
+          "pid": 26669,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreTelephony.framework/Support/CommCenter",
+          "memMb": 6,
+          "etimeSec": 57280
+        },
+        {
+          "pid": 529,
+          "ppid": 1,
+          "comm": "/usr/libexec/modelmanagerd",
+          "memMb": 6,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 94022,
+          "ppid": 1,
+          "comm": "/usr/libexec/configd",
+          "memMb": 6,
+          "etimeSec": 1792240
+        },
+        {
+          "pid": 35989,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/SafariSafeBrowsing.framework/com.apple.Safari.SafeBrowsing.Service",
+          "memMb": 6,
+          "etimeSec": 56702
+        },
+        {
+          "pid": 48417,
+          "ppid": 1,
+          "comm": "/System/Cryptexes/App/usr/libexec/AuthenticationServicesAgent",
+          "memMb": 6,
+          "etimeSec": 71700
+        },
+        {
+          "pid": 16796,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/TextToSpeechVoiceBankingSupport.framework/Support/voicebankingd",
+          "memMb": 6,
+          "etimeSec": 20984
+        },
+        {
+          "pid": 36332,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/TVIdleServices.framework/idleassetsd",
+          "memMb": 6,
+          "etimeSec": 56657
+        },
+        {
+          "pid": 96861,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/FileProviderDaemon.framework/XPCServices/FPCKService.xpc/Contents/MacOS/FPCKService",
+          "memMb": 6,
+          "etimeSec": 4146
+        },
+        {
+          "pid": 39071,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CloudTelemetry.framework/Versions/A/XPCServices/CloudTelemetryService.xpc/Contents/MacOS/CloudTelemetryService",
+          "memMb": 6,
+          "etimeSec": 649
+        },
+        {
+          "pid": 36373,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/ReportCrash",
+          "memMb": 6,
+          "etimeSec": 56648
+        },
+        {
+          "pid": 36465,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd",
+          "memMb": 6,
+          "etimeSec": 56644
+        },
+        {
+          "pid": 39074,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CloudTelemetry.framework/Versions/A/XPCServices/CloudTelemetryService.xpc/Contents/MacOS/CloudTelemetryService",
+          "memMb": 6,
+          "etimeSec": 649
+        },
+        {
+          "pid": 94561,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/UserNotificationsCore.framework/Support/usernotificationsd",
+          "memMb": 6,
+          "etimeSec": 1792192
+        },
+        {
+          "pid": 36438,
+          "ppid": 1,
+          "comm": "/usr/libexec/swtransparencyd",
+          "memMb": 6,
+          "etimeSec": 56645
+        },
+        {
+          "pid": 48459,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CloudTelemetry.framework/Versions/A/XPCServices/CloudTelemetryService.xpc/Contents/MacOS/CloudTelemetryService",
+          "memMb": 6,
+          "etimeSec": 55514
+        },
+        {
+          "pid": 60055,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/SiriTTSService.framework/Versions/A/XPCServices/com.apple.SiriTTSService.TrialProxy.xpc/Contents/MacOS/com.apple.SiriTTSService.TrialProxy",
+          "memMb": 6,
+          "etimeSec": 39
+        },
+        {
+          "pid": 36238,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/Security.framework/Versions/A/XPCServices/TrustedPeersHelper.xpc/Contents/MacOS/TrustedPeersHelper",
+          "memMb": 6,
+          "etimeSec": 56678
+        },
+        {
+          "pid": 36502,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/RemoteManagement.framework/remotemanagementd",
+          "memMb": 6,
+          "etimeSec": 56642
+        },
+        {
+          "pid": 413,
+          "ppid": 1,
+          "comm": "/usr/libexec/lsd",
+          "memMb": 6,
+          "etimeSec": 1987850
+        },
+        {
+          "pid": 36534,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/AppPredictionFoundation.framework/Versions/A/XPCServices/AppPredictionIntentsHelperService.xpc/Contents/MacOS/AppPredictionIntentsHelperService",
+          "memMb": 6,
+          "etimeSec": 56639
+        },
+        {
+          "pid": 36255,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/EmailDaemon.framework/Versions/A/maild",
+          "memMb": 6,
+          "etimeSec": 56674
+        },
+        {
+          "pid": 96375,
+          "ppid": 1,
+          "comm": "/System/Cryptexes/App/usr/libexec/webinspectord",
+          "memMb": 6,
+          "etimeSec": 1792151
+        },
+        {
+          "pid": 87460,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/PrivateCloudCompute.framework/privatecloudcomputed.app/Contents/MacOS/privatecloudcomputed",
+          "memMb": 6,
+          "etimeSec": 48623
+        },
+        {
+          "pid": 48345,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/UsageTracking.framework/Versions/A/UsageTrackingAgent",
+          "memMb": 6,
+          "etimeSec": 55535
+        },
+        {
+          "pid": 12212,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+          "memMb": 6,
+          "etimeSec": 79308
+        },
+        {
+          "pid": 909,
+          "ppid": 1,
+          "comm": "/usr/libexec/gamepolicyd",
+          "memMb": 6,
+          "etimeSec": 1987841
+        },
+        {
+          "pid": 48415,
+          "ppid": 1,
+          "comm": "/usr/libexec/proactived",
+          "memMb": 6,
+          "etimeSec": 71700
+        },
+        {
+          "pid": 22025,
+          "ppid": 1,
+          "comm": "/System/Cryptexes/App/usr/libexec/PasswordBreachAgent",
+          "memMb": 6,
+          "etimeSec": 1791177
+        },
+        {
+          "pid": 46280,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/SiriTTSService.framework/Versions/A/XPCServices/com.apple.SiriTTSService.TrialProxy.xpc/Contents/MacOS/com.apple.SiriTTSService.TrialProxy",
+          "memMb": 6,
+          "etimeSec": 257
+        },
+        {
+          "pid": 36520,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/DiskManagementSubscriber.xpc/Contents/MacOS/DiskManagementSubscriber",
+          "memMb": 6,
+          "etimeSec": 56640
+        },
+        {
+          "pid": 43840,
+          "ppid": 1,
+          "comm": "/usr/libexec/linkd",
+          "memMb": 6,
+          "etimeSec": 72528
+        },
+        {
+          "pid": 30545,
+          "ppid": 1,
+          "comm": "/System/Applications/Reminders.app/Contents/PlugIns/RemindersWidgetExtension.appex/Contents/MacOS/RemindersWidgetExtension",
+          "memMb": 6,
+          "etimeSec": 63978
+        },
+        {
+          "pid": 62990,
+          "ppid": 0,
+          "comm": "(pid 62990 已結束)",
+          "memMb": 6,
+          "etimeSec": 0
+        },
+        {
+          "pid": 30535,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/PeopleViewService.app/Contents/PlugIns/PeopleWidget_macOSExtension.appex/Contents/MacOS/PeopleWidget_macOSExtension",
+          "memMb": 6,
+          "etimeSec": 63978
+        },
+        {
+          "pid": 35916,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/XPCServices/com.apple.geod.xpc/Contents/MacOS/com.apple.geod",
+          "memMb": 6,
+          "etimeSec": 56718
+        },
+        {
+          "pid": 35915,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/XPCServices/com.apple.geod.xpc/Contents/MacOS/com.apple.geod",
+          "memMb": 6,
+          "etimeSec": 56718
+        },
+        {
+          "pid": 40591,
+          "ppid": 1,
+          "comm": "/usr/libexec/mlhostd",
+          "memMb": 6,
+          "etimeSec": 55816
+        },
+        {
+          "pid": 48909,
+          "ppid": 1,
+          "comm": "/usr/libexec/trustd",
+          "memMb": 6,
+          "etimeSec": 35113
+        },
+        {
+          "pid": 35921,
+          "ppid": 1,
+          "comm": "/usr/libexec/trustd",
+          "memMb": 6,
+          "etimeSec": 56718
+        },
+        {
+          "pid": 30527,
+          "ppid": 1,
+          "comm": "/usr/libexec/swcd",
+          "memMb": 6,
+          "etimeSec": 63979
+        },
+        {
+          "pid": 383,
+          "ppid": 1,
+          "comm": "/usr/libexec/nesessionmanager",
+          "memMb": 5,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 48433,
+          "ppid": 1,
+          "comm": "/usr/libexec/PowerUIAgent",
+          "memMb": 5,
+          "etimeSec": 55517
+        },
+        {
+          "pid": 401,
+          "ppid": 1,
+          "comm": "/usr/libexec/AirPlayXPCHelper",
+          "memMb": 5,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 9639,
+          "ppid": 1,
+          "comm": "/usr/libexec/NRDUpdated",
+          "memMb": 5,
+          "etimeSec": 43797
+        },
+        {
+          "pid": 9618,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CloudServices.framework/Helpers/com.apple.sbd",
+          "memMb": 5,
+          "etimeSec": 43800
+        },
+        {
+          "pid": 30548,
+          "ppid": 1,
+          "comm": "/System/Applications/Notes.app/Contents/PlugIns/com.apple.Notes.WidgetExtension.appex/Contents/MacOS/com.apple.Notes.WidgetExtension",
+          "memMb": 5,
+          "etimeSec": 63977
+        },
+        {
+          "pid": 36457,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CloudTelemetry.framework/Versions/A/XPCServices/CloudTelemetryService.xpc/Contents/MacOS/CloudTelemetryService",
+          "memMb": 5,
+          "etimeSec": 56644
+        },
+        {
+          "pid": 77848,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/ContextKit.framework/Versions/A/XPCServices/ContextService.xpc/Contents/MacOS/ContextService",
+          "memMb": 5,
+          "etimeSec": 8143
+        },
+        {
+          "pid": 458,
+          "ppid": 1,
+          "comm": "/usr/libexec/audioclocksyncd",
+          "memMb": 5,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 91981,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/modelcatalogd",
+          "memMb": 5,
+          "etimeSec": 26145
+        },
+        {
+          "pid": 36489,
+          "ppid": 1,
+          "comm": "/usr/libexec/containermanagerd_system",
+          "memMb": 5,
+          "etimeSec": 56643
+        },
+        {
+          "pid": 420,
+          "ppid": 1,
+          "comm": "/usr/libexec/eligibilityd",
+          "memMb": 5,
+          "etimeSec": 1987850
+        },
+        {
+          "pid": 36449,
+          "ppid": 1,
+          "comm": "/usr/libexec/pkd",
+          "memMb": 5,
+          "etimeSec": 56645
+        },
+        {
+          "pid": 77847,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/ContextKit.framework/Versions/A/XPCServices/ContextService.xpc/Contents/MacOS/ContextService",
+          "memMb": 5,
+          "etimeSec": 8143
+        },
+        {
+          "pid": 30542,
+          "ppid": 1,
+          "comm": "/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app/Contents/Extensions/SafariWidgetExtension.appex/Contents/MacOS/SafariWidgetExtension",
+          "memMb": 5,
+          "etimeSec": 63978
+        },
+        {
+          "pid": 36467,
+          "ppid": 1,
+          "comm": "/usr/libexec/storagekitd",
+          "memMb": 5,
+          "etimeSec": 56644
+        },
+        {
+          "pid": 36448,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CacheDelete.framework/deleted",
+          "memMb": 5,
+          "etimeSec": 56645
+        },
+        {
+          "pid": 41665,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Resources/backgroundtaskmanagementd",
+          "memMb": 5,
+          "etimeSec": 276654
+        },
+        {
+          "pid": 341,
+          "ppid": 1,
+          "comm": "/usr/sbin/systemstats",
+          "memMb": 5,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 94799,
+          "ppid": 1,
+          "comm": "/usr/libexec/nearbyd",
+          "memMb": 5,
+          "etimeSec": 1792189
+        },
+        {
+          "pid": 22076,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/IMDPersistence.framework/IMAutomaticHistoryDeletionAgent.app/Contents/MacOS/IMAutomaticHistoryDeletionAgent",
+          "memMb": 5,
+          "etimeSec": 1748627
+        },
+        {
+          "pid": 97158,
+          "ppid": 1,
+          "comm": "/usr/libexec/wifivelocityd",
+          "memMb": 5,
+          "etimeSec": 1263373
+        },
+        {
+          "pid": 36423,
+          "ppid": 1,
+          "comm": "/usr/libexec/dmd",
+          "memMb": 5,
+          "etimeSec": 56646
+        },
+        {
+          "pid": 99500,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/diagnosticservicesd",
+          "memMb": 5,
+          "etimeSec": 46004
+        },
+        {
+          "pid": 35904,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/osanalyticshelper",
+          "memMb": 5,
+          "etimeSec": 56718
+        },
+        {
+          "pid": 36513,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/BackgroundTaskManagementSubscriber.xpc/Contents/MacOS/BackgroundTaskManagementSubscriber",
+          "memMb": 5,
+          "etimeSec": 56642
+        },
+        {
+          "pid": 9625,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/GameControllerFoundation.framework/Versions/A/XPCServices/GameControllerConfigService.xpc/Contents/MacOS/GameControllerConfigService",
+          "memMb": 5,
+          "etimeSec": 43799
+        },
+        {
+          "pid": 41257,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/BiomeStreams.framework/Support/biomed",
+          "memMb": 5,
+          "etimeSec": 83577
+        },
+        {
+          "pid": 65024,
+          "ppid": 1,
+          "comm": "/usr/libexec/ciphermld",
+          "memMb": 5,
+          "etimeSec": 52926
+        },
+        {
+          "pid": 548,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreMediaIO.framework/Versions/A/Resources/UVCAssistant.systemextension/Contents/MacOS/UVCAssistant",
+          "memMb": 5,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 37918,
+          "ppid": 1,
+          "comm": "/usr/libexec/findmydeviced",
+          "memMb": 5,
+          "etimeSec": 56345
+        },
+        {
+          "pid": 50711,
+          "ppid": 1,
+          "comm": "/usr/libexec/keyboardservicesd",
+          "memMb": 5,
+          "etimeSec": 55066
+        },
+        {
+          "pid": 400,
+          "ppid": 1,
+          "comm": "/usr/libexec/corebrightnessd",
+          "memMb": 5,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 36458,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XProtectBridgeService.xpc/Contents/MacOS/XProtectBridgeService",
+          "memMb": 5,
+          "etimeSec": 56644
+        },
+        {
+          "pid": 30523,
+          "ppid": 1,
+          "comm": "/System/Applications/Photos.app/Contents/PlugIns/PhotosReliveWidget.appex/Contents/MacOS/PhotosReliveWidget",
+          "memMb": 5,
+          "etimeSec": 63979
+        },
+        {
+          "pid": 94642,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/sharedfilelistd",
+          "memMb": 5,
+          "etimeSec": 1792191
+        },
+        {
+          "pid": 30538,
+          "ppid": 1,
+          "comm": "/System/Applications/Tips.app/Contents/PlugIns/TipsWidgetExtension.appex/Contents/MacOS/TipsWidgetExtension",
+          "memMb": 5,
+          "etimeSec": 63978
+        },
+        {
+          "pid": 89650,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/GeoAnalytics.framework/geoanalyticsd",
+          "memMb": 5,
+          "etimeSec": 48152
+        },
+        {
+          "pid": 35371,
+          "ppid": 1,
+          "comm": "/usr/libexec/wifip2pd",
+          "memMb": 5,
+          "etimeSec": 73317
+        },
+        {
+          "pid": 36225,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/ModelCatalogAgent",
+          "memMb": 5,
+          "etimeSec": 56679
+        },
+        {
+          "pid": 94750,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/Support/fontworker",
+          "memMb": 5,
+          "etimeSec": 1792190
+        },
+        {
+          "pid": 36875,
+          "ppid": 1,
+          "comm": "/usr/libexec/rtcreportingd",
+          "memMb": 5,
+          "etimeSec": 56574
+        },
+        {
+          "pid": 94064,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/AmbientDisplay.framework/Versions/A/XPCServices/com.apple.AmbientDisplayAgent.xpc/Contents/MacOS/com.apple.AmbientDisplayAgent",
+          "memMb": 5,
+          "etimeSec": 1792230
+        },
+        {
+          "pid": 544,
+          "ppid": 1,
+          "comm": "/usr/sbin/appleh13camerad",
+          "memMb": 5,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 48450,
+          "ppid": 1,
+          "comm": "/usr/libexec/symptomsd-diag",
+          "memMb": 5,
+          "etimeSec": 55514
+        },
+        {
+          "pid": 31106,
+          "ppid": 1,
+          "comm": "/usr/libexec/biometrickitd",
+          "memMb": 5,
+          "etimeSec": 63953
+        },
+        {
+          "pid": 37752,
+          "ppid": 1,
+          "comm": "/usr/libexec/findmybeaconingd",
+          "memMb": 5,
+          "etimeSec": 56361
+        },
+        {
+          "pid": 94882,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CloudDocs.framework/PlugIns/com.apple.CloudDocs.iCloudDriveFileProvider.appex/Contents/MacOS/com.apple.CloudDocs.iCloudDriveFileProvider",
+          "memMb": 5,
+          "etimeSec": 1792188
+        },
+        {
+          "pid": 364,
+          "ppid": 1,
+          "comm": "/usr/libexec/diskarbitrationd",
+          "memMb": 5,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 448,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/Security.framework/Versions/A/XPCServices/authd.xpc/Contents/MacOS/authd",
+          "memMb": 5,
+          "etimeSec": 1987850
+        },
+        {
+          "pid": 30530,
+          "ppid": 1,
+          "comm": "/System/Applications/Shortcuts.app/Contents/PlugIns/ShortcutsWidgetExtension.appex/Contents/MacOS/ShortcutsWidgetExtension",
+          "memMb": 5,
+          "etimeSec": 63979
+        },
+        {
+          "pid": 699,
+          "ppid": 1,
+          "comm": "/usr/sbin/distnoted",
+          "memMb": 5,
+          "etimeSec": 1987845
+        },
+        {
+          "pid": 35990,
+          "ppid": 1,
+          "comm": "/usr/libexec/ospredictiond",
+          "memMb": 5,
+          "etimeSec": 56702
+        },
+        {
+          "pid": 39951,
+          "ppid": 1,
+          "comm": "keyboxd",
+          "memMb": 5,
+          "etimeSec": 1984532
+        },
+        {
+          "pid": 1896,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/sharedfilelistd",
+          "memMb": 5,
+          "etimeSec": 1987828
+        },
+        {
+          "pid": 36288,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+          "memMb": 4,
+          "etimeSec": 1790788
+        },
+        {
+          "pid": 39316,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/ContinuousDialogManagerService.framework/assistant_cdmd",
+          "memMb": 4,
+          "etimeSec": 627
+        },
+        {
+          "pid": 60663,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/BusinessChatService.framework/businessservicesd",
+          "memMb": 4,
+          "etimeSec": 17
+        },
+        {
+          "pid": 9626,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/MobileSoftwareUpdate.framework/Support/softwareupdated",
+          "memMb": 4,
+          "etimeSec": 43799
+        },
+        {
+          "pid": 36237,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CoreCDP.framework/Versions/A/Resources/cdpd",
+          "memMb": 4,
+          "etimeSec": 56678
+        },
+        {
+          "pid": 60666,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/MessagesBlastDoorSupport.framework/Versions/A/XPCServices/MessagesBlastDoorService.xpc/Contents/MacOS/MessagesBlastDoorService",
+          "memMb": 4,
+          "etimeSec": 17
+        },
+        {
+          "pid": 11954,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/ProtectedCloudStorage.framework/Helpers/ProtectedCloudKeySyncing",
+          "memMb": 4,
+          "etimeSec": 43335
+        },
+        {
+          "pid": 48125,
+          "ppid": 1,
+          "comm": "/usr/libexec/inputanalyticsd",
+          "memMb": 4,
+          "etimeSec": 55571
+        },
+        {
+          "pid": 53354,
+          "ppid": 1,
+          "comm": "/usr/sbin/cfprefsd",
+          "memMb": 4,
+          "etimeSec": 1374029
+        },
+        {
+          "pid": 408,
+          "ppid": 1,
+          "comm": "/usr/sbin/cfprefsd",
+          "memMb": 4,
+          "etimeSec": 1987850
+        },
+        {
+          "pid": 46866,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/XPCServices/CGPDFService.xpc/Contents/MacOS/CGPDFService",
+          "memMb": 4,
+          "etimeSec": 248
+        },
+        {
+          "pid": 787,
+          "ppid": 1,
+          "comm": "/usr/sbin/filecoordinationd",
+          "memMb": 4,
+          "etimeSec": 1987843
+        },
+        {
+          "pid": 36470,
+          "ppid": 1,
+          "comm": "/usr/libexec/secinitd",
+          "memMb": 4,
+          "etimeSec": 56644
+        },
+        {
+          "pid": 53353,
+          "ppid": 1,
+          "comm": "/usr/sbin/WirelessRadioManagerd",
+          "memMb": 4,
+          "etimeSec": 1374029
+        },
+        {
+          "pid": 77266,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/LocalAuthentication.framework/Support/coreauthd",
+          "memMb": 4,
+          "etimeSec": 151743
+        },
+        {
+          "pid": 90384,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/SocialLayer.framework/sociallayerd.app/Contents/MacOS/sociallayerd",
+          "memMb": 4,
+          "etimeSec": 5569
+        },
+        {
+          "pid": 36330,
+          "ppid": 1,
+          "comm": "/usr/libexec/online-auth-agent",
+          "memMb": 4,
+          "etimeSec": 56657
+        },
+        {
+          "pid": 36239,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/AssetCacheServices.framework/Versions/A/XPCServices/AssetCacheLocatorService.xpc/Contents/MacOS/AssetCacheLocatorService",
+          "memMb": 4,
+          "etimeSec": 56678
+        },
+        {
+          "pid": 31518,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/DeviceCheckInternal.framework/devicecheckd",
+          "memMb": 4,
+          "etimeSec": 17914
+        },
+        {
+          "pid": 39329,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/AMPLibrary.framework/Versions/A/Support/AMPArtworkAgent",
+          "memMb": 4,
+          "etimeSec": 626
+        },
+        {
+          "pid": 36616,
+          "ppid": 1,
+          "comm": "/usr/libexec/secinitd",
+          "memMb": 4,
+          "etimeSec": 56631
+        },
+        {
+          "pid": 24993,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/AppStoreDaemon.framework/Versions/A/XPCServices/com.apple.AppStoreDaemon.StorePrivilegedODRService.xpc/Contents/MacOS/com.apple.AppStoreDaemon.StorePrivilegedODRService",
+          "memMb": 4,
+          "etimeSec": 40390
+        },
+        {
+          "pid": 48052,
+          "ppid": 1,
+          "comm": "/usr/libexec/audioanalyticsd",
+          "memMb": 4,
+          "etimeSec": 55585
+        },
+        {
+          "pid": 52656,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/Synapse.framework/Support/contentlinkingd",
+          "memMb": 4,
+          "etimeSec": 71404
+        },
+        {
+          "pid": 36382,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XprotectService.xpc/Contents/MacOS/XprotectService",
+          "memMb": 4,
+          "etimeSec": 56646
+        },
+        {
+          "pid": 36462,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/PackageKit.framework/Resources/system_installd",
+          "memMb": 4,
+          "etimeSec": 56644
+        },
+        {
+          "pid": 10599,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/SubmitDiagInfo",
+          "memMb": 4,
+          "etimeSec": 1987465
+        },
+        {
+          "pid": 43947,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/Categories.framework/Versions/A/XPCServices/CategoriesService.xpc/Contents/MacOS/CategoriesService",
+          "memMb": 4,
+          "etimeSec": 342
+        },
+        {
+          "pid": 559,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/appleeventsd",
+          "memMb": 4,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 36234,
+          "ppid": 1,
+          "comm": "/usr/libexec/aned",
+          "memMb": 4,
+          "etimeSec": 56679
+        },
+        {
+          "pid": 393,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/GenerationalStorage.framework/Versions/A/Support/revisiond",
+          "memMb": 4,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 94789,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/AMPDevices.framework/Versions/A/Support/AMPDeviceDiscoveryAgent",
+          "memMb": 4,
+          "etimeSec": 1792189
+        },
+        {
+          "pid": 398,
+          "ppid": 1,
+          "comm": "/usr/sbin/notifyd",
+          "memMb": 4,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 36426,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/MobileTimer.framework/Executables/mobiletimerd",
+          "memMb": 4,
+          "etimeSec": 56645
+        },
+        {
+          "pid": 39317,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/AssistantServices.framework/Versions/A/XPCServices/media-indexer.xpc/Contents/MacOS/media-indexer",
+          "memMb": 4,
+          "etimeSec": 627
+        },
+        {
+          "pid": 36554,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/AudioToolbox.framework/AudioComponentRegistrar",
+          "memMb": 4,
+          "etimeSec": 56635
+        },
+        {
+          "pid": 4181,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/TimeMachine/backupd",
+          "memMb": 4,
+          "etimeSec": 243465
+        },
+        {
+          "pid": 95281,
+          "ppid": 1,
+          "comm": "/System/Library/Image Capture/Support/icdd",
+          "memMb": 4,
+          "etimeSec": 1792181
+        },
+        {
+          "pid": 36377,
+          "ppid": 1,
+          "comm": "/usr/libexec/sandboxd",
+          "memMb": 4,
+          "etimeSec": 56647
+        },
+        {
+          "pid": 9641,
+          "ppid": 1,
+          "comm": "/private/var/db/com.apple.xpc.roleaccountd.staging/exec/16777234.101146200.xpc/Contents/MacOS/com.apple.NRD.UpdateBrainService",
+          "memMb": 4,
+          "etimeSec": 43796
+        },
+        {
+          "pid": 377,
+          "ppid": 1,
+          "comm": "/usr/libexec/timed",
+          "memMb": 4,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 546,
+          "ppid": 1,
+          "comm": "/usr/libexec/cameracaptured",
+          "memMb": 4,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 36459,
+          "ppid": 1,
+          "comm": "/usr/libexec/AssetCache/AssetCache",
+          "memMb": 4,
+          "etimeSec": 56644
+        },
+        {
+          "pid": 48449,
+          "ppid": 1,
+          "comm": "/usr/libexec/dprivacyd",
+          "memMb": 4,
+          "etimeSec": 55514
+        },
+        {
+          "pid": 16798,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/EscrowSecurityAlert.app/Contents/MacOS/EscrowSecurityAlert",
+          "memMb": 4,
+          "etimeSec": 20984
+        },
+        {
+          "pid": 36538,
+          "ppid": 1,
+          "comm": "/usr/libexec/triald_system",
+          "memMb": 4,
+          "etimeSec": 56639
+        },
+        {
+          "pid": 62271,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+          "memMb": 4,
+          "etimeSec": 4
+        },
+        {
+          "pid": 94513,
+          "ppid": 1,
+          "comm": "/usr/libexec/pboard",
+          "memMb": 4,
+          "etimeSec": 1792193
+        },
+        {
+          "pid": 36437,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/iCloudDriveService.framework/XPCServices/ContainerMetadataExtractor.xpc/Contents/MacOS/ContainerMetadataExtractor",
+          "memMb": 4,
+          "etimeSec": 56645
+        },
+        {
+          "pid": 36553,
+          "ppid": 1,
+          "comm": "/System/Library/ExtensionKit/Extensions/PackageThumbnailExtension.appex/Contents/MacOS/PackageThumbnailExtension",
+          "memMb": 4,
+          "etimeSec": 56635
+        },
+        {
+          "pid": 76467,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CoreEmbeddedSpeechRecognition.framework/Versions/A/XPCServices/com.apple.siri.embeddedspeech.xpc/Contents/MacOS/com.apple.siri.embeddedspeech",
+          "memMb": 4,
+          "etimeSec": 8445
+        },
+        {
+          "pid": 9610,
+          "ppid": 1,
+          "comm": "/usr/libexec/proactiveeventtrackerd",
+          "memMb": 4,
+          "etimeSec": 43800
+        },
+        {
+          "pid": 36552,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/ExtensionFoundation.framework/Versions/A/XPCServices/extensionkitservice.xpc/Contents/MacOS/extensionkitservice",
+          "memMb": 4,
+          "etimeSec": 56635
+        },
+        {
+          "pid": 52663,
+          "ppid": 1,
+          "comm": "/usr/libexec/dprivacyd",
+          "memMb": 4,
+          "etimeSec": 34365
+        },
+        {
+          "pid": 36281,
+          "ppid": 1,
+          "comm": "/usr/libexec/amfid",
+          "memMb": 4,
+          "etimeSec": 56668
+        },
+        {
+          "pid": 730,
+          "ppid": 341,
+          "comm": "/usr/sbin/systemstats",
+          "memMb": 4,
+          "etimeSec": 1987844
+        },
+        {
+          "pid": 9617,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CryptoTokenKit.framework/ctkd",
+          "memMb": 4,
+          "etimeSec": 43800
+        },
+        {
+          "pid": 94839,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/UserActivity.framework/Agents/useractivityd",
+          "memMb": 4,
+          "etimeSec": 1792188
+        },
+        {
+          "pid": 39327,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/PodcastServices.framework/XPCServices/PodcastContentService.xpc/Contents/MacOS/PodcastContentService",
+          "memMb": 4,
+          "etimeSec": 626
+        },
+        {
+          "pid": 36420,
+          "ppid": 1,
+          "comm": "/usr/libexec/MTLAssetUpgraderD",
+          "memMb": 4,
+          "etimeSec": 56646
+        },
+        {
+          "pid": 36452,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CascadeSets.framework/Versions/A/XPCServices/SetStoreUpdateService.xpc/Contents/MacOS/SetStoreUpdateService",
+          "memMb": 4,
+          "etimeSec": 56645
+        },
+        {
+          "pid": 48456,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/ScopedBookmarkAgent",
+          "memMb": 4,
+          "etimeSec": 55514
+        },
+        {
+          "pid": 84589,
+          "ppid": 1,
+          "comm": "/usr/libexec/neagent",
+          "memMb": 4,
+          "etimeSec": 58683
+        },
+        {
+          "pid": 90404,
+          "ppid": 1,
+          "comm": "/System/Cryptexes/App/usr/libexec/SafariLaunchAgent",
+          "memMb": 4,
+          "etimeSec": 5567
+        },
+        {
+          "pid": 39328,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/BookKit.framework/Versions/A/XPCServices/com.apple.BKAgentService.xpc/Contents/MacOS/com.apple.BKAgentService",
+          "memMb": 3,
+          "etimeSec": 626
+        },
+        {
+          "pid": 23463,
+          "ppid": 1,
+          "comm": "/usr/libexec/seserviced",
+          "memMb": 3,
+          "etimeSec": 1791162
+        },
+        {
+          "pid": 78632,
+          "ppid": 1,
+          "comm": "/usr/sbin/BTLEServer",
+          "memMb": 3,
+          "etimeSec": 1719380
+        },
+        {
+          "pid": 36511,
+          "ppid": 1,
+          "comm": "/usr/libexec/securityd_system",
+          "memMb": 3,
+          "etimeSec": 56642
+        },
+        {
+          "pid": 60681,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/NearFieldPrivateServices.framework/Versions/A/XPCServices/NFStorageServer.xpc/Contents/MacOS/NFStorageServer",
+          "memMb": 3,
+          "etimeSec": 16
+        },
+        {
+          "pid": 76383,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/SystemStatusServer.framework/Support/systemstatusd",
+          "memMb": 3,
+          "etimeSec": 69374
+        },
+        {
+          "pid": 498,
+          "ppid": 1,
+          "comm": "/usr/libexec/apfsd",
+          "memMb": 3,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 3544,
+          "ppid": 1,
+          "comm": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService",
+          "memMb": 3,
+          "etimeSec": 45189
+        },
+        {
+          "pid": 3572,
+          "ppid": 1,
+          "comm": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService",
+          "memMb": 3,
+          "etimeSec": 45185
+        },
+        {
+          "pid": 36008,
+          "ppid": 1,
+          "comm": "/usr/libexec/feedbackd",
+          "memMb": 3,
+          "etimeSec": 56698
+        },
+        {
+          "pid": 36874,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/ExtensionFoundation.framework/Versions/A/XPCServices/extensionkitservice.xpc/Contents/MacOS/extensionkitservice",
+          "memMb": 3,
+          "etimeSec": 56575
+        },
+        {
+          "pid": 84586,
+          "ppid": 1,
+          "comm": "/usr/libexec/nehelper",
+          "memMb": 3,
+          "etimeSec": 58683
+        },
+        {
+          "pid": 48457,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/ExtensionFoundation.framework/Versions/A/XPCServices/extensionkitservice.xpc/Contents/MacOS/extensionkitservice",
+          "memMb": 3,
+          "etimeSec": 55514
+        },
+        {
+          "pid": 36251,
+          "ppid": 1,
+          "comm": "/usr/libexec/countryd",
+          "memMb": 3,
+          "etimeSec": 56675
+        },
+        {
+          "pid": 36551,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/pbs",
+          "memMb": 3,
+          "etimeSec": 56635
+        },
+        {
+          "pid": 48490,
+          "ppid": 1,
+          "comm": "/usr/libexec/mmaintenanced",
+          "memMb": 3,
+          "etimeSec": 55512
+        },
+        {
+          "pid": 62766,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+          "memMb": 3,
+          "etimeSec": 2
+        },
+        {
+          "pid": 48248,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/ColorSync.framework/Support/colorsync.useragent",
+          "memMb": 3,
+          "etimeSec": 55556
+        },
+        {
+          "pid": 60617,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/NewDeviceOutreach.framework/ndoagent",
+          "memMb": 3,
+          "etimeSec": 20
+        },
+        {
+          "pid": 94076,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/Resources/usbmuxd",
+          "memMb": 3,
+          "etimeSec": 1792214
+        },
+        {
+          "pid": 36396,
+          "ppid": 1,
+          "comm": "/usr/libexec/aneuserd",
+          "memMb": 3,
+          "etimeSec": 56646
+        },
+        {
+          "pid": 355,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd_system",
+          "memMb": 3,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 483,
+          "ppid": 1,
+          "comm": "/usr/sbin/mDNSResponderHelper",
+          "memMb": 3,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 36164,
+          "ppid": 1,
+          "comm": "/usr/libexec/gamecontrollerd",
+          "memMb": 3,
+          "etimeSec": 56692
+        },
+        {
+          "pid": 37919,
+          "ppid": 1,
+          "comm": "/usr/libexec/findmydevice-user-agent",
+          "memMb": 3,
+          "etimeSec": 56345
+        },
+        {
+          "pid": 80217,
+          "ppid": 1,
+          "comm": "/usr/libexec/pkd",
+          "memMb": 3,
+          "etimeSec": 28644
+        },
+        {
+          "pid": 60675,
+          "ppid": 1,
+          "comm": "/usr/libexec/nfcd",
+          "memMb": 3,
+          "etimeSec": 16
+        },
+        {
+          "pid": 77846,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/Categories.framework/Versions/A/XPCServices/CategoriesService.xpc/Contents/MacOS/CategoriesService",
+          "memMb": 3,
+          "etimeSec": 8143
+        },
+        {
+          "pid": 47538,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/AudioToolbox.framework/AudioComponentRegistrar",
+          "memMb": 3,
+          "etimeSec": 55591
+        },
+        {
+          "pid": 813,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CryptoTokenKit.framework/ctkd",
+          "memMb": 3,
+          "etimeSec": 1987843
+        },
+        {
+          "pid": 36463,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/TimeMachine/backupd-helper",
+          "memMb": 3,
+          "etimeSec": 56644
+        },
+        {
+          "pid": 37920,
+          "ppid": 1,
+          "comm": "/usr/libexec/mobileactivationd",
+          "memMb": 3,
+          "etimeSec": 56345
+        },
+        {
+          "pid": 48118,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CoreFollowUp.framework/Versions/A/Support/followupd",
+          "memMb": 3,
+          "etimeSec": 55571
+        },
+        {
+          "pid": 90805,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/PerfPowerServicesReader.framework/Versions/A/XPCServices/PerfPowerTelemetryReaderService.xpc/Contents/MacOS/PerfPowerTelemetryReaderService",
+          "memMb": 3,
+          "etimeSec": 47911
+        },
+        {
+          "pid": 808,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/WirelessDiagnostics.framework/Support/awdd",
+          "memMb": 3,
+          "etimeSec": 1987843
+        },
+        {
+          "pid": 48221,
+          "ppid": 1,
+          "comm": "/usr/libexec/colorsync.displayservices",
+          "memMb": 3,
+          "etimeSec": 55558
+        },
+        {
+          "pid": 48122,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/IntlPreferences.framework/Support/localizationswitcherd",
+          "memMb": 3,
+          "etimeSec": 55571
+        },
+        {
+          "pid": 80221,
+          "ppid": 1,
+          "comm": "/usr/libexec/containermanagerd",
+          "memMb": 3,
+          "etimeSec": 28644
+        },
+        {
+          "pid": 35925,
+          "ppid": 1,
+          "comm": "/usr/libexec/containermanagerd",
+          "memMb": 3,
+          "etimeSec": 56717
+        },
+        {
+          "pid": 35924,
+          "ppid": 0,
+          "comm": "(pid 35924 已結束)",
+          "memMb": 3,
+          "etimeSec": 0
+        },
+        {
+          "pid": 3571,
+          "ppid": 1,
+          "comm": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect",
+          "memMb": 3,
+          "etimeSec": 45185
+        },
+        {
+          "pid": 92432,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/Setup Assistant.app/Contents/Resources/mbuseragent",
+          "memMb": 3,
+          "etimeSec": 1469449
+        },
+        {
+          "pid": 36165,
+          "ppid": 1,
+          "comm": "/usr/libexec/gamecontrolleragentd",
+          "memMb": 3,
+          "etimeSec": 56692
+        },
+        {
+          "pid": 392,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/logind",
+          "memMb": 3,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 798,
+          "ppid": 1,
+          "comm": "automountd",
+          "memMb": 3,
+          "etimeSec": 1987843
+        },
+        {
+          "pid": 351,
+          "ppid": 1,
+          "comm": "/usr/libexec/remoted",
+          "memMb": 3,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 48206,
+          "ppid": 1,
+          "comm": "/usr/libexec/keychainsharingmessagingd",
+          "memMb": 3,
+          "etimeSec": 55559
+        },
+        {
+          "pid": 3542,
+          "ppid": 1,
+          "comm": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect",
+          "memMb": 3,
+          "etimeSec": 45189
+        },
+        {
+          "pid": 372,
+          "ppid": 1,
+          "comm": "/usr/libexec/thermalmonitord",
+          "memMb": 3,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 9627,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/MobileSoftwareUpdate.framework/Versions/A/XPCServices/com.apple.MobileSoftwareUpdate.CleanupPreparePathService.xpc/Contents/MacOS/com.apple.MobileSoftwareUpdate.CleanupPreparePathService",
+          "memMb": 3,
+          "etimeSec": 43799
+        },
+        {
+          "pid": 35772,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CoreFP.framework/Versions/A/fairplayd",
+          "memMb": 3,
+          "etimeSec": 1985208
+        },
+        {
+          "pid": 65033,
+          "ppid": 1,
+          "comm": "/usr/libexec/fairplaydeviceidentityd",
+          "memMb": 3,
+          "etimeSec": 52925
+        },
+        {
+          "pid": 39668,
+          "ppid": 1,
+          "comm": "/usr/libexec/sysdiagnosed",
+          "memMb": 3,
+          "etimeSec": 585
+        },
+        {
+          "pid": 58869,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/Security.framework/Versions/A/XPCServices/com.apple.CodeSigningHelper.xpc/Contents/MacOS/com.apple.CodeSigningHelper",
+          "memMb": 3,
+          "etimeSec": 376769
+        },
+        {
+          "pid": 59962,
+          "ppid": 1,
+          "comm": "/usr/libexec/taskgated-helper",
+          "memMb": 3,
+          "etimeSec": 47
+        },
+        {
+          "pid": 9642,
+          "ppid": 1,
+          "comm": "/usr/libexec/xpcroleaccountd",
+          "memMb": 3,
+          "etimeSec": 43796
+        },
+        {
+          "pid": 17838,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/AppStoreDaemon.framework/Versions/A/XPCServices/com.apple.AppStoreDaemon.StorePrivilegedTaskService.xpc/Contents/MacOS/com.apple.AppStoreDaemon.StorePrivilegedTaskService",
+          "memMb": 3,
+          "etimeSec": 20744
+        },
+        {
+          "pid": 555,
+          "ppid": 1,
+          "comm": "/usr/local/bin/SupportHelper",
+          "memMb": 3,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 95948,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CryptoTokenKit.framework/ctkahp.bundle/Contents/MacOS/ctkahp",
+          "memMb": 3,
+          "etimeSec": 1792167
+        },
+        {
+          "pid": 34632,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync",
+          "memMb": 3,
+          "etimeSec": 213914
+        },
+        {
+          "pid": 36751,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/iconservicesd",
+          "memMb": 3,
+          "etimeSec": 56604
+        },
+        {
+          "pid": 43188,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/APFSUserAgent",
+          "memMb": 3,
+          "etimeSec": 386
+        },
+        {
+          "pid": 24992,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/InstallCoordination.framework/Support/installcoordinationd",
+          "memMb": 3,
+          "etimeSec": 40390
+        },
+        {
+          "pid": 35912,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CoreADI.framework/adid",
+          "memMb": 3,
+          "etimeSec": 56718
+        },
+        {
+          "pid": 36428,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/ManagedSettings.framework/Versions/A/ManagedSettingsAgent",
+          "memMb": 3,
+          "etimeSec": 56645
+        },
+        {
+          "pid": 71883,
+          "ppid": 1,
+          "comm": "/usr/sbin/BTLEServerAgent",
+          "memMb": 3,
+          "etimeSec": 60206
+        },
+        {
+          "pid": 2829,
+          "ppid": 1,
+          "comm": "/usr/sbin/netbiosd",
+          "memMb": 3,
+          "etimeSec": 255286
+        },
+        {
+          "pid": 48289,
+          "ppid": 1,
+          "comm": "/usr/libexec/powerexperienced",
+          "memMb": 3,
+          "etimeSec": 55547
+        },
+        {
+          "pid": 36431,
+          "ppid": 1,
+          "comm": "/usr/libexec/trustdFileHelper",
+          "memMb": 3,
+          "etimeSec": 56645
+        },
+        {
+          "pid": 80439,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/SystemAdministration.framework/XPCServices/writeconfig.xpc/Contents/MacOS/writeconfig",
+          "memMb": 3,
+          "etimeSec": 28620
+        },
+        {
+          "pid": 388,
+          "ppid": 1,
+          "comm": "/usr/sbin/distnoted",
+          "memMb": 3,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 48413,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/XPCServices/com.apple.hiservices-xpcservice.xpc/Contents/MacOS/com.apple.hiservices-xpcservice",
+          "memMb": 2,
+          "etimeSec": 71700
+        },
+        {
+          "pid": 95946,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CryptoTokenKit.framework/ctkahp.bundle/Contents/MacOS/ctkahp",
+          "memMb": 2,
+          "etimeSec": 1792167
+        },
+        {
+          "pid": 36379,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/PackageKit.framework/Versions/A/XPCServices/package_script_service.xpc/Contents/MacOS/package_script_service",
+          "memMb": 2,
+          "etimeSec": 56647
+        },
+        {
+          "pid": 513,
+          "ppid": 1,
+          "comm": "/usr/libexec/ApplicationFirewall/socketfilterfw",
+          "memMb": 2,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 2895,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/CVMServer",
+          "memMb": 2,
+          "etimeSec": 1987736
+        },
+        {
+          "pid": 36450,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CacheDelete.framework/deleted_helper",
+          "memMb": 2,
+          "etimeSec": 56645
+        },
+        {
+          "pid": 557,
+          "ppid": 1,
+          "comm": "/Library/PrivilegedHelperTools/com.crystalidea.macsfancontrol.smcwrite",
+          "memMb": 2,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 74297,
+          "ppid": 74296,
+          "comm": "scdaemon",
+          "memMb": 2,
+          "etimeSec": 1808709
+        },
+        {
+          "pid": 23987,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CoreKDL.framework/Support/corekdld",
+          "memMb": 2,
+          "etimeSec": 40634
+        },
+        {
+          "pid": 36258,
+          "ppid": 1,
+          "comm": "/usr/libexec/usermanagerd",
+          "memMb": 2,
+          "etimeSec": 56674
+        },
+        {
+          "pid": 36460,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/GeoServices.framework/geodMachServiceBridge",
+          "memMb": 2,
+          "etimeSec": 56644
+        },
+        {
+          "pid": 36148,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/MediaAccessibility.framework/Versions/A/XPCServices/com.apple.accessibility.mediaaccessibilityd.xpc/Contents/MacOS/com.apple.accessibility.mediaaccessibilityd",
+          "memMb": 2,
+          "etimeSec": 56695
+        },
+        {
+          "pid": 80214,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/XPCServices/com.apple.hiservices-xpcservice.xpc/Contents/MacOS/com.apple.hiservices-xpcservice",
+          "memMb": 2,
+          "etimeSec": 28644
+        },
+        {
+          "pid": 92190,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/ReportSystemMemory",
+          "memMb": 2,
+          "etimeSec": 47586
+        },
+        {
+          "pid": 1999,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/CrashReporterSupportHelper",
+          "memMb": 2,
+          "etimeSec": 1987817
+        },
+        {
+          "pid": 9658,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/MediaAccessibility.framework/Versions/A/XPCServices/com.apple.accessibility.mediaaccessibilityd.xpc/Contents/MacOS/com.apple.accessibility.mediaaccessibilityd",
+          "memMb": 2,
+          "etimeSec": 43794
+        },
+        {
+          "pid": 48479,
+          "ppid": 1,
+          "comm": "/usr/sbin/cfprefsd",
+          "memMb": 2,
+          "etimeSec": 55513
+        },
+        {
+          "pid": 99451,
+          "ppid": 1,
+          "comm": "/usr/libexec/misagent",
+          "memMb": 2,
+          "etimeSec": 46010
+        },
+        {
+          "pid": 9655,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/XPCServices/com.apple.hiservices-xpcservice.xpc/Contents/MacOS/com.apple.hiservices-xpcservice",
+          "memMb": 2,
+          "etimeSec": 43794
+        },
+        {
+          "pid": 38060,
+          "ppid": 1,
+          "comm": "/usr/libexec/metrickitd",
+          "memMb": 2,
+          "etimeSec": 37557
+        },
+        {
+          "pid": 48454,
+          "ppid": 1,
+          "comm": "/usr/sbin/cfprefsd",
+          "memMb": 2,
+          "etimeSec": 55514
+        },
+        {
+          "pid": 28466,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/DiskImages.framework/Resources/hdiejectd",
+          "memMb": 2,
+          "etimeSec": 1288324
+        },
+        {
+          "pid": 48455,
+          "ppid": 1,
+          "comm": "/usr/sbin/cfprefsd",
+          "memMb": 2,
+          "etimeSec": 55514
+        },
+        {
+          "pid": 38472,
+          "ppid": 1,
+          "comm": "/usr/libexec/usbd",
+          "memMb": 2,
+          "etimeSec": 758
+        },
+        {
+          "pid": 48482,
+          "ppid": 1,
+          "comm": "/usr/sbin/cfprefsd",
+          "memMb": 2,
+          "etimeSec": 55513
+        },
+        {
+          "pid": 94841,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/MediaRemote.framework/Support/mediaremoteagent",
+          "memMb": 2,
+          "etimeSec": 1792188
+        },
+        {
+          "pid": 48453,
+          "ppid": 1,
+          "comm": "/usr/sbin/cfprefsd",
+          "memMb": 2,
+          "etimeSec": 55514
+        },
+        {
+          "pid": 48223,
+          "ppid": 1,
+          "comm": "/usr/libexec/colorsyncd",
+          "memMb": 2,
+          "etimeSec": 55558
+        },
+        {
+          "pid": 55879,
+          "ppid": 1,
+          "comm": "/usr/libexec/warmd",
+          "memMb": 2,
+          "etimeSec": 1446060
+        },
+        {
+          "pid": 347,
+          "ppid": 1,
+          "comm": "/usr/libexec/IOMFB_bics_daemon",
+          "memMb": 2,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 48481,
+          "ppid": 1,
+          "comm": "/usr/sbin/cfprefsd",
+          "memMb": 2,
+          "etimeSec": 55513
+        },
+        {
+          "pid": 48483,
+          "ppid": 1,
+          "comm": "/usr/sbin/cfprefsd",
+          "memMb": 2,
+          "etimeSec": 55513
+        },
+        {
+          "pid": 48484,
+          "ppid": 1,
+          "comm": "/usr/sbin/cfprefsd",
+          "memMb": 2,
+          "etimeSec": 55513
+        },
+        {
+          "pid": 9638,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/IASUtilities.framework/Versions/A/Resources/installerauthagent",
+          "memMb": 2,
+          "etimeSec": 43797
+        },
+        {
+          "pid": 48487,
+          "ppid": 1,
+          "comm": "/usr/sbin/cfprefsd",
+          "memMb": 2,
+          "etimeSec": 55513
+        },
+        {
+          "pid": 51985,
+          "ppid": 1,
+          "comm": "/usr/libexec/USBAgent",
+          "memMb": 2,
+          "etimeSec": 1790141
+        },
+        {
+          "pid": 591,
+          "ppid": 1,
+          "comm": "/System/Library/DriverExtensions/com.apple.AppleUserHIDDrivers.dext/com.apple.AppleUserHIDDrivers",
+          "memMb": 2,
+          "etimeSec": 1987848
+        },
+        {
+          "pid": 51511,
+          "ppid": 1,
+          "comm": "/usr/libexec/keybagd",
+          "memMb": 2,
+          "etimeSec": 54882
+        },
+        {
+          "pid": 80442,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/AssetCacheServicesExtensions.framework/XPCServices/AssetCacheManagerService.xpc/Contents/MacOS/AssetCacheManagerService",
+          "memMb": 2,
+          "etimeSec": 28619
+        },
+        {
+          "pid": 48451,
+          "ppid": 1,
+          "comm": "/usr/sbin/cfprefsd",
+          "memMb": 2,
+          "etimeSec": 55514
+        },
+        {
+          "pid": 38471,
+          "ppid": 1,
+          "comm": "/System/Library/CryptoTokenKit/com.apple.ifdreader.slotd/Contents/MacOS/com.apple.ifdreader",
+          "memMb": 2,
+          "etimeSec": 758
+        },
+        {
+          "pid": 92189,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/ReportCrash",
+          "memMb": 2,
+          "etimeSec": 47586
+        },
+        {
+          "pid": 369,
+          "ppid": 1,
+          "comm": "/usr/sbin/syslogd",
+          "memMb": 2,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 48117,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/AppleCredentialManager.framework/AppleCredentialManagerDaemon",
+          "memMb": 2,
+          "etimeSec": 55571
+        },
+        {
+          "pid": 95065,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdwrite",
+          "memMb": 2,
+          "etimeSec": 1792183
+        },
+        {
+          "pid": 51268,
+          "ppid": 1,
+          "comm": "/usr/libexec/microstackshot",
+          "memMb": 2,
+          "etimeSec": 150
+        },
+        {
+          "pid": 36375,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/CoreSymbolication.framework/coresymbolicationd",
+          "memMb": 2,
+          "etimeSec": 56647
+        },
+        {
+          "pid": 51351,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/Noticeboard.framework/Versions/A/Resources/nbstated",
+          "memMb": 2,
+          "etimeSec": 150
+        },
+        {
+          "pid": 433,
+          "ppid": 1,
+          "comm": "/usr/sbin/distnoted",
+          "memMb": 2,
+          "etimeSec": 1987850
+        },
+        {
+          "pid": 80440,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/RecoveryOS.framework/Versions/A/XPCServices/recoveryos_lockout_service.xpc/Contents/MacOS/recoveryos_lockout_service",
+          "memMb": 2,
+          "etimeSec": 28620
+        },
+        {
+          "pid": 38355,
+          "ppid": 1,
+          "comm": "/usr/libexec/hidd",
+          "memMb": 2,
+          "etimeSec": 779
+        },
+        {
+          "pid": 60037,
+          "ppid": 59961,
+          "comm": "/Applications/Claude.app/Contents/Helpers/chrome-native-host",
+          "memMb": 2,
+          "etimeSec": 41
+        },
+        {
+          "pid": 80218,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/MediaAccessibility.framework/Versions/A/XPCServices/com.apple.accessibility.mediaaccessibilityd.xpc/Contents/MacOS/com.apple.accessibility.mediaaccessibilityd",
+          "memMb": 2,
+          "etimeSec": 28644
+        },
+        {
+          "pid": 74296,
+          "ppid": 1,
+          "comm": "gpg-agent",
+          "memMb": 2,
+          "etimeSec": 1808709
+        },
+        {
+          "pid": 36380,
+          "ppid": 1,
+          "comm": "/usr/libexec/logd_helper",
+          "memMb": 2,
+          "etimeSec": 56646
+        },
+        {
+          "pid": 435,
+          "ppid": 1,
+          "comm": "/usr/sbin/distnoted",
+          "memMb": 2,
+          "etimeSec": 1987850
+        },
+        {
+          "pid": 493,
+          "ppid": 1,
+          "comm": "/usr/sbin/distnoted",
+          "memMb": 2,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 534,
+          "ppid": 1,
+          "comm": "/usr/sbin/distnoted",
+          "memMb": 2,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 36497,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/NetFS.framework/Versions/A/XPCServices/PlugInLibraryService.xpc/Contents/MacOS/PlugInLibraryService",
+          "memMb": 2,
+          "etimeSec": 56643
+        },
+        {
+          "pid": 833,
+          "ppid": 1,
+          "comm": "/usr/libexec/rosetta/oahd",
+          "memMb": 2,
+          "etimeSec": 1987843
+        },
+        {
+          "pid": 438,
+          "ppid": 1,
+          "comm": "/usr/sbin/distnoted",
+          "memMb": 2,
+          "etimeSec": 1987850
+        },
+        {
+          "pid": 514,
+          "ppid": 1,
+          "comm": "/usr/sbin/distnoted",
+          "memMb": 2,
+          "etimeSec": 1987849
+        },
+        {
+          "pid": 1653,
+          "ppid": 1,
+          "comm": "/usr/sbin/distnoted",
+          "memMb": 2,
+          "etimeSec": 1987835
+        },
+        {
+          "pid": 3139,
+          "ppid": 1,
+          "comm": "/usr/sbin/distnoted",
+          "memMb": 2,
+          "etimeSec": 1987727
+        },
+        {
+          "pid": 94067,
+          "ppid": 1,
+          "comm": "/usr/sbin/distnoted",
+          "memMb": 2,
+          "etimeSec": 1792229
+        },
+        {
+          "pid": 596,
+          "ppid": 1,
+          "comm": "/usr/sbin/distnoted",
+          "memMb": 2,
+          "etimeSec": 1987847
+        },
+        {
+          "pid": 630,
+          "ppid": 1,
+          "comm": "/usr/sbin/distnoted",
+          "memMb": 2,
+          "etimeSec": 1987847
+        },
+        {
+          "pid": 1650,
+          "ppid": 1,
+          "comm": "/usr/sbin/distnoted",
+          "memMb": 2,
+          "etimeSec": 1987835
+        },
+        {
+          "pid": 36319,
+          "ppid": 1,
+          "comm": "/usr/sbin/distnoted",
+          "memMb": 2,
+          "etimeSec": 1815318
+        },
+        {
+          "pid": 572,
+          "ppid": 1,
+          "comm": "/usr/sbin/distnoted",
+          "memMb": 2,
+          "etimeSec": 1987848
+        },
+        {
+          "pid": 759,
+          "ppid": 1,
+          "comm": "/usr/sbin/distnoted",
+          "memMb": 2,
+          "etimeSec": 1987844
+        },
+        {
+          "pid": 61802,
+          "ppid": 1,
+          "comm": "/usr/sbin/distnoted",
+          "memMb": 2,
+          "etimeSec": 1980121
+        },
+        {
+          "pid": 32118,
+          "ppid": 1,
+          "comm": "/System/Library/PrivateFrameworks/KerberosHelper/Helpers/DiskUnmountWatcher",
+          "memMb": 2,
+          "etimeSec": 1705601
+        },
+        {
+          "pid": 36471,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/XPCServices/csnameddatad.xpc/Contents/MacOS/csnameddatad",
+          "memMb": 2,
+          "etimeSec": 56644
+        },
+        {
+          "pid": 38837,
+          "ppid": 1,
+          "comm": "/usr/libexec/sysmond",
+          "memMb": 2,
+          "etimeSec": 56136
+        },
+        {
+          "pid": 43233,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/NetFS.framework/Versions/A/XPCServices/PlugInLibraryService.xpc/Contents/MacOS/PlugInLibraryService",
+          "memMb": 2,
+          "etimeSec": 381
+        },
+        {
+          "pid": 48182,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/liquiddetectiond.app/liquiddetectiond",
+          "memMb": 2,
+          "etimeSec": 55564
+        },
+        {
+          "pid": 48249,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/ColorSync.framework/Versions/A/XPCServices/com.apple.ColorSyncXPCAgent.xpc/Contents/MacOS/com.apple.ColorSyncXPCAgent",
+          "memMb": 2,
+          "etimeSec": 55556
+        },
+        {
+          "pid": 48222,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/ColorSync.framework/Versions/A/XPCServices/com.apple.ColorSyncXPCAgent.xpc/Contents/MacOS/com.apple.ColorSyncXPCAgent",
+          "memMb": 2,
+          "etimeSec": 55558
+        },
+        {
+          "pid": 385,
+          "ppid": 1,
+          "comm": "autofsd",
+          "memMb": 2,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 1545,
+          "ppid": 1,
+          "comm": "ssh-agent",
+          "memMb": 2,
+          "etimeSec": 1987836
+        },
+        {
+          "pid": 394,
+          "ppid": 1,
+          "comm": "/usr/sbin/KernelEventAgent",
+          "memMb": 2,
+          "etimeSec": 1987851
+        },
+        {
+          "pid": 21817,
+          "ppid": 1,
+          "comm": "/usr/bin/ssh-agent",
+          "memMb": 2,
+          "etimeSec": 1355028
+        },
+        {
+          "pid": 1546,
+          "ppid": 1,
+          "comm": "ssh-agent",
+          "memMb": 1,
+          "etimeSec": 1987836
+        },
+        {
+          "pid": 46626,
+          "ppid": 1,
+          "comm": "aslmanager",
+          "memMb": 1,
+          "etimeSec": 35662
+        },
+        {
+          "pid": 593,
+          "ppid": 1,
+          "comm": "/Library/SystemExtensions/E7CB8B1C-D20C-4225-BD88-8D1B2E6BC09B/org.pqrs.Karabiner-DriverKit-VirtualHIDDevice.dext/org.pqrs.Karabiner-DriverKit-VirtualHIDDevice",
+          "memMb": 1,
+          "etimeSec": 1987847
+        },
+        {
+          "pid": 8267,
+          "ppid": 1,
+          "comm": "/usr/libexec/dirhelper",
+          "memMb": 1,
+          "etimeSec": 22757
+        },
+        {
+          "pid": 1897,
+          "ppid": 1,
+          "comm": "/System/Library/DriverExtensions/IOUserBluetoothSerialDriver.dext/IOUserBluetoothSerialDriver",
+          "memMb": 1,
+          "etimeSec": 1987827
+        },
+        {
+          "pid": 590,
+          "ppid": 1,
+          "comm": "/System/Library/DriverExtensions/com.apple.DriverKit-IOUserDockChannelSerial.dext/com.apple.DriverKit-IOUserDockChannelSerial",
+          "memMb": 1,
+          "etimeSec": 1987848
+        },
+        {
+          "pid": 63070,
+          "ppid": 1,
+          "comm": "sh",
+          "memMb": 0,
+          "etimeSec": 1
+        },
+        {
+          "pid": 63071,
+          "ppid": 63070,
+          "comm": "/Users/me/.local/share/mise/installs/node/24.12.0/bin/node",
+          "memMb": 0,
+          "etimeSec": 1
+        },
+        {
+          "pid": 63078,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+          "memMb": 0,
+          "etimeSec": 1
+        },
+        {
+          "pid": 63079,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+          "memMb": 0,
+          "etimeSec": 1
+        },
+        {
+          "pid": 63236,
+          "ppid": 1,
+          "comm": "sh",
+          "memMb": 0,
+          "etimeSec": 1
+        },
+        {
+          "pid": 63237,
+          "ppid": 63236,
+          "comm": "/Users/me/.local/share/mise/installs/node/24.12.0/bin/node",
+          "memMb": 0,
+          "etimeSec": 1
+        },
+        {
+          "pid": 63244,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+          "memMb": 0,
+          "etimeSec": 1
+        },
+        {
+          "pid": 63245,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+          "memMb": 0,
+          "etimeSec": 1
+        },
+        {
+          "pid": 63286,
+          "ppid": 1,
+          "comm": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+          "memMb": 0,
+          "etimeSec": 1
+        },
+        {
+          "pid": 91208,
+          "ppid": 91183,
+          "comm": "<defunct>",
+          "memMb": 0,
+          "etimeSec": 663216
+        }
+      ]
+    },
+    {
+      "name": "Slack",
+      "memMb": 787,
+      "procs": [
+        {
+          "pid": 46052,
+          "ppid": 45845,
+          "comm": "/Applications/Slack.app/Contents/Frameworks/Slack Helper (Renderer).app/Contents/MacOS/Slack Helper (Renderer)",
+          "memMb": 350,
+          "etimeSec": 266
+        },
+        {
+          "pid": 46041,
+          "ppid": 45845,
+          "comm": "/Applications/Slack.app/Contents/Frameworks/Slack Helper.app/Contents/MacOS/Slack Helper",
+          "memMb": 300,
+          "etimeSec": 266
+        },
+        {
+          "pid": 45845,
+          "ppid": 1,
+          "comm": "/Applications/Slack.app/Contents/MacOS/Slack",
+          "memMb": 107,
+          "etimeSec": 270
+        },
+        {
+          "pid": 46073,
+          "ppid": 45845,
+          "comm": "/Applications/Slack.app/Contents/Frameworks/Slack Helper.app/Contents/MacOS/Slack Helper",
+          "memMb": 11,
+          "etimeSec": 265
+        },
+        {
+          "pid": 46042,
+          "ppid": 45845,
+          "comm": "/Applications/Slack.app/Contents/Frameworks/Slack Helper.app/Contents/MacOS/Slack Helper",
+          "memMb": 10,
+          "etimeSec": 266
+        },
+        {
+          "pid": 46072,
+          "ppid": 45845,
+          "comm": "/Applications/Slack.app/Contents/Frameworks/Slack Helper.app/Contents/MacOS/Slack Helper",
+          "memMb": 7,
+          "etimeSec": 265
+        },
+        {
+          "pid": 46038,
+          "ppid": 1,
+          "comm": "/Applications/Slack.app/Contents/Frameworks/Electron Framework.framework/Helpers/chrome_crashpad_handler",
+          "memMb": 3,
+          "etimeSec": 266
+        }
+      ]
+    },
+    {
+      "name": "WezTerm",
+      "memMb": 667,
+      "procs": [
+        {
+          "pid": 94634,
+          "ppid": 1,
+          "comm": "/Applications/WezTerm.app/Contents/MacOS/wezterm-gui",
+          "memMb": 667,
+          "etimeSec": 1792191
+        }
+      ]
+    },
+    {
+      "name": "Python",
+      "memMb": 294,
+      "procs": [
+        {
+          "pid": 72672,
+          "ppid": 1,
+          "comm": "/opt/homebrew/Cellar/python@3.13/3.13.16/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python",
+          "memMb": 101,
+          "etimeSec": 1798116
+        },
+        {
+          "pid": 72852,
+          "ppid": 1,
+          "comm": "/opt/homebrew/Cellar/python@3.13/3.13.16/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python",
+          "memMb": 49,
+          "etimeSec": 1798112
+        },
+        {
+          "pid": 72853,
+          "ppid": 1,
+          "comm": "/opt/homebrew/Cellar/python@3.13/3.13.16/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python",
+          "memMb": 48,
+          "etimeSec": 1798112
+        },
+        {
+          "pid": 73070,
+          "ppid": 1,
+          "comm": "/opt/homebrew/Cellar/python@3.13/3.13.16/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python",
+          "memMb": 48,
+          "etimeSec": 1798107
+        },
+        {
+          "pid": 73071,
+          "ppid": 1,
+          "comm": "/opt/homebrew/Cellar/python@3.13/3.13.16/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python",
+          "memMb": 48,
+          "etimeSec": 1798107
+        }
+      ]
+    },
+    {
+      "name": "Google Chrome for Testing",
+      "memMb": 202,
+      "procs": [
+        {
+          "pid": 91183,
+          "ppid": 91181,
+          "comm": "/Users/me/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+          "memMb": 127,
+          "etimeSec": 663217
+        },
+        {
+          "pid": 91198,
+          "ppid": 91183,
+          "comm": "/Users/me/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/149.0.7827.55/Helpers/Google Chrome for Testing Helper (GPU).app/Contents/MacOS/Google Chrome for Testing Helper (GPU)",
+          "memMb": 28,
+          "etimeSec": 663216
+        },
+        {
+          "pid": 91200,
+          "ppid": 91183,
+          "comm": "/Users/me/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/149.0.7827.55/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper",
+          "memMb": 21,
+          "etimeSec": 663216
+        },
+        {
+          "pid": 91207,
+          "ppid": 91183,
+          "comm": "/Users/me/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/149.0.7827.55/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper",
+          "memMb": 21,
+          "etimeSec": 663216
+        },
+        {
+          "pid": 91185,
+          "ppid": 1,
+          "comm": "/Users/me/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/149.0.7827.55/Helpers/chrome_crashpad_handler",
+          "memMb": 3,
+          "etimeSec": 663217
+        },
+        {
+          "pid": 91187,
+          "ppid": 1,
+          "comm": "/Users/me/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/149.0.7827.55/Helpers/chrome_crashpad_handler",
+          "memMb": 2,
+          "etimeSec": 663217
+        }
+      ]
+    },
+    {
+      "name": "Dock",
+      "memMb": 153,
+      "procs": [
+        {
+          "pid": 94728,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/Dock.app/Contents/MacOS/Dock",
+          "memMb": 120,
+          "etimeSec": 1792190
+        },
+        {
+          "pid": 53316,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/Dock.app/Contents/XPCServices/com.apple.dock.extra.xpc/Contents/MacOS/com.apple.dock.extra",
+          "memMb": 20,
+          "etimeSec": 1374029
+        },
+        {
+          "pid": 94970,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/Dock.app/Contents/XPCServices/com.apple.dock.external.extra.arm64.xpc/Contents/MacOS/com.apple.dock.external.extra.arm64",
+          "memMb": 13,
+          "etimeSec": 1792185
+        }
+      ]
+    },
+    {
+      "name": "Spotlight",
+      "memMb": 141,
+      "procs": [
+        {
+          "pid": 94907,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/Spotlight.app/Contents/MacOS/Spotlight",
+          "memMb": 141,
+          "etimeSec": 1792187
+        }
+      ]
+    },
+    {
+      "name": "Finder",
+      "memMb": 140,
+      "procs": [
+        {
+          "pid": 94733,
+          "ppid": 1,
+          "comm": "/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder",
+          "memMb": 140,
+          "etimeSec": 1792190
+        }
+      ]
+    },
+    {
+      "name": "Outline",
+      "memMb": 101,
+      "procs": [
+        {
+          "pid": 41530,
+          "ppid": 1,
+          "comm": "/Applications/Outline.app/Contents/MacOS/Outline",
+          "memMb": 101,
+          "etimeSec": 1165228
+        }
+      ]
+    }
+  ],
+  "colima": {
+    "running": false
+  }
+}

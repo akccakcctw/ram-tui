@@ -1,0 +1,707 @@
+{
+  "scenario": {
+    "name": "畫面的列",
+    "procs": [
+      {
+        "pid": 10,
+        "ppid": 1,
+        "comm": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "mem": "3G"
+      },
+      {
+        "pid": 1000,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "100M",
+        "etime": "0-01:00:00"
+      },
+      {
+        "pid": 1001,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "99M",
+        "etime": "1-01:00:00"
+      },
+      {
+        "pid": 1002,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "98M",
+        "etime": "2-01:00:00"
+      },
+      {
+        "pid": 1003,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "97M",
+        "etime": "3-01:00:00"
+      },
+      {
+        "pid": 1004,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "96M",
+        "etime": "4-01:00:00"
+      },
+      {
+        "pid": 1005,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "95M",
+        "etime": "5-01:00:00"
+      },
+      {
+        "pid": 1006,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "94M",
+        "etime": "6-01:00:00"
+      },
+      {
+        "pid": 1007,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "93M",
+        "etime": "7-01:00:00"
+      },
+      {
+        "pid": 1008,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "92M",
+        "etime": "8-01:00:00"
+      },
+      {
+        "pid": 1009,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "91M",
+        "etime": "9-01:00:00"
+      },
+      {
+        "pid": 1010,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "90M",
+        "etime": "10-01:00:00"
+      },
+      {
+        "pid": 1011,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "89M",
+        "etime": "11-01:00:00"
+      },
+      {
+        "pid": 1012,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "88M",
+        "etime": "12-01:00:00"
+      },
+      {
+        "pid": 1013,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "87M",
+        "etime": "13-01:00:00"
+      },
+      {
+        "pid": 1014,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "86M",
+        "etime": "14-01:00:00"
+      },
+      {
+        "pid": 1015,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "85M",
+        "etime": "15-01:00:00"
+      },
+      {
+        "pid": 1016,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "84M",
+        "etime": "16-01:00:00"
+      },
+      {
+        "pid": 1017,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "83M",
+        "etime": "17-01:00:00"
+      },
+      {
+        "pid": 1018,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "82M",
+        "etime": "18-01:00:00"
+      },
+      {
+        "pid": 1019,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "mem": "81M",
+        "etime": "19-01:00:00"
+      },
+      {
+        "pid": 100,
+        "ppid": 1,
+        "comm": "/Users/me/.local/share/claude/versions/2.1.314",
+        "mem": "2G",
+        "tty": "ttys001",
+        "etime": "02:00:00"
+      },
+      {
+        "pid": 101,
+        "ppid": 100,
+        "comm": "node",
+        "mem": "500M",
+        "args": "/Users/me/.local/bin/node /Users/me/mcp/server.js"
+      },
+      {
+        "pid": 200,
+        "ppid": 1,
+        "comm": "/Users/me/.local/share/claude/versions/2.1.314",
+        "mem": "700M",
+        "etime": "3-00:00:00"
+      },
+      {
+        "pid": 300,
+        "ppid": 1,
+        "comm": "node",
+        "mem": "400M",
+        "args": "node /Users/me/x/bench.cjs",
+        "etime": "5-00:00:00"
+      }
+    ],
+    "extra": {
+      "sessions": [
+        {
+          "pid": 100,
+          "sessionId": "s-100",
+          "cwd": "/Users/me/work",
+          "status": "busy",
+          "updatedAt": 1793836800000
+        },
+        {
+          "pid": 200,
+          "sessionId": "s-200",
+          "cwd": "/Users/me/work",
+          "status": "waiting",
+          "updatedAt": 1793059200000
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "expanded": [],
+      "pages": {},
+      "rows": [
+        {
+          "id": "reclaim:idle-session:200",
+          "kind": "reclaim",
+          "name": "● 背景 work",
+          "mem": 700,
+          "extra": "閒置 9 天"
+        },
+        {
+          "id": "reclaim:orphan:300",
+          "kind": "reclaim",
+          "name": "● node bench.cjs",
+          "mem": 400,
+          "extra": "孤兒 5 天"
+        },
+        {
+          "id": "spacer",
+          "kind": "spacer"
+        },
+        {
+          "id": "group:Google Chrome",
+          "kind": "group",
+          "name": "▸ Google Chrome",
+          "mem": 4882,
+          "extra": ""
+        },
+        {
+          "id": "group:Claude Code",
+          "kind": "group",
+          "name": "▸ Claude Code",
+          "mem": 3248,
+          "extra": ""
+        },
+        {
+          "id": "group:其他",
+          "kind": "group",
+          "name": "▸ 其他",
+          "mem": 400,
+          "extra": ""
+        }
+      ]
+    },
+    {
+      "expanded": [
+        "group:Google Chrome",
+        "group:Claude Code",
+        "session:100",
+        "session:200",
+        "group:其他"
+      ],
+      "pages": {},
+      "rows": [
+        {
+          "id": "reclaim:idle-session:200",
+          "kind": "reclaim",
+          "name": "● 背景 work",
+          "mem": 700,
+          "extra": "閒置 9 天"
+        },
+        {
+          "id": "reclaim:orphan:300",
+          "kind": "reclaim",
+          "name": "● node bench.cjs",
+          "mem": 400,
+          "extra": "孤兒 5 天"
+        },
+        {
+          "id": "spacer",
+          "kind": "spacer"
+        },
+        {
+          "id": "group:Google Chrome",
+          "kind": "group",
+          "name": "▾ Google Chrome",
+          "mem": 4882,
+          "extra": ""
+        },
+        {
+          "id": "proc:10",
+          "kind": "proc",
+          "name": "    Google Chrome",
+          "mem": 3072,
+          "extra": "1 分  10  /Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+        },
+        {
+          "id": "proc:1000",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 100,
+          "extra": "1 時  1000  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1001",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 99,
+          "extra": "1 天  1001  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1002",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 98,
+          "extra": "2 天  1002  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1003",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 97,
+          "extra": "3 天  1003  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1004",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 96,
+          "extra": "4 天  1004  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1005",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 95,
+          "extra": "5 天  1005  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1006",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 94,
+          "extra": "6 天  1006  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1007",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 93,
+          "extra": "7 天  1007  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1008",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 92,
+          "extra": "8 天  1008  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1009",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 91,
+          "extra": "9 天  1009  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1010",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 90,
+          "extra": "10 天  1010  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1011",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 89,
+          "extra": "11 天  1011  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1012",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 88,
+          "extra": "12 天  1012  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1013",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 87,
+          "extra": "13 天  1013  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "more:group:Google Chrome",
+          "kind": "more",
+          "name": "    … 另外 6 個",
+          "mem": 501,
+          "extra": "",
+          "tone": "dim"
+        },
+        {
+          "id": "group:Claude Code",
+          "kind": "group",
+          "name": "▾ Claude Code",
+          "mem": 3248,
+          "extra": ""
+        },
+        {
+          "id": "session:100",
+          "kind": "session",
+          "name": "  ▾ ttys001 work",
+          "mem": 2548,
+          "extra": "2 時"
+        },
+        {
+          "id": "proc:100",
+          "kind": "proc",
+          "name": "      2.1.314",
+          "mem": 2048,
+          "extra": "2 時  100  /Users/me/.local/share/claude/versions/2.1.314"
+        },
+        {
+          "id": "proc:101",
+          "kind": "proc",
+          "name": "      node",
+          "mem": 500,
+          "extra": "1 分  101  /Users/me/.local/bin/node /Users/me/mcp/server.js"
+        },
+        {
+          "id": "session:200",
+          "kind": "session",
+          "name": "  ▾ 背景 work",
+          "mem": 700,
+          "extra": "3 天",
+          "tone": "warn"
+        },
+        {
+          "id": "proc:200",
+          "kind": "proc",
+          "name": "      2.1.314",
+          "mem": 700,
+          "extra": "3 天  200  /Users/me/.local/share/claude/versions/2.1.314"
+        },
+        {
+          "id": "group:其他",
+          "kind": "group",
+          "name": "▾ 其他",
+          "mem": 400,
+          "extra": ""
+        },
+        {
+          "id": "proc:300",
+          "kind": "proc",
+          "name": "    node",
+          "mem": 400,
+          "extra": "5 天  300  node /Users/me/x/bench.cjs"
+        }
+      ]
+    },
+    {
+      "expanded": [
+        "group:Google Chrome",
+        "group:Claude Code",
+        "session:100",
+        "session:200",
+        "group:其他"
+      ],
+      "pages": {
+        "group:Google Chrome": 1
+      },
+      "rows": [
+        {
+          "id": "reclaim:idle-session:200",
+          "kind": "reclaim",
+          "name": "● 背景 work",
+          "mem": 700,
+          "extra": "閒置 9 天"
+        },
+        {
+          "id": "reclaim:orphan:300",
+          "kind": "reclaim",
+          "name": "● node bench.cjs",
+          "mem": 400,
+          "extra": "孤兒 5 天"
+        },
+        {
+          "id": "spacer",
+          "kind": "spacer"
+        },
+        {
+          "id": "group:Google Chrome",
+          "kind": "group",
+          "name": "▾ Google Chrome",
+          "mem": 4882,
+          "extra": ""
+        },
+        {
+          "id": "proc:10",
+          "kind": "proc",
+          "name": "    Google Chrome",
+          "mem": 3072,
+          "extra": "1 分  10  /Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+        },
+        {
+          "id": "proc:1000",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 100,
+          "extra": "1 時  1000  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1001",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 99,
+          "extra": "1 天  1001  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1002",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 98,
+          "extra": "2 天  1002  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1003",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 97,
+          "extra": "3 天  1003  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1004",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 96,
+          "extra": "4 天  1004  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1005",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 95,
+          "extra": "5 天  1005  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1006",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 94,
+          "extra": "6 天  1006  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1007",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 93,
+          "extra": "7 天  1007  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1008",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 92,
+          "extra": "8 天  1008  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1009",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 91,
+          "extra": "9 天  1009  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1010",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 90,
+          "extra": "10 天  1010  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1011",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 89,
+          "extra": "11 天  1011  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1012",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 88,
+          "extra": "12 天  1012  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1013",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 87,
+          "extra": "13 天  1013  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1014",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 86,
+          "extra": "14 天  1014  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1015",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 85,
+          "extra": "15 天  1015  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1016",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 84,
+          "extra": "16 天  1016  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1017",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 83,
+          "extra": "17 天  1017  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1018",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 82,
+          "extra": "18 天  1018  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "proc:1019",
+          "kind": "proc",
+          "name": "    Google Chrome Helper (Renderer)",
+          "mem": 81,
+          "extra": "19 天  1019  /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)"
+        },
+        {
+          "id": "group:Claude Code",
+          "kind": "group",
+          "name": "▾ Claude Code",
+          "mem": 3248,
+          "extra": ""
+        },
+        {
+          "id": "session:100",
+          "kind": "session",
+          "name": "  ▾ ttys001 work",
+          "mem": 2548,
+          "extra": "2 時"
+        },
+        {
+          "id": "proc:100",
+          "kind": "proc",
+          "name": "      2.1.314",
+          "mem": 2048,
+          "extra": "2 時  100  /Users/me/.local/share/claude/versions/2.1.314"
+        },
+        {
+          "id": "proc:101",
+          "kind": "proc",
+          "name": "      node",
+          "mem": 500,
+          "extra": "1 分  101  /Users/me/.local/bin/node /Users/me/mcp/server.js"
+        },
+        {
+          "id": "session:200",
+          "kind": "session",
+          "name": "  ▾ 背景 work",
+          "mem": 700,
+          "extra": "3 天",
+          "tone": "warn"
+        },
+        {
+          "id": "proc:200",
+          "kind": "proc",
+          "name": "      2.1.314",
+          "mem": 700,
+          "extra": "3 天  200  /Users/me/.local/share/claude/versions/2.1.314"
+        },
+        {
+          "id": "group:其他",
+          "kind": "group",
+          "name": "▾ 其他",
+          "mem": 400,
+          "extra": ""
+        },
+        {
+          "id": "proc:300",
+          "kind": "proc",
+          "name": "    node",
+          "mem": 400,
+          "extra": "5 天  300  node /Users/me/x/bench.cjs"
+        }
+      ]
+    }
+  ],
+  "baseline": {
+    "group:Google Chrome": 4882,
+    "group:Claude Code": 3248,
+    "session:100": 2548,
+    "session:200": 700,
+    "group:其他": 400,
+    "reclaim:idle-session:200": 700,
+    "reclaim:orphan:300": 400
+  }
+}

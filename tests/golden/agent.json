@@ -1,0 +1,394 @@
+{
+  "scenario": {
+    "name": "agent",
+    "procs": [
+      {
+        "pid": 100,
+        "ppid": 1,
+        "comm": "/Users/me/.local/share/claude/versions/2.1.314",
+        "mem": "1.5G",
+        "tty": "ttys001"
+      },
+      {
+        "pid": 101,
+        "ppid": 100,
+        "comm": "node",
+        "mem": "600M"
+      },
+      {
+        "pid": 10,
+        "ppid": 1,
+        "comm": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "mem": "500M"
+      },
+      {
+        "pid": 11,
+        "ppid": 10,
+        "comm": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "mem": "100M"
+      },
+      {
+        "pid": 30,
+        "ppid": 1,
+        "comm": "/opt/homebrew/bin/node",
+        "mem": "200M"
+      },
+      {
+        "pid": 40,
+        "ppid": 1,
+        "comm": "/bin/zsh",
+        "mem": "5M",
+        "uid": 0
+      }
+    ],
+    "extra": {
+      "sessions": [
+        {
+          "pid": 100,
+          "sessionId": "s-100",
+          "cwd": "/Users/me/work",
+          "status": "idle",
+          "updatedAt": 1793404800000
+        }
+      ],
+      "colima": {
+        "running": true,
+        "lastAccessMs": 1793833200000,
+        "nginxContainer": "web-nginx-1"
+      }
+    }
+  },
+  "cases": [
+    {
+      "argv": [
+        "--help"
+      ],
+      "code": 0,
+      "stdout": "ram-tui — 依 app 分組看 RAM 用量、標出可釋放的行程（macOS）\n\n用法\n  ram-tui                          開互動畫面（按 ? 看按鍵）\n  ram-tui snapshot                 量一次，印 JSON：總量、可釋放清單、各分組與 Claude session\n  ram-tui kill <目標>...           印出會結束哪些行程（JSON），不送訊號\n  ram-tui kill <目標>... --yes     真的送 SIGTERM（整棵行程樹）\n  ram-tui transcript <pid>         Claude session 最後幾則對話（JSON）；pid 是 session 裡任一行程\n  ram-tui colima-stop --yes        colima stop\n  ram-tui --help                   這個說明\n\n給 AI agent\n  除了不帶參數的互動畫面，其他指令都不開畫面，結果以 JSON 印到 stdout，錯誤印到 stderr。\n  建議流程：snapshot → 挑 reclaimable 裡的 id 或 pid → kill（先不加 --yes 看計畫）→ kill --yes。\n  advisory: true 的項目只是提醒，不代表能關，先問使用者。\n\n  <目標> 可以是 pid，或 snapshot 裡 reclaimable[].id（例如 orphan:123、idle-session:456）。\n  pid 0、1 不接受（結束碼 2）。結束一個目標會連它的子孫一起結束。下列行程一律跳過，列在 skipped：\n  別的使用者的、ram-tui 自己與它的上層（呼叫它的 shell、agent 所在的 Claude session）。\n  一次超過 10 個行程或 1024 MB 時，--yes 之外還要加 --force。\n\n  名稱以 Mb 結尾的欄位單位是 MB（top 的 footprint，含壓縮與 swap）；physMem、swap 是 top／sysctl 的原始字串。\n  只認得上面列出的參數，其他的（包括拼錯的）一律回結束碼 2。\n\n結束碼\n  0  成功（kill 不加 --yes 時只印計畫，也是 0）\n  1  執行失敗（量測失敗、有行程沒送出去…）\n  2  參數錯誤、找不到目標\n  3  需要確認：kill／colima-stop 少了 --yes 或 --force\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "-h"
+      ],
+      "code": 0,
+      "stdout": "ram-tui — 依 app 分組看 RAM 用量、標出可釋放的行程（macOS）\n\n用法\n  ram-tui                          開互動畫面（按 ? 看按鍵）\n  ram-tui snapshot                 量一次，印 JSON：總量、可釋放清單、各分組與 Claude session\n  ram-tui kill <目標>...           印出會結束哪些行程（JSON），不送訊號\n  ram-tui kill <目標>... --yes     真的送 SIGTERM（整棵行程樹）\n  ram-tui transcript <pid>         Claude session 最後幾則對話（JSON）；pid 是 session 裡任一行程\n  ram-tui colima-stop --yes        colima stop\n  ram-tui --help                   這個說明\n\n給 AI agent\n  除了不帶參數的互動畫面，其他指令都不開畫面，結果以 JSON 印到 stdout，錯誤印到 stderr。\n  建議流程：snapshot → 挑 reclaimable 裡的 id 或 pid → kill（先不加 --yes 看計畫）→ kill --yes。\n  advisory: true 的項目只是提醒，不代表能關，先問使用者。\n\n  <目標> 可以是 pid，或 snapshot 裡 reclaimable[].id（例如 orphan:123、idle-session:456）。\n  pid 0、1 不接受（結束碼 2）。結束一個目標會連它的子孫一起結束。下列行程一律跳過，列在 skipped：\n  別的使用者的、ram-tui 自己與它的上層（呼叫它的 shell、agent 所在的 Claude session）。\n  一次超過 10 個行程或 1024 MB 時，--yes 之外還要加 --force。\n\n  名稱以 Mb 結尾的欄位單位是 MB（top 的 footprint，含壓縮與 swap）；physMem、swap 是 top／sysctl 的原始字串。\n  只認得上面列出的參數，其他的（包括拼錯的）一律回結束碼 2。\n\n結束碼\n  0  成功（kill 不加 --yes 時只印計畫，也是 0）\n  1  執行失敗（量測失敗、有行程沒送出去…）\n  2  參數錯誤、找不到目標\n  3  需要確認：kill／colima-stop 少了 --yes 或 --force\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "help"
+      ],
+      "code": 0,
+      "stdout": "ram-tui — 依 app 分組看 RAM 用量、標出可釋放的行程（macOS）\n\n用法\n  ram-tui                          開互動畫面（按 ? 看按鍵）\n  ram-tui snapshot                 量一次，印 JSON：總量、可釋放清單、各分組與 Claude session\n  ram-tui kill <目標>...           印出會結束哪些行程（JSON），不送訊號\n  ram-tui kill <目標>... --yes     真的送 SIGTERM（整棵行程樹）\n  ram-tui transcript <pid>         Claude session 最後幾則對話（JSON）；pid 是 session 裡任一行程\n  ram-tui colima-stop --yes        colima stop\n  ram-tui --help                   這個說明\n\n給 AI agent\n  除了不帶參數的互動畫面，其他指令都不開畫面，結果以 JSON 印到 stdout，錯誤印到 stderr。\n  建議流程：snapshot → 挑 reclaimable 裡的 id 或 pid → kill（先不加 --yes 看計畫）→ kill --yes。\n  advisory: true 的項目只是提醒，不代表能關，先問使用者。\n\n  <目標> 可以是 pid，或 snapshot 裡 reclaimable[].id（例如 orphan:123、idle-session:456）。\n  pid 0、1 不接受（結束碼 2）。結束一個目標會連它的子孫一起結束。下列行程一律跳過，列在 skipped：\n  別的使用者的、ram-tui 自己與它的上層（呼叫它的 shell、agent 所在的 Claude session）。\n  一次超過 10 個行程或 1024 MB 時，--yes 之外還要加 --force。\n\n  名稱以 Mb 結尾的欄位單位是 MB（top 的 footprint，含壓縮與 swap）；physMem、swap 是 top／sysctl 的原始字串。\n  只認得上面列出的參數，其他的（包括拼錯的）一律回結束碼 2。\n\n結束碼\n  0  成功（kill 不加 --yes 時只印計畫，也是 0）\n  1  執行失敗（量測失敗、有行程沒送出去…）\n  2  參數錯誤、找不到目標\n  3  需要確認：kill／colima-stop 少了 --yes 或 --force\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "snapshot"
+      ],
+      "code": 0,
+      "stdout": "{\n  \"at\": \"2026-11-05T00:00:00.000Z\",\n  \"totalMb\": 2941,\n  \"physMem\": \"15G used (3000M wired, 5000M compressor), 100M unused.\",\n  \"swap\": \"4.0 / 8.0 GB\",\n  \"reclaimable\": [\n    {\n      \"id\": \"idle-session:100\",\n      \"kind\": \"idle-session\",\n      \"title\": \"ttys001 work\",\n      \"reason\": \"閒置 5 天\",\n      \"memMb\": 2136,\n      \"pids\": [\n        100,\n        101\n      ],\n      \"action\": \"kill\",\n      \"advisory\": false\n    },\n    {\n      \"id\": \"orphan:30\",\n      \"kind\": \"orphan\",\n      \"title\": \"node\",\n      \"reason\": \"孤兒 1 分\",\n      \"memMb\": 200,\n      \"pids\": [\n        30\n      ],\n      \"action\": \"kill\",\n      \"advisory\": false\n    }\n  ],\n  \"groups\": [\n    {\n      \"name\": \"Claude Code\",\n      \"memMb\": 2136,\n      \"sessions\": [\n        {\n          \"rootPid\": 100,\n          \"pids\": [\n            100,\n            101\n          ],\n          \"memMb\": 2136,\n          \"status\": \"idle\",\n          \"cwd\": \"/Users/me/work\",\n          \"title\": null,\n          \"sessionId\": \"s-100\",\n          \"background\": false,\n          \"tty\": \"ttys001\",\n          \"etimeSec\": 60\n        }\n      ],\n      \"procs\": [\n        {\n          \"pid\": 100,\n          \"ppid\": 1,\n          \"comm\": \"/Users/me/.local/share/claude/versions/2.1.314\",\n          \"memMb\": 1536,\n          \"etimeSec\": 60\n        },\n        {\n          \"pid\": 101,\n          \"ppid\": 100,\n          \"comm\": \"node\",\n          \"memMb\": 600,\n          \"etimeSec\": 60\n        }\n      ]\n    },\n    {\n      \"name\": \"Google Chrome\",\n      \"memMb\": 600,\n      \"procs\": [\n        {\n          \"pid\": 10,\n          \"ppid\": 1,\n          \"comm\": \"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\",\n          \"memMb\": 500,\n          \"etimeSec\": 60\n        },\n        {\n          \"pid\": 11,\n          \"ppid\": 10,\n          \"comm\": \"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\",\n          \"memMb\": 100,\n          \"etimeSec\": 60\n        }\n      ]\n    },\n    {\n      \"name\": \"其他\",\n      \"memMb\": 205,\n      \"procs\": [\n        {\n          \"pid\": 30,\n          \"ppid\": 1,\n          \"comm\": \"/opt/homebrew/bin/node\",\n          \"memMb\": 200,\n          \"etimeSec\": 60\n        },\n        {\n          \"pid\": 40,\n          \"ppid\": 1,\n          \"comm\": \"/bin/zsh\",\n          \"memMb\": 5,\n          \"etimeSec\": 60\n        }\n      ]\n    }\n  ],\n  \"colima\": {\n    \"running\": true,\n    \"lastAccessMs\": 1793833200000,\n    \"nginxContainer\": \"web-nginx-1\"\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "kill",
+        "10"
+      ],
+      "code": 0,
+      "stdout": "{\n  \"targets\": [\n    {\n      \"pid\": 10,\n      \"comm\": \"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\",\n      \"memMb\": 500\n    },\n    {\n      \"pid\": 11,\n      \"comm\": \"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\",\n      \"memMb\": 100\n    }\n  ],\n  \"skipped\": [],\n  \"memMb\": 600,\n  \"needsForce\": false,\n  \"sent\": false,\n  \"failed\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "kill",
+        "orphan:30",
+        "--yes"
+      ],
+      "code": 0,
+      "stdout": "{\n  \"targets\": [\n    {\n      \"pid\": 30,\n      \"comm\": \"/opt/homebrew/bin/node\",\n      \"memMb\": 200\n    }\n  ],\n  \"skipped\": [],\n  \"memMb\": 200,\n  \"needsForce\": false,\n  \"sent\": true,\n  \"failed\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "kill",
+        "100",
+        "--yes"
+      ],
+      "code": 3,
+      "stdout": "{\n  \"targets\": [\n    {\n      \"pid\": 100,\n      \"comm\": \"/Users/me/.local/share/claude/versions/2.1.314\",\n      \"memMb\": 1536\n    },\n    {\n      \"pid\": 101,\n      \"comm\": \"node\",\n      \"memMb\": 600\n    }\n  ],\n  \"skipped\": [],\n  \"memMb\": 2136,\n  \"needsForce\": true,\n  \"sent\": false,\n  \"failed\": []\n}\n",
+      "stderr": "超過 10 個行程或 1024 MB，要加 --force\n"
+    },
+    {
+      "argv": [
+        "kill",
+        "100",
+        "--yes",
+        "--force"
+      ],
+      "code": 0,
+      "stdout": "{\n  \"targets\": [\n    {\n      \"pid\": 100,\n      \"comm\": \"/Users/me/.local/share/claude/versions/2.1.314\",\n      \"memMb\": 1536\n    },\n    {\n      \"pid\": 101,\n      \"comm\": \"node\",\n      \"memMb\": 600\n    }\n  ],\n  \"skipped\": [],\n  \"memMb\": 2136,\n  \"needsForce\": true,\n  \"sent\": true,\n  \"failed\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "kill",
+        "100",
+        "--force"
+      ],
+      "code": 0,
+      "stdout": "{\n  \"targets\": [\n    {\n      \"pid\": 100,\n      \"comm\": \"/Users/me/.local/share/claude/versions/2.1.314\",\n      \"memMb\": 1536\n    },\n    {\n      \"pid\": 101,\n      \"comm\": \"node\",\n      \"memMb\": 600\n    }\n  ],\n  \"skipped\": [],\n  \"memMb\": 2136,\n  \"needsForce\": true,\n  \"sent\": false,\n  \"failed\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "kill",
+        "40",
+        "--yes"
+      ],
+      "code": 2,
+      "stdout": "{\n  \"targets\": [],\n  \"skipped\": [\n    {\n      \"pid\": 40,\n      \"reason\": \"不是你的行程\"\n    }\n  ],\n  \"memMb\": 0,\n  \"needsForce\": false,\n  \"sent\": false,\n  \"failed\": []\n}\n",
+      "stderr": "沒有可以結束的行程（見 skipped）\n"
+    },
+    {
+      "argv": [
+        "kill",
+        "30",
+        "--yes"
+      ],
+      "selfPid": 30,
+      "code": 2,
+      "stdout": "{\n  \"targets\": [],\n  \"skipped\": [\n    {\n      \"pid\": 30,\n      \"reason\": \"ram-tui 自己或它的上層\"\n    }\n  ],\n  \"memMb\": 0,\n  \"needsForce\": false,\n  \"sent\": false,\n  \"failed\": []\n}\n",
+      "stderr": "沒有可以結束的行程（見 skipped）\n"
+    },
+    {
+      "argv": [
+        "kill",
+        "30",
+        "--yes"
+      ],
+      "terminate": [
+        {
+          "pid": 30,
+          "error": "EPERM"
+        }
+      ],
+      "code": 1,
+      "stdout": "{\n  \"targets\": [\n    {\n      \"pid\": 30,\n      \"comm\": \"/opt/homebrew/bin/node\",\n      \"memMb\": 200\n    }\n  ],\n  \"skipped\": [],\n  \"memMb\": 200,\n  \"needsForce\": false,\n  \"sent\": true,\n  \"failed\": [\n    {\n      \"pid\": 30,\n      \"error\": \"EPERM\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "kill",
+        "12345"
+      ],
+      "code": 2,
+      "stdout": "{\n  \"targets\": [],\n  \"skipped\": [\n    {\n      \"pid\": 12345,\n      \"reason\": \"已不在\"\n    }\n  ],\n  \"memMb\": 0,\n  \"needsForce\": false,\n  \"sent\": false,\n  \"failed\": []\n}\n",
+      "stderr": "沒有可以結束的行程（見 skipped）\n"
+    },
+    {
+      "argv": [
+        "kill",
+        "idle-session:100",
+        "10"
+      ],
+      "code": 0,
+      "stdout": "{\n  \"targets\": [\n    {\n      \"pid\": 100,\n      \"comm\": \"/Users/me/.local/share/claude/versions/2.1.314\",\n      \"memMb\": 1536\n    },\n    {\n      \"pid\": 101,\n      \"comm\": \"node\",\n      \"memMb\": 600\n    },\n    {\n      \"pid\": 10,\n      \"comm\": \"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\",\n      \"memMb\": 500\n    },\n    {\n      \"pid\": 11,\n      \"comm\": \"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\",\n      \"memMb\": 100\n    }\n  ],\n  \"skipped\": [],\n  \"memMb\": 2736,\n  \"needsForce\": true,\n  \"sent\": false,\n  \"failed\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "kill"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "kill 要給至少一個 pid 或 reclaimable id\n用 ram-tui --help 看用法\n"
+    },
+    {
+      "argv": [
+        "kill",
+        "0",
+        "--yes",
+        "--force"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "不接受 pid 0：它底下是整台機器的行程\n用 ram-tui --help 看用法\n"
+    },
+    {
+      "argv": [
+        "kill",
+        "1",
+        "0"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "不接受 pid 1、0：它底下是整台機器的行程\n用 ram-tui --help 看用法\n"
+    },
+    {
+      "argv": [
+        "kill",
+        "30",
+        "--yse"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "kill 不認得的參數：--yse\n用 ram-tui --help 看用法\n"
+    },
+    {
+      "argv": [
+        "kill",
+        "30",
+        "-y"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "kill 不認得的參數：-y\n用 ram-tui --help 看用法\n"
+    },
+    {
+      "argv": [
+        "kill",
+        "--yes=1",
+        "30"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "kill 不認得的參數：--yes=1\n用 ram-tui --help 看用法\n"
+    },
+    {
+      "argv": [
+        "kill",
+        "orphan:999"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "找不到 orphan:999：不是 pid，也不在這次 snapshot 的 reclaimable 裡\n用 ram-tui --help 看用法\n"
+    },
+    {
+      "argv": [
+        "snapshot",
+        "--bogus"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "snapshot 不認得的參數：--bogus\n用 ram-tui --help 看用法\n"
+    },
+    {
+      "argv": [
+        "snapshot",
+        "extra"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "snapshot 多了參數：extra\n用 ram-tui --help 看用法\n"
+    },
+    {
+      "argv": [
+        "transcript",
+        "101"
+      ],
+      "code": 0,
+      "stdout": "{\n  \"session\": {\n    \"rootPid\": 100,\n    \"pids\": [\n      100,\n      101\n    ],\n    \"memMb\": 2136,\n    \"status\": \"idle\",\n    \"cwd\": \"/Users/me/work\",\n    \"title\": null,\n    \"sessionId\": \"s-100\",\n    \"background\": false,\n    \"tty\": \"ttys001\",\n    \"etimeSec\": 60\n  },\n  \"messages\": [\n    {\n      \"role\": \"你\",\n      \"at\": \"2026-11-02 06:15\",\n      \"text\": \"hi\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "transcript",
+        "101"
+      ],
+      "transcript": "找不到對話紀錄：/x.jsonl",
+      "code": 1,
+      "stdout": "",
+      "stderr": "找不到對話紀錄：/x.jsonl\n"
+    },
+    {
+      "argv": [
+        "transcript",
+        "10"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "pid 10 不在任何 Claude session 裡\n用 ram-tui --help 看用法\n"
+    },
+    {
+      "argv": [
+        "transcript",
+        "1e2"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "transcript 要給 session 裡任一行程的 pid\n用 ram-tui --help 看用法\n"
+    },
+    {
+      "argv": [
+        "transcript",
+        "0x64"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "transcript 要給 session 裡任一行程的 pid\n用 ram-tui --help 看用法\n"
+    },
+    {
+      "argv": [
+        "transcript"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "transcript 要給 session 裡任一行程的 pid\n用 ram-tui --help 看用法\n"
+    },
+    {
+      "argv": [
+        "transcript",
+        "101",
+        "102"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "transcript 多了參數：102\n用 ram-tui --help 看用法\n"
+    },
+    {
+      "argv": [
+        "colima-stop"
+      ],
+      "code": 3,
+      "stdout": "",
+      "stderr": "colima stop 要加 --yes\n"
+    },
+    {
+      "argv": [
+        "colima-stop",
+        "--yes"
+      ],
+      "code": 0,
+      "stdout": "{\n  \"result\": \"done\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "colima-stop",
+        "--yes",
+        "--force"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "colima-stop 不認得的參數：--force\n用 ram-tui --help 看用法\n"
+    },
+    {
+      "argv": [
+        "nope"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "不認得的指令：nope\n用 ram-tui --help 看用法\n"
+    },
+    {
+      "argv": [
+        "--yes"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "不認得的指令：undefined\n用 ram-tui --help 看用法\n"
+    }
+  ]
+}
