@@ -146,7 +146,11 @@ pub fn terminate(targets: &[Proc], wait: Duration) -> Vec<Failed> {
     }
     let list = targets.iter().map(|t| t.pid.to_string()).collect::<Vec<_>>().join(",");
     // 其中任何一個 pid 已經不在，ps 就回非零，但其餘的照樣印在 stdout。
-    let ps = run("ps", &["-ww", "-o", "pid=,ppid=,uid=,etime=,tty=,comm=", "-p", &list], secs(15)).map(|o| o.stdout).unwrap_or_default();
+    let ps = match run("ps", &["-ww", "-o", "pid=,ppid=,uid=,etime=,tty=,comm=", "-p", &list], secs(15)) {
+        Ok(o) => o.stdout,
+        // 確認不了 pid 還是不是同一個執行檔：一個都不送，而且要說出來，不能當成「都已經結束」
+        Err(e) => return targets.iter().map(|t| Failed { pid: t.pid, error: format!("沒送：無法重新確認（{e}）") }).collect(),
+    };
     let now: HashMap<Pid, _> = parse_ps_comm(&ps).into_iter().map(|r| (r.pid, r)).collect();
     let mut sent = Vec::new();
     for t in targets {
@@ -155,7 +159,10 @@ pub fn terminate(targets: &[Proc], wait: Duration) -> Vec<Failed> {
             failed.push(Failed { pid: t.pid, error: "pid 已被別的行程使用，沒送".into() });
             continue;
         }
-        let Ok(pid) = libc::pid_t::try_from(t.pid) else { continue };
+        let Ok(pid) = libc::pid_t::try_from(t.pid) else {
+            failed.push(Failed { pid: t.pid, error: "pid 超出範圍，沒送".into() });
+            continue;
+        };
         // SAFETY: kill 只讀參數，沒有記憶體上的副作用
         if unsafe { libc::kill(pid, libc::SIGTERM) } == 0 {
             sent.push(pid);

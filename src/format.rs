@@ -8,6 +8,10 @@ pub fn js_round(x: f64) -> f64 {
 /// JS 的 Number.prototype.toFixed。
 /// Rust 的 `{:.2}` 碰到剛好在中間的值會進到偶數（1.125 → 1.12），JS 是取大的那個（1.13）。
 pub fn to_fixed(x: f64, digits: usize) -> String {
+    if !x.is_finite() {
+        // 跟 JS 一樣：NaN、Infinity、-Infinity
+        return if x.is_nan() { "NaN".into() } else if x > 0.0 { "Infinity".into() } else { "-Infinity".into() };
+    }
     let normal = format!("{x:.digits$}");
     // 二進位浮點數的十進位展開是有限的；多印 60 位足以看出是不是剛好 5000…
     let exact = format!("{:.*}", digits + 60, x.abs());
@@ -98,6 +102,8 @@ mod tests {
         assert_eq!(to_fixed(10.0 / 3.0, 2), "3.33");
         assert_eq!(to_fixed(3.0, 1), "3.0");
         assert_eq!(to_fixed(0.0, 2), "0.00");
+        assert_eq!(to_fixed(f64::NAN, 1), "NaN");
+        assert_eq!(to_fixed(f64::INFINITY, 2), "Infinity");
     }
 
     #[test]

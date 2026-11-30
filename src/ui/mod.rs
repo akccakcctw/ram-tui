@@ -20,7 +20,12 @@ fn spawn(sys: &Arc<dyn System>, tx: &mpsc::Sender<Done>, task: Task) {
     let sys = Arc::clone(sys);
     let tx = tx.clone();
     thread::spawn(move || {
-        let _ = tx.send(execute(sys.as_ref(), task));
+        // panic 也要送個結果回去，不然畫面會一直停在忙碌中
+        let done = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| execute(sys.as_ref(), task))).unwrap_or_else(|e| {
+            let msg = e.downcast_ref::<&str>().map(|s| s.to_string()).or_else(|| e.downcast_ref::<String>().cloned());
+            Done::Crashed(msg.unwrap_or_else(|| "背景工作中斷".into()))
+        });
+        let _ = tx.send(done);
     });
 }
 

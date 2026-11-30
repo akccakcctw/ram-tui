@@ -4,7 +4,7 @@ class RamTui < Formula
   desc "依 app 分組看 RAM 用量、標出可釋放的行程，並在終端機上處理"
   homepage "https://github.com/akccakcctw/ram-tui"
   url "https://github.com/akccakcctw/ram-tui/releases/download/v0.2.0/ram-tui-0.2.0.tar.gz"
-  sha256 "17dcc5c9bf46191db7dcd5a0a4ff9f690a0e907f451be55a03a80486fa579426"
+  sha256 "e9b6ca3dd2a877e7043c52fca011c918acc9c92b3dfcbf39cbd42b76813debaf"
   license "MIT"
 
   depends_on :macos

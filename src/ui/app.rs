@@ -52,6 +52,8 @@ pub enum Done {
     Terminated { count: usize, failed: Vec<Failed> },
     ColimaStopped(Result<String, String>),
     Transcript { title: String, content: Transcript },
+    /// 背景執行到一半 panic 了
+    Crashed(String),
 }
 
 /// 在目前的 thread 執行。主迴圈在背景 thread 呼叫它，測試直接呼叫。
@@ -62,6 +64,11 @@ pub fn execute(sys: &dyn System, task: Task) -> Done {
         Task::ColimaStop => Done::ColimaStopped(sys.colima_stop()),
         Task::ReadTranscript { session, title } => Done::Transcript { title, content: sys.read_transcript(&session) },
     }
+}
+
+/// 秒數 → Duration；大到放不進 Duration 的（例如 1e20 當「幾乎不刷新」）當作 100 年
+fn refresh_duration(secs: f64) -> Duration {
+    Duration::try_from_secs_f64(secs).unwrap_or(Duration::from_secs(100 * 365 * 86400))
 }
 
 pub struct Baseline {
@@ -179,6 +186,11 @@ impl App {
                 });
                 self.refresh(false)
             }
+            Done::Crashed(msg) => {
+                self.notice = Some(format!("內部錯誤：{msg}"));
+                self.busy = None;
+                None
+            }
             Done::Transcript { title, content } => {
                 self.mode = Mode::Transcript { title, content };
                 self.busy = None;
@@ -202,7 +214,7 @@ impl App {
         if refresh <= 0.0 || self.busy.is_some() || !matches!(self.mode, Mode::List) {
             return None;
         }
-        if now.duration_since(start) >= Duration::from_secs_f64(refresh) {
+        if now.duration_since(start) >= refresh_duration(refresh) {
             return self.refresh(false);
         }
         None
@@ -215,7 +227,7 @@ impl App {
             return None;
         }
         let start = self.timer.map_or(now, |(_, s)| s);
-        Some(Duration::from_secs_f64(refresh).saturating_sub(now.duration_since(start)))
+        Some(refresh_duration(refresh).saturating_sub(now.duration_since(start)))
     }
 
     fn set_page(&mut self, owner: &str, n: usize) {

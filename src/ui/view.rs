@@ -5,7 +5,7 @@ use ratatui::layout::Rect;
 use ratatui::style::{Color, Modifier, Style, Stylize};
 use ratatui::text::{Line, Span, Text};
 use ratatui::widgets::{Block, BorderType, Paragraph, Wrap};
-use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
+use unicode_width::UnicodeWidthStr;
 
 use crate::format::{fmt_clock, fmt_mem, truncate};
 use crate::guard::{KillPlan, skip_reasons};
@@ -35,14 +35,13 @@ pub fn fit(text: &str, width: usize) -> String {
         return String::new();
     }
     let mut out = String::new();
-    let mut used = 0;
     for c in text.chars() {
-        let w = c.width().unwrap_or(0);
-        if used + w > width - 1 {
+        out.push(c);
+        // 整串量：emoji 加 VS16（❤️）單字加總是 1 格，整串算是 2 格
+        if out.width() > width - 1 {
+            out.pop();
             break;
         }
-        used += w;
-        out.push(c);
     }
     out.push('…');
     out
@@ -149,7 +148,7 @@ pub fn draw(app: &App, f: &mut Frame) {
         let mut spans = vec![
             if selected { Span::from("›").reversed() } else { Span::from(" ") },
             Span::styled(name.clone(), name_style),
-            Span::from(" ".repeat(name_w - name.width())),
+            Span::from(" ".repeat(name_w.saturating_sub(name.width()))),
             Span::from(pad_left(&fmt_mem(d.mem), MEM_W)),
             Span::from(" "),
             Span::styled(pad_right(&delta, DELTA_W), Style::new().fg(delta_color)),

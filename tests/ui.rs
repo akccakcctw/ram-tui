@@ -1331,3 +1331,25 @@ fn fmt_mem_in_frame_matches() {
     let h = H::new(Fake::new(vec![basic()]), loose());
     assert!(h.lines()[0].starts_with(&fmt_mem(basic().total)));
 }
+
+#[test]
+fn fit_never_exceeds_width_with_emoji_vs16() {
+    use ram_tui::ui::view::fit;
+    let text = format!("{}❤\u{FE0F}xyz", "a".repeat(42));
+    assert!(fit(&text, 44).width() <= 44);
+    // 名稱欄有這種標題也不會 panic
+    let snap = snap_with(&[p(100, 1, CLAUDE, "1G").tty("ttys001")], |r| {
+        r.sessions = vec![meta(100)];
+        r.titles = titles(&[("s-100", &text)]);
+    }, &Config::default());
+    let mut h = H::new(Fake::new(vec![snap]), cfg(|_| {}));
+    h.keys("jl");
+    h.frame();
+}
+
+#[test]
+fn huge_refresh_seconds_does_not_panic() {
+    let mut h = H::new(Fake::new(vec![help_snap()]), cfg(|c| c.refresh_seconds = 1e20));
+    h.advance(1000);
+    assert_eq!(h.collects(), 1);
+}
