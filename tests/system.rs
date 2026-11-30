@@ -1,7 +1,7 @@
 // 對真的行程送訊號：自己起一個 sleep，確認 SIGTERM 真的送到、pid 對不上時不送。
 
 use std::os::unix::process::ExitStatusExt;
-use std::process::{Child, Command, ExitStatus};
+use std::process::{Child, Command, ExitStatus, Stdio};
 use std::sync::mpsc;
 use std::thread;
 use std::time::{Duration, Instant};
@@ -17,9 +17,9 @@ fn proc_of(child: &Child, comm: &str) -> Proc {
     Proc { pid: i64::from(child.id()), ppid: i64::from(std::process::id()), uid: uid(), etime_sec: 0, tty: "??".into(), comm: comm.into(), args: String::new(), mem: 1.0 }
 }
 
-/// 起一個行程，另一條 thread 等它結束（收屍），不然結束後會一直是 zombie，看起來還活著
+/// 起一個行程，輸出不接到測試的 stdout（不然留下的孫行程會讓 `cargo test | …` 等到它結束）；另一條 thread 等它結束（收屍），不然結束後會一直是 zombie，看起來還活著
 fn start(cmd: &str, args: &[&str]) -> (Proc, mpsc::Receiver<ExitStatus>, i64) {
-    let mut child = Command::new(cmd).args(args).spawn().unwrap();
+    let mut child = Command::new(cmd).args(args).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).spawn().unwrap();
     let proc_ = proc_of(&child, cmd);
     let pid = proc_.pid;
     let (tx, rx) = mpsc::channel();
@@ -44,7 +44,7 @@ fn sends_sigterm_and_waits_for_exit() {
 
 #[test]
 fn gives_up_after_wait() {
-    let (p, _exited, pid) = start("/bin/sh", &["-c", "trap '' TERM; sleep 300"]);
+    let (p, _exited, pid) = start("/bin/sh", &["-c", "trap '' TERM; while :; do sleep 1; done"]);
     thread::sleep(Duration::from_millis(200));
     let t0 = Instant::now();
     assert_eq!(terminate(&[p], Duration::from_millis(500)), vec![]);
