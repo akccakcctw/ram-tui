@@ -12,9 +12,9 @@ ram-tui
 brew install akccakcctw/tap/ram-tui
 ```
 
-需要 Node.js 22 以上（Homebrew 會一起裝）。
+單一執行檔（arm64 與 x86_64），不需要其他相依。
 
-從原始碼跑：`npm install` 後把 `bin` 加進 PATH，例如 `export PATH="/path/to/ram-tui/bin:$PATH"`。
+從原始碼裝：`cargo install --path .`。
 
 ## 畫面
 
@@ -70,26 +70,27 @@ ram-tui colima-stop --yes
 ```
 
 - 數字：`idleSessionDays`、`colimaIdleHours`、`bigKillProcs`、`bigKillMb`、`refreshSeconds`、`deltaMinMb`、`orphanMinMb`、`minGroupMb`、`maxProcsPerGroup`、`transcriptMessages`、`titleTailBytes`。
-- regex 用字串寫。`orphanMatch`、`orphanIgnore` 加在預設規則之後；`appRules` 加在預設規則之前（先中先贏）。
+- regex 用字串寫，語法是 Rust 的 [regex](https://docs.rs/regex/latest/regex/#syntax)：不支援 lookaround（`(?=…)`、`(?<!…)`）與 backreference（`\1`）。`orphanMatch`、`orphanIgnore` 加在預設規則之後；`appRules` 加在預設規則之前（先中先贏）。
 - `colimaAccessContainer`：哪個 container 的 nginx access log 代表 colima 有人在用；沒有符合的 container 就不判定 colima。
 - 寫錯（拼錯欄位、型別不對、regex 不合法）會說出是哪個欄位並以結束碼 2 離開，不會默默用預設值。
 
-預設值與每個欄位的說明在 `src/config.ts`。
+預設值與每個欄位的說明在 `src/config.rs`。
 
 ## 改它
 
-- 新的偵測規則：`src/detect/` 加一個檔，然後加進 `src/detect/index.ts`。
-- 畫面：`src/ui/App.tsx`、`src/ui/rows.ts`。
-- 非互動指令與 `--help`：`src/agent.ts`。
-- 碰到機器的地方（top、ps、kill、colima、讀對話紀錄）：`src/system.ts`。
-
-從原始碼跑（`bin/ram-tui`）改完存檔就生效，不需要 build。
+- 新的偵測規則：`src/detect.rs` 加一個函式，然後加進 `detect_reclaimable`。
+- 畫面：`src/ui/app.rs`（狀態與按鍵）、`src/ui/view.rs`（怎麼畫）、`src/ui/rows.rs`。
+- 非互動指令與 `--help`：`src/agent.rs`。
+- 碰到機器的地方（top、ps、kill、colima、讀對話紀錄）：`src/system.rs`。
 
 ```
-npm test          # vitest
-npm run typecheck
-npm run build     # 打包成單一檔 dist/ram-tui.js，只需要 node
-npm run release   # 打出 dist/ram-tui-<版本>.tar.gz 並印出 sha256，給 Homebrew formula 用
+cargo run                 # 開互動畫面
+cargo run -- snapshot     # 帶參數
+cargo test
+cargo clippy --all-targets
+scripts/release.sh        # 打出 dist/ram-tui-<版本>.tar.gz（universal binary）並印出 sha256，給 Homebrew formula 用
 ```
+
+`tests/golden/` 是舊版（TypeScript）的輸出，測試拿來確認行為沒變。
 
 Homebrew formula 範本在 `packaging/homebrew/ram-tui.rb`。

@@ -89,6 +89,13 @@ fn parse_top_fixture() {
 }
 
 #[test]
+fn parse_top_rosetta_marks() {
+    // Rosetta 下的 top 在 pid 後面加 *
+    let top = parse_top("PID    MEM   COMMAND\n72355* 2326M colima\n1261   1143M node\n");
+    assert_eq!(top.mem, vec![(72355, 2326.0), (1261, 1143.0)]);
+}
+
+#[test]
 fn parse_ps_comm_keeps_paths_with_spaces() {
     let rows = parse_ps_comm(&fixture("ps-comm.txt"));
     assert_eq!(rows.len(), 717);
@@ -566,4 +573,11 @@ fn read_tail_drops_partial_first_line() {
     assert_eq!(read_tail(&path, 9).as_deref(), Some("bbb\nccc\n"));
     assert_eq!(read_tail(&path, 4 * 1024 * 1024).as_deref(), Some("aaaaaaaaaa\nbbb\nccc\n"));
     std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn readme_says_refresh() {
+    let readme = std::fs::read_to_string(root().join("README.md")).unwrap();
+    assert!(regex::Regex::new(r"(?m)^\| r \| 刷新").unwrap().is_match(&readme));
+    assert!(!readme.contains("重量"));
 }

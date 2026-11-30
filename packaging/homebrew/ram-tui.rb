@@ -1,21 +1,16 @@
 # Homebrew formula 範本。發版時複製到 tap repo 的 Formula/ram-tui.rb，
-# 把 url 換成 GitHub release 上的 tarball，sha256 換成 `npm run release` 印出的值。
+# 把 url 換成 GitHub release 上的 tarball，sha256 換成 `scripts/release.sh` 印出的值。
 class RamTui < Formula
   desc "依 app 分組看 RAM 用量、標出可釋放的行程，並在終端機上處理"
   homepage "https://github.com/akccakcctw/ram-tui"
-  url "https://github.com/akccakcctw/ram-tui/releases/download/v0.1.0/ram-tui-0.1.0.tar.gz"
-  sha256 "e90bb58a9135b1bbfbc9a092dc8b30e325408e2ef6bf50c6f485812abfa331ea"
+  url "https://github.com/akccakcctw/ram-tui/releases/download/v0.2.0/ram-tui-0.2.0.tar.gz"
+  sha256 "17dcc5c9bf46191db7dcd5a0a4ff9f690a0e907f451be55a03a80486fa579426"
   license "MIT"
 
   depends_on :macos
-  depends_on "node"
 
   def install
-    libexec.install "bin/ram-tui"
-    (bin/"ram-tui").write <<~SH
-      #!/bin/sh
-      exec "#{formula_opt_bin("node")}/node" "#{libexec}/ram-tui" "$@"
-    SH
+    bin.install "bin/ram-tui"
   end
 
   test do

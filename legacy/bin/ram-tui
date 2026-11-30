@@ -1,5 +1,0 @@
-#!/bin/sh
-# 直接跑 TypeScript 原始碼：改完存檔就生效，不需要 build。
-DIR="$(cd "$(dirname "$0")/.." && pwd)"
-# 指定 tsconfig：tsx 預設從目前目錄找，在別的目錄執行會找不到而用錯 JSX 轉換。
-exec "$DIR/node_modules/.bin/tsx" --tsconfig "$DIR/tsconfig.json" "$DIR/src/cli.tsx" "$@"
