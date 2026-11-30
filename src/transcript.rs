@@ -1,0 +1,120 @@
+// 讀 Claude session 的對話紀錄，取最後幾則使用者與 Claude 的文字。
+
+use std::fs::File;
+use std::io::{Read, Seek, SeekFrom};
+use std::path::{Path, PathBuf};
+
+use serde_json::Value;
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Message {
+    /// 「你」或「Claude」
+    pub role: &'static str,
+    pub at: String,
+    pub text: String,
+}
+
+pub const USER: &str = "你";
+pub const CLAUDE: &str = "Claude";
+
+/// ~/.claude/projects/{cwd 的 / 與 . 換成 -}/{sessionId}.jsonl
+pub fn transcript_path(home: &str, cwd: &str, session_id: &str) -> PathBuf {
+    let dir: String = cwd.chars().map(|c| if c == '/' || c == '.' { '-' } else { c }).collect();
+    Path::new(home).join(".claude").join("projects").join(dir).join(format!("{session_id}.jsonl"))
+}
+
+fn truthy(v: Option<&Value>) -> bool {
+    match v {
+        None | Some(Value::Null) => false,
+        Some(Value::Bool(b)) => *b,
+        Some(Value::Number(n)) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
+        Some(Value::String(s)) => !s.is_empty(),
+        Some(_) => true,
+    }
+}
+
+fn text_of(content: Option<&Value>) -> String {
+    match content {
+        Some(Value::String(s)) => s.clone(),
+        Some(Value::Array(items)) => items
+            .iter()
+            .filter(|c| c.get("type").and_then(Value::as_str) == Some("text"))
+            .filter_map(|c| c.get("text").and_then(Value::as_str))
+            .collect::<Vec<_>>()
+            .join("\n"),
+        _ => String::new(),
+    }
+}
+
+/// jsonl 文字 → 最後 n 則訊息。讀不懂的行略過。
+pub fn last_messages(jsonl: &str, n: usize) -> Vec<Message> {
+    let mut out = Vec::new();
+    for line in jsonl.split('\n') {
+        let Ok(o) = serde_json::from_str::<Value>(line) else { continue };
+        let role = match o.get("type").and_then(Value::as_str) {
+            Some("user") => USER,
+            Some("assistant") => CLAUDE,
+            _ => continue,
+        };
+        // isMeta 是工具注入的（skill 內文、fork 通知…），type 是 user 但不是人打的字。
+        if truthy(o.get("isMeta")) {
+            continue;
+        }
+        let text = text_of(o.get("message").and_then(|m| m.get("content"))).trim().to_string();
+        // 工具結果、系統注入（<system-reminder> 之類）不是人寫的話。
+        if text.is_empty() || text.starts_with('<') {
+            continue;
+        }
+        let ts = o.get("timestamp").and_then(Value::as_str).unwrap_or("");
+        let at: String = ts.chars().take(16).collect::<String>().replacen('T', " ", 1);
+        out.push(Message { role, at, text });
+    }
+    let skip = out.len().saturating_sub(n);
+    out.split_off(skip)
+}
+
+/// session 在做什麼：最新的 ai-title；沒有就用最後一則使用者寫的話（截短）；都沒有回 None。
+/// jsonl 通常是 read_tail 讀回來的尾巴。
+pub fn session_title(jsonl: &str, max_len: usize) -> Option<String> {
+    let mut title = None;
+    for line in jsonl.split('\n') {
+        if !line.contains("\"ai-title\"") {
+            continue;
+        }
+        let Ok(o) = serde_json::from_str::<Value>(line) else { continue };
+        if o.get("type").and_then(Value::as_str) != Some("ai-title") {
+            continue;
+        }
+        if let Some(t) = o.get("aiTitle").and_then(Value::as_str).map(str::trim).filter(|t| !t.is_empty()) {
+            title = Some(t.to_string());
+        }
+    }
+    if title.is_some() {
+        return title;
+    }
+    let last_user = last_messages(jsonl, usize::MAX).into_iter().rev().find(|m| m.role == USER)?;
+    // text 已經去掉頭尾空白，所以這等於把連續空白換成一個空格
+    let one_line = last_user.text.split_whitespace().collect::<Vec<_>>().join(" ");
+    Some(crate::format::truncate(&one_line, max_len))
+}
+
+/// 紀錄可能有幾十 MB，只讀尾巴。找不到檔案回 None。
+pub fn read_tail(path: &Path, bytes: u64) -> Option<String> {
+    let mut f = File::open(path).ok()?;
+    let size = f.metadata().ok()?.len();
+    let start = size.saturating_sub(bytes);
+    f.seek(SeekFrom::Start(start)).ok()?;
+    let mut buf = Vec::with_capacity((size - start) as usize);
+    f.read_to_end(&mut buf).ok()?;
+    let text = String::from_utf8_lossy(&buf).into_owned();
+    // 從中間切開的第一行不完整，丟掉。
+    if start > 0 {
+        return Some(match text.find('\n') {
+            Some(i) => text[i + 1..].to_string(),
+            None => text,
+        });
+    }
+    Some(text)
+}
+
+pub const DEFAULT_TAIL_BYTES: u64 = 4 * 1024 * 1024;
