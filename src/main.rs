@@ -1,4 +1,36 @@
-fn main() {
-    eprintln!("ram-tui：Rust 版還沒完成");
-    std::process::exit(1);
+use std::io::Write;
+use std::process::ExitCode;
+
+use ram_tui::agent::run_agent;
+use ram_tui::config::Config;
+use ram_tui::system::MacSystem;
+
+/// 寫到 stdout／stderr。讀的那端提早關掉（接到 head 之類）就安靜結束，不印錯誤。
+fn emit(mut w: impl Write, s: &str) {
+    if let Err(e) = w.write_all(s.as_bytes()).and_then(|_| w.flush())
+        && e.kind() == std::io::ErrorKind::BrokenPipe {
+            std::process::exit(0);
+        }
+}
+
+fn main() -> ExitCode {
+    let config = match Config::load() {
+        Ok(c) => c,
+        Err(e) => {
+            emit(std::io::stderr(), &format!("ram-tui: {e}\n"));
+            return ExitCode::from(2);
+        }
+    };
+    let argv: Vec<String> = std::env::args_os().skip(1).map(|a| a.to_string_lossy().into_owned()).collect();
+    let sys = MacSystem::new(config.clone());
+
+    if argv.is_empty() {
+        emit(std::io::stderr(), "ram-tui：互動畫面還沒完成\n");
+        return ExitCode::from(1);
+    }
+    // 帶參數：不開畫面，給 agent／腳本用。
+    let out = run_agent(&argv, &sys, &config);
+    emit(std::io::stdout(), &out.stdout);
+    emit(std::io::stderr(), &out.stderr);
+    ExitCode::from(out.code as u8)
 }

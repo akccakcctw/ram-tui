@@ -1,0 +1,130 @@
+// agent 介面：stdout、stderr、結束碼都要跟 TS 版（tests/golden/agent.json）一樣。
+
+mod common;
+
+use std::sync::Mutex;
+
+use common::*;
+use pretty_assertions::assert_eq;
+use ram_tui::agent::run_agent;
+use ram_tui::config::Config;
+use ram_tui::model::build_snapshot;
+use ram_tui::system::{Failed, System, Transcript};
+use ram_tui::transcript::Message;
+use ram_tui::types::{ClaudeSession, Proc, Snapshot};
+use serde_json::Value;
+
+struct Fake {
+    snap: Snapshot,
+    self_pid: i64,
+    terminate_result: Vec<Failed>,
+    transcript: Option<String>,
+    calls: Mutex<Vec<&'static str>>,
+}
+
+impl System for Fake {
+    fn collect(&self) -> Result<Snapshot, String> {
+        self.calls.lock().unwrap().push("collect");
+        Ok(self.snap.clone())
+    }
+    fn terminate(&self, _: &[Proc]) -> Vec<Failed> {
+        self.calls.lock().unwrap().push("terminate");
+        self.terminate_result.clone()
+    }
+    fn colima_stop(&self) -> Result<String, String> {
+        self.calls.lock().unwrap().push("colima_stop");
+        Ok("done".into())
+    }
+    fn read_transcript(&self, _: &ClaudeSession) -> Transcript {
+        match &self.transcript {
+            Some(msg) => Err(msg.clone()),
+            None => Ok(vec![Message { role: "你", at: "2026-11-02 06:15".into(), text: "hi".into() }]),
+        }
+    }
+    fn uid(&self) -> i64 {
+        ME
+    }
+    fn self_pid(&self) -> i64 {
+        self.self_pid
+    }
+}
+
+fn fake(g: &Value, c: &Value) -> Fake {
+    Fake {
+        snap: build_snapshot(&raw_from_scenario(&g["scenario"]), &Config::default()),
+        self_pid: c.get("selfPid").and_then(Value::as_i64).unwrap_or(9999),
+        terminate_result: c
+            .get("terminate")
+            .and_then(Value::as_array)
+            .map(|l| l.iter().map(|f| Failed { pid: f["pid"].as_i64().unwrap(), error: f["error"].as_str().unwrap().into() }).collect())
+            .unwrap_or_default(),
+        transcript: c.get("transcript").and_then(Value::as_str).map(str::to_string),
+        calls: Mutex::new(vec![]),
+    }
+}
+
+fn argv(c: &Value) -> Vec<String> {
+    c["argv"].as_array().unwrap().iter().map(|a| a.as_str().unwrap().to_string()).collect()
+}
+
+#[test]
+fn golden_agent() {
+    let g = golden("agent.json");
+    for c in g["cases"].as_array().unwrap() {
+        let sys = fake(&g, c);
+        let out = run_agent(&argv(c), &sys, &Config::default());
+        let label = c["argv"].to_string();
+        assert_eq!(out.code as i64, c["code"].as_i64().unwrap(), "{label} 結束碼");
+        assert_eq!(out.stderr, c["stderr"].as_str().unwrap(), "{label} stderr");
+        let want = c["stdout"].as_str().unwrap();
+        if want.starts_with('{') {
+            // 欄位順序以外都要一樣（colima 的欄位順序 TS 版本身就不固定）
+            let got: Value = serde_json::from_str(&out.stdout).unwrap_or_else(|e| panic!("{label} 不是 JSON：{e}"));
+            assert_eq!(got, serde_json::from_str::<Value>(want).unwrap(), "{label} stdout");
+            assert!(out.stdout.ends_with("}\n") && out.stdout.contains("\n  \""), "{label} 要是兩格縮排的 JSON");
+        } else {
+            assert_eq!(out.stdout, want, "{label} stdout");
+        }
+    }
+}
+
+fn run(args: &[&str]) -> (i32, Vec<&'static str>) {
+    let g = golden("agent.json");
+    let sys = fake(&g, &Value::Null);
+    let argv: Vec<String> = args.iter().map(|s| s.to_string()).collect();
+    let out = run_agent(&argv, &sys, &Config::default());
+    let calls = sys.calls.lock().unwrap().clone();
+    (out.code, calls)
+}
+
+#[test]
+fn pid_0_and_1_rejected_before_measuring() {
+    for pid in ["0", "1"] {
+        let (code, calls) = run(&["kill", pid, "--yes", "--force"]);
+        assert_eq!(code, 2);
+        assert!(calls.is_empty(), "{calls:?}");
+    }
+}
+
+#[test]
+fn typos_never_send() {
+    for args in [&["kill", "30", "--yse"][..], &["kill", "30", "-y"], &["kill", "--yes=1", "30"], &["snapshot", "--bogus"], &["colima-stop", "--yes", "--force"]] {
+        let (code, calls) = run(args);
+        assert_eq!(code, 2, "{args:?}");
+        assert!(!calls.contains(&"terminate") && !calls.contains(&"colima_stop"), "{args:?}");
+    }
+}
+
+#[test]
+fn force_without_yes_only_plans() {
+    let (code, calls) = run(&["kill", "100", "--force"]);
+    assert_eq!(code, 0);
+    assert!(!calls.contains(&"terminate"));
+}
+
+#[test]
+fn yes_sends() {
+    let (code, calls) = run(&["kill", "orphan:30", "--yes"]);
+    assert_eq!(code, 0);
+    assert!(calls.contains(&"terminate"));
+}

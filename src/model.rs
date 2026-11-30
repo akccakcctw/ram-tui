@@ -67,11 +67,10 @@ fn app_bundle(comm: &str) -> Option<&str> {
     let mut from = 0;
     while let Some(i) = comm[from..].find(".app/") {
         let end = from + i;
-        if let Some(start) = comm[..end].rfind('/') {
-            if start + 1 < end {
+        if let Some(start) = comm[..end].rfind('/')
+            && start + 1 < end {
                 return Some(&comm[start + 1..end]);
             }
-        }
         from = end + 1;
     }
     None
