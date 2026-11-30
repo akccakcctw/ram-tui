@@ -3,7 +3,9 @@ use std::process::ExitCode;
 
 use ram_tui::agent::run_agent;
 use ram_tui::config::Config;
-use ram_tui::system::MacSystem;
+use std::sync::Arc;
+
+use ram_tui::system::{MacSystem, System};
 
 /// 寫到 stdout／stderr。讀的那端提早關掉（接到 head 之類）就安靜結束，不印錯誤。
 fn emit(mut w: impl Write, s: &str) {
@@ -25,8 +27,12 @@ fn main() -> ExitCode {
     let sys = MacSystem::new(config.clone());
 
     if argv.is_empty() {
-        emit(std::io::stderr(), "ram-tui：互動畫面還沒完成\n");
-        return ExitCode::from(1);
+        let sys: Arc<dyn System> = Arc::new(sys);
+        if let Err(e) = ram_tui::ui::run(config, sys) {
+            emit(std::io::stderr(), &format!("ram-tui: {e}\n"));
+            return ExitCode::from(1);
+        }
+        return ExitCode::SUCCESS;
     }
     // 帶參數：不開畫面，給 agent／腳本用。
     let out = run_agent(&argv, &sys, &config);

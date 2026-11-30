@@ -16,6 +16,7 @@ serde_json = { version = "1.0.154", features = ["preserve_order"] }
 unicode-width = "0.2.3"
 
 [dev-dependencies]
+jiff = "1.0.3"
 pretty_assertions = "1.4.1"
 regex = "1.13.2"
 
