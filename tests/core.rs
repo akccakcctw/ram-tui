@@ -22,24 +22,24 @@ fn close(a: f64, b: f64) -> bool {
 
 // ───────────── golden ─────────────
 
+/// tests/fixtures 裡實際擷取的 top／ps 輸出
+fn fixture_raw() -> RawInput {
+    let text = MacText { top: fixture("top.txt"), ps_comm: fixture("ps-comm.txt"), swap: fixture("swap.txt"), ..Default::default() };
+    let mut raw = RawInput { now: NOW, uid: 501, ..Default::default() };
+    text.apply(&mut raw);
+    raw
+}
+
 #[test]
 fn golden_fixture_snapshot() {
-    let raw = RawInput {
-        top: fixture("top.txt"),
-        ps_comm: fixture("ps-comm.txt"),
-        swap: fixture("swap.txt"),
-        now: NOW,
-        uid: 501,
-        ..Default::default()
-    };
-    let snap = build_snapshot(&raw, &Config::default());
+    let snap = build_snapshot(&fixture_raw(), &Config::default());
     assert_eq!(snapshot_json(&snap), golden("fixture-snapshot.json"));
 }
 
 #[test]
 fn golden_scenarios() {
     for s in golden("scenarios.json").as_array().unwrap() {
-        let snap = build_snapshot(&raw_from_scenario(s), &Config::default());
+        let snap = build_snapshot(&raw_from_scenario(s).build(), &Config::default());
         assert_eq!(snapshot_json(&snap), s["expected"], "{}", s["name"]);
     }
 }
@@ -145,8 +145,7 @@ fn sorted(mut v: Vec<i64>) -> Vec<i64> {
 #[test]
 fn fixture_totals_and_groups() {
     let top = fixture("top.txt");
-    let raw = RawInput { top: top.clone(), ps_comm: fixture("ps-comm.txt"), swap: fixture("swap.txt"), now: NOW, uid: 501, ..Default::default() };
-    let snap = build_snapshot(&raw, &Config::default());
+    let snap = build_snapshot(&fixture_raw(), &Config::default());
     let top_sum: f64 = parse_top(&top).mem.iter().map(|(_, m)| m).sum();
     assert!((snap.total - top_sum).abs() < 1e-3);
     let groups_sum: f64 = snap.groups.iter().map(|g| g.mem).sum();
@@ -210,7 +209,7 @@ fn ghost_and_missing_top_rows() {
     let snap = snap_from(&[p(10, 1, CHROME, "100M"), p(11, 1, CHROME, "")]);
     assert_eq!(snap.total, 100.0);
     assert_eq!(snap.procs.get(11).unwrap().mem, 0.0);
-    let ghost = snap_with(&[p(10, 1, CHROME, "100M")], |r| r.top = "PID MEM COMMAND\n10 100M Google Chrome\n999 1G gone".into(), &Config::default());
+    let ghost = snap_with(&[p(10, 1, CHROME, "100M")], |r| r.text.top = "PID MEM COMMAND\n10 100M Google Chrome\n999 1G gone".into(), &Config::default());
     assert_eq!(ghost.total, 1124.0);
     assert!(group(&ghost, OTHER_GROUP).pids.contains(&999));
 }
@@ -350,7 +349,7 @@ fn not_orphans() {
 fn launch_agents_are_not_orphans() {
     let procs = [p(700, 1, "pnpm", "200M").args("pnpm start")];
     assert!(ids(&snap_from(&procs)).contains(&"orphan:700".to_string()));
-    let snap = snap_with(&procs, |r| r.launchctl = "PID\tStatus\tLabel\n700\t0\tcom.me.my-server\n-\t0\tcom.apple.x\n".into(), &Config::default());
+    let snap = snap_with(&procs, |r| r.text.launchctl = "PID\tStatus\tLabel\n700\t0\tcom.me.my-server\n-\t0\tcom.apple.x\n".into(), &Config::default());
     assert!(!ids(&snap).contains(&"orphan:700".to_string()));
 }
 

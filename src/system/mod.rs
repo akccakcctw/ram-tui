@@ -1,4 +1,22 @@
 // 所有碰到這台機器的動作都在這裡：量測、結束行程、停 colima、讀對話紀錄。
+// 平台不同的部分（行程與記憶體怎麼量、工作目錄、送訊號前怎麼重新確認）在 macos.rs／linux.rs，其餘共用。
+
+#[cfg(not(any(target_os = "macos", target_os = "linux")))]
+compile_error!("ram-tui 只支援 macOS 與 Linux");
+
+#[cfg(target_os = "linux")]
+mod linux;
+#[cfg(target_os = "macos")]
+mod macos;
+#[cfg(target_os = "linux")]
+use linux as platform;
+#[cfg(target_os = "macos")]
+use macos as platform;
+
+pub use platform::identify;
+
+/// 送訊號前重新確認用：pid → (執行檔路徑, uid, 啟動時間)。啟動時間只有 Linux 有
+pub type Identities = std::collections::HashMap<Pid, (String, i64, Option<u64>)>;
 
 use std::collections::HashMap;
 use std::io::Read;
@@ -11,8 +29,8 @@ use std::time::{Duration, Instant};
 use regex::Regex;
 
 use crate::config::Config;
-use crate::model::{RawInput, agent_of, build_snapshot};
-use crate::parse::{parse_agy_conversations, parse_codex_threads, parse_ps_comm, parse_session_meta};
+use crate::model::{agent_of, build_snapshot};
+use crate::parse::{parse_agy_conversations, parse_codex_threads, parse_session_meta};
 use crate::transcript::{
     DEFAULT_TAIL_BYTES, Message, agy_messages, codex_messages, last_messages, read_tail, session_title, transcript_path,
 };
@@ -111,27 +129,12 @@ fn read_sessions() -> Vec<SessionMeta> {
         .collect()
 }
 
-/// 行程的工作目錄（proc_pidinfo 的 PROC_PIDVNODEPATHINFO，不另外跑 lsof）。別人的行程、已經結束：None
-fn proc_cwd(pid: Pid) -> Option<String> {
-    let pid = libc::c_int::try_from(pid).ok()?;
-    // SAFETY: proc_vnodepathinfo 是純資料的 C struct，全零是合法的值
-    let mut info: libc::proc_vnodepathinfo = unsafe { std::mem::zeroed() };
-    let size = std::mem::size_of::<libc::proc_vnodepathinfo>() as libc::c_int;
-    // SAFETY: 給的 buffer 就是 size 那麼大，proc_pidinfo 不會寫超過
-    let n = unsafe { libc::proc_pidinfo(pid, libc::PROC_PIDVNODEPATHINFO, 0, (&raw mut info).cast(), size) };
-    if n != size {
-        return None;
-    }
-    let bytes: Vec<u8> = info.pvi_cdir.vip_path.as_flattened().iter().take_while(|&&c| c != 0).map(|&c| c as u8).collect();
-    String::from_utf8(bytes).ok().filter(|p| !p.is_empty())
-}
-
 /// Codex／agy 行程的工作目錄：它們不寫「pid → session」的檔案，要靠 cwd 對應 thread
-fn agent_cwds(ps_comm: &str) -> HashMap<Pid, String> {
-    parse_ps_comm(ps_comm)
-        .into_iter()
-        .filter(|r| matches!(agent_of(&r.comm), Some(AgentKind::Codex | AgentKind::Antigravity)))
-        .filter_map(|r| Some((r.pid, proc_cwd(r.pid)?)))
+fn agent_cwds(procs: &[Proc]) -> HashMap<Pid, String> {
+    procs
+        .iter()
+        .filter(|p| matches!(agent_of(&p.comm), Some(AgentKind::Codex | AgentKind::Antigravity)))
+        .filter_map(|p| Some((p.pid, platform::proc_cwd(p.pid)?)))
         .collect()
 }
 
@@ -165,7 +168,7 @@ fn sqlite_json(db: &Path, sql: &str) -> Result<String, String> {
         return Ok(String::new());
     };
     // 別人正在寫時等它一下，不要馬上回 database is locked
-    sh("/usr/bin/sqlite3", &["-readonly", "-json", "-cmd", ".timeout 2000", &target, sql], secs(5))
+    sh(platform::SQLITE3, &["-readonly", "-json", "-cmd", ".timeout 2000", &target, sql], secs(5))
 }
 
 /// 指紋沒變就用 slot 裡的；變了就重新取，取失敗時沿用舊的值（不把失敗當成「沒有資料」寫進去）。
@@ -246,25 +249,25 @@ fn read_colima(config: &Config) -> ColimaInfo {
     try_read().unwrap_or_default()
 }
 
-/// 只送 SIGTERM。送之前重新問一次 ps：從量測到按下 y 之間，pid 可能已經被別的行程重用，
-/// 執行檔對不上的一律不送。回傳沒送出去的 pid 與原因。
+/// 只送 SIGTERM。送之前重新確認一次（identify，跟量測時同一個執行檔來源）：從量測到按下 y 之間，
+/// pid 可能已經被別的行程重用，執行檔對不上的一律不送。回傳沒送出去的 pid 與原因。
 pub fn terminate(targets: &[Proc], wait: Duration) -> Vec<Failed> {
     let mut failed = Vec::new();
     if targets.is_empty() {
         return failed;
     }
-    let list = targets.iter().map(|t| t.pid.to_string()).collect::<Vec<_>>().join(",");
-    // 其中任何一個 pid 已經不在，ps 就回非零，但其餘的照樣印在 stdout。
-    let ps = match run("ps", &["-ww", "-o", "pid=,ppid=,uid=,etime=,tty=,comm=", "-p", &list], secs(15)) {
-        Ok(o) => o.stdout,
+    let pids: Vec<Pid> = targets.iter().map(|t| t.pid).collect();
+    let now = match identify(&pids) {
+        Ok(m) => m,
         // 確認不了 pid 還是不是同一個執行檔：一個都不送，而且要說出來，不能當成「都已經結束」
         Err(e) => return targets.iter().map(|t| Failed { pid: t.pid, error: format!("沒送：無法重新確認（{e}）") }).collect(),
     };
-    let now: HashMap<Pid, _> = parse_ps_comm(&ps).into_iter().map(|r| (r.pid, r)).collect();
     let mut sent = Vec::new();
     for t in targets {
-        let Some(cur) = now.get(&t.pid) else { continue }; // 已經結束了
-        if cur.comm != t.comm || cur.uid != t.uid {
+        let Some((comm, uid, start)) = now.get(&t.pid) else { continue }; // 已經結束了
+        // 啟動時間不同：同一個執行檔重新開過，pid 剛好又是這個
+        let restarted = matches!((start, t.start), (Some(a), Some(b)) if *a != b);
+        if *comm != t.comm || *uid != t.uid || restarted {
             failed.push(Failed { pid: t.pid, error: "pid 已被別的行程使用，沒送".into() });
             continue;
         }
@@ -308,8 +311,8 @@ fn errno_name(errno: i32) -> String {
 /// Codex／agy 對不到 thread 時（同一個目錄開了好幾個、或還沒對話）
 const UNMATCHED: &str = "對不到這個行程在用哪個對話，不知道對話紀錄在哪";
 
-/// 正式版：macOS 上的 top、ps、kill
-pub struct MacSystem {
+/// 正式版：這台機器（macOS 或 Linux）
+pub struct LocalSystem {
     config: Config,
     /// 對話紀錄沒變大就不重讀：自動重量每 10 秒一次，十幾個 session 不需要每次都讀。
     title_cache: Mutex<HashMap<PathBuf, (u64, Option<String>)>>,
@@ -317,9 +320,14 @@ pub struct MacSystem {
     thread_cache: Mutex<HashMap<PathBuf, (Fingerprint, Vec<AgentThread>)>>,
 }
 
-impl MacSystem {
+#[cfg(target_os = "macos")]
+pub type MacSystem = LocalSystem;
+#[cfg(target_os = "linux")]
+pub type LinuxSystem = LocalSystem;
+
+impl LocalSystem {
     pub fn new(config: Config) -> Self {
-        MacSystem { config, title_cache: Mutex::new(HashMap::new()), thread_cache: Mutex::new(HashMap::new()) }
+        LocalSystem { config, title_cache: Mutex::new(HashMap::new()), thread_cache: Mutex::new(HashMap::new()) }
     }
 
     /// 最近 idleSessionDays + 30 天內更新過、沒有封存的 Codex thread 與 agy conversation
@@ -381,40 +389,27 @@ impl MacSystem {
     }
 }
 
-impl System for MacSystem {
+impl System for LocalSystem {
     fn collect(&self) -> Result<Snapshot, String> {
         let now = jiff::Timestamp::now().as_millisecond();
-        let (top, ps_comm, ps_args, swap, sessions, colima, launchctl, threads) = thread::scope(|s| {
-            let top = s.spawn(|| sh("top", &["-l", "1", "-o", "mem", "-n", "2000", "-stats", "pid,mem,command"], secs(15)));
-            let ps_comm = s.spawn(|| sh("ps", &["-axww", "-o", "pid=,ppid=,uid=,etime=,tty=,comm="], secs(15)));
-            let ps_args = s.spawn(|| sh("ps", &["-axww", "-o", "pid=,args="], secs(15)));
-            let swap = s.spawn(|| sh("sysctl", &["vm.swapusage"], secs(15)).unwrap_or_default());
+        let (measured, sessions, colima, threads) = thread::scope(|s| {
+            let measured = s.spawn(platform::measure);
             let sessions = s.spawn(read_sessions);
             let colima = s.spawn(|| read_colima(&self.config));
-            let launchctl = s.spawn(|| sh("launchctl", &["list"], secs(5)).unwrap_or_default());
             let threads = s.spawn(|| self.read_threads(now));
             fn j<T>(h: thread::ScopedJoinHandle<'_, T>) -> T {
                 h.join().expect("量測的 thread 不會 panic")
             }
-            (j(top), j(ps_comm), j(ps_args), j(swap), j(sessions), j(colima), j(launchctl), j(threads))
+            (j(measured), j(sessions), j(colima), j(threads))
         });
-        let sessions: Vec<SessionMeta> = sessions;
-        let titles = self.read_titles(&sessions);
-        let ps_comm = ps_comm?;
-        let input = RawInput {
-            top: top?,
-            cwds: agent_cwds(&ps_comm),
-            ps_comm,
-            ps_args: ps_args?,
-            swap,
-            sessions,
-            colima,
-            launchctl,
-            titles,
-            threads,
-            now,
-            uid: self.uid(),
-        };
+        let mut input = measured?;
+        input.titles = self.read_titles(&sessions);
+        input.cwds = agent_cwds(&input.procs);
+        input.sessions = sessions;
+        input.colima = colima;
+        input.threads = threads;
+        input.now = now;
+        input.uid = self.uid();
         Ok(build_snapshot(&input, &self.config))
     }
 

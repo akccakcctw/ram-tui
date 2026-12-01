@@ -27,6 +27,12 @@ use regex::Regex;
 use serde_json::Value;
 use unicode_width::UnicodeWidthStr;
 
+/// 說明畫面講用量怎麼算的關鍵字，兩個平台不同
+#[cfg(target_os = "macos")]
+const USAGE_WORD: &str = "footprint";
+#[cfg(not(target_os = "macos"))]
+const USAGE_WORD: &str = "PSS";
+
 // ───────────── 測試用的 System 與驅動 ─────────────
 
 struct Fake {
@@ -265,7 +271,7 @@ fn col_of(line: &str, needle: &str) -> usize {
 #[test]
 fn golden_rows() {
     let g = golden("rows.json");
-    let snap = build_snapshot(&raw_from_scenario(&g["scenario"]), &Config::default());
+    let snap = build_snapshot(&raw_from_scenario(&g["scenario"]).build(), &Config::default());
     for c in g["cases"].as_array().unwrap() {
         let expanded: HashSet<String> = c["expanded"].as_array().unwrap().iter().map(|v| v.as_str().unwrap().into()).collect();
         let pages = c["pages"].as_object().unwrap().iter().map(|(k, v)| (k.clone(), v.as_u64().unwrap() as usize)).collect();
@@ -465,7 +471,7 @@ fn big(session_mem: &str, extra: &[P]) -> Snapshot {
 }
 
 fn plan_of(n: usize, mb_each: f64) -> KillPlan {
-    let targets = (0..n).map(|i| Proc { pid: 1000 + i as i64, ppid: 1, uid: ME, etime_sec: 0, tty: "??".into(), comm: "x".into(), args: String::new(), mem: mb_each }).collect();
+    let targets = (0..n).map(|i| Proc { pid: 1000 + i as i64, ppid: 1, uid: ME, etime_sec: 0, tty: "??".into(), comm: "x".into(), args: String::new(), mem: mb_each, start: None }).collect();
     KillPlan { targets, skipped: vec![], mem: n as f64 * mb_each }
 }
 
@@ -874,7 +880,7 @@ fn help_lists_keys_and_sections() {
     for k in ["↑ ↓", "PgUp PgDn", "enter", "k", "s", "c", "r", "q", "?", "hjkl", "gg", "G", "Ctrl-d", "Ctrl-u", "x"] {
         assert!(frame.contains(k), "{k}");
     }
-    for w in ["可以釋放", "變化量", "↑", "↓", "新", "基準", "footprint", "其他"] {
+    for w in ["可以釋放", "變化量", "↑", "↓", "新", "基準", USAGE_WORD, "其他"] {
         assert!(frame.contains(w), "{w}");
     }
     assert!(!frame.contains("Chrome"));
@@ -1265,7 +1271,7 @@ fn can_expand_and_open_help_while_measuring() {
     h.keys("ggh");
     assert!(!h.frame().contains("Google Chrome Helper"));
     h.keys("?");
-    assert!(h.frame().contains("footprint"));
+    assert!(h.frame().contains(USAGE_WORD));
 }
 
 #[test]

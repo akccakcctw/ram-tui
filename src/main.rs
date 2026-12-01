@@ -5,7 +5,7 @@ use ram_tui::agent::run_agent;
 use ram_tui::config::Config;
 use std::sync::Arc;
 
-use ram_tui::system::{MacSystem, System};
+use ram_tui::system::{LocalSystem, System};
 
 /// 寫到 stdout／stderr。讀的那端提早關掉（接到 head 之類）就安靜結束，不印錯誤，結束碼照原本的 code。
 fn emit(mut w: impl Write, s: &str, code: i32) {
@@ -25,7 +25,7 @@ fn main() -> ExitCode {
         }
     };
     let argv: Vec<String> = std::env::args_os().skip(1).map(|a| a.to_string_lossy().into_owned()).collect();
-    let sys = MacSystem::new(config.clone());
+    let sys = LocalSystem::new(config.clone());
 
     if argv.is_empty() {
         let sys: Arc<dyn System> = Arc::new(sys);

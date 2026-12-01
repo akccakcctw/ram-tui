@@ -18,6 +18,8 @@ pub struct Proc {
     pub args: String,
     /// footprint，MB（含壓縮與 swap）
     pub mem: f64,
+    /// 啟動時間（Linux 的 clock ticks），送訊號前用來確認 pid 沒被重用；macOS 是 None
+    pub start: Option<u64>,
 }
 
 /// 認得的 agent CLI。各自一個分組，依 session 分列。

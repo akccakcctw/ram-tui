@@ -1,6 +1,6 @@
 # ram-tui
 
-在終端機看 RAM 被誰吃掉、哪些可以放掉，並當場處理。只支援 macOS。
+在終端機看 RAM 被誰吃掉、哪些可以放掉，並當場處理。支援 macOS 與 Linux。
 
 ```
 ram-tui
@@ -8,19 +8,23 @@ ram-tui
 
 ## 安裝
 
+macOS：
+
 ```
 brew install akccakcctw/tap/ram-tui
 ```
 
 單一執行檔（arm64 與 x86_64），不需要其他相依。
 
+Linux（x86_64、aarch64）：目前只能從原始碼裝（見下）。讀 Codex／agy 的對話資料要有 `sqlite3`，沒有就不顯示它們的標題、不判定閒置。
+
 從原始碼裝：`cargo install --path .`。
 
 ## 畫面
 
-- **可以釋放的**（最上面）：閒置超過 3 天的 agent session（Claude Code、Codex、Antigravity）、上層已經不在的孤兒行程、沒人存取的 colima。黃色 `?` 的只是提醒（例如 whisper-server：工具不知道你有沒有在開會）。
+- **可以釋放的**（最上面）：閒置超過 3 天的 agent session（Claude Code、Codex、Antigravity）、上層已經不在的孤兒行程（Linux 上被自己的 `systemd --user` 收養的也算，但 systemd 的 service 與桌面啟動的 app（cgroup 是 `app-*`、`snap.*.scope`）不算）、沒人存取的 colima。黃色 `?` 的只是提醒（例如 whisper-server：工具不知道你有沒有在開會）。
 - **變化量**：每一列旁邊標出跟基準相比長了（紅 ↑）或少了（綠 ↓）多少，基準之後才出現的標「新」。基準是打開時那一次，按 `r` 換成當下；標頭的 `11:15 → 11:20:19` 就是「基準 → 這次量測」。畫面每 10 秒自動刷新，確認框、對話或說明畫面開著時暫停。
-- **依 app 分組**：用量是 top 的 footprint（含壓縮與 swap），不是 RSS。Claude Code、Codex、Antigravity（agy）各自一個分組，依 session 分列，每個 session 顯示它的對話標題，子行程（MCP、背景 session、MCP 開的瀏覽器）算在 session 身上。小於 100 MB 的分組併進「其他」。
+- **依 app 分組**：用量在 macOS 是 top 的 footprint（含壓縮與 swap），在 Linux 是 `/proc/<pid>/smaps_rollup` 的 PSS＋SwapPss（共享的頁依共用的行程數分攤），都不是 RSS。Claude Code、Codex、Antigravity（agy）各自一個分組，依 session 分列，每個 session 顯示它的對話標題，子行程（MCP、背景 session、MCP 開的瀏覽器）算在 session 身上。小於 100 MB 的分組併進「其他」。
 - **Codex 與 agy**：它們不記哪個行程在用哪個對話，所以用行程的工作目錄對應（Codex 讀 `~/.codex/state_*.sqlite`，agy 讀 `~/.gemini/antigravity-cli/conversation_summaries.db`）。同一個目錄開了好幾個、或剛開還沒對話時對不到：標題用目錄名稱，不判定閒置。Codex app-server（VS Code 擴充與 codex app 共用的常駐行程）列在 Codex 分組裡，但不列進可以釋放的。agy 的 `s` 只看得到你說過的話（它的回覆存成 protobuf，不解析）。
 
 | 鍵 | 動作 |
@@ -42,7 +46,7 @@ brew install akccakcctw/tap/ram-tui
 | ? | 說明：每個鍵與畫面各部分的意思，任意鍵返回 |
 | q | 離開 |
 
-`x` 不會碰：別的使用者的行程、ram-tui 自己和它的上層（例如你在某個 Claude session 裡開它，那個 session 不會被結束）。送之前會再確認一次 pid 還是同一個執行檔。
+`x` 不會碰：別的使用者的行程、系統行程（pid 1 與任何 systemd，包括你自己的 `systemd --user`）、ram-tui 自己和它的上層（例如你在某個 Claude session 裡開它，那個 session 不會被結束）。送之前會再確認一次 pid 還是同一個執行檔。
 
 ## 給 AI agent／腳本
 
