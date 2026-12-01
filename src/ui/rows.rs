@@ -46,7 +46,7 @@ pub type Pages = HashMap<String, usize>;
 
 /// 列出 (1＋多列的批數) × max 個，其餘收成一列「… 另外 N 個」
 fn push_procs<'a>(rows: &mut Vec<Row<'a>>, procs: Vec<&'a Proc>, depth: u8, owner: &str, pages: &Pages, max: usize) {
-    let shown = procs.len().min(max * (1 + pages.get(owner).copied().unwrap_or(0)));
+    let shown = procs.len().min(max.saturating_mul(1 + pages.get(owner).copied().unwrap_or(0)));
     for p in &procs[..shown] {
         rows.push(Row { id: format!("proc:{}", p.pid), kind: RowKind::Proc { proc_: p, depth } });
     }

@@ -216,6 +216,8 @@ enum K {
     Enter,
     PgDn,
     Ctrl(char),
+    Esc,
+    Bs,
 }
 use K::*;
 
@@ -227,6 +229,8 @@ impl K {
             Enter => KeyEvent::from(KeyCode::Enter),
             PgDn => KeyEvent::from(KeyCode::PageDown),
             Ctrl(c) => KeyEvent::new(KeyCode::Char(c), KeyModifiers::CONTROL),
+            Esc => KeyEvent::from(KeyCode::Esc),
+            Bs => KeyEvent::from(KeyCode::Backspace),
         }
     }
 }
@@ -1352,4 +1356,268 @@ fn huge_refresh_seconds_does_not_panic() {
     let mut h = H::new(Fake::new(vec![help_snap()]), cfg(|c| c.refresh_seconds = 1e20));
     h.advance(1000);
     assert_eq!(h.collects(), 1);
+}
+
+// ───────────── / 搜尋 ─────────────
+
+fn last_line(h: &H) -> String {
+    h.lines().last().unwrap().clone()
+}
+
+#[test]
+fn slash_filters_as_you_type() {
+    let mut h = H::new(Fake::new(vec![basic()]), loose());
+    h.keys("/no");
+    assert!(h.app.typing);
+    h.keys("de");
+    let frame = h.frame();
+    // 只留命中的 node 101 與它所屬的分組、session（自動展開）、可以釋放的裡含它的那一項
+    for want in ["● ttys001 work", "▾ Claude Code", "▾ ttys001 work", "node"] {
+        assert!(frame.contains(want), "{want}\n{frame}");
+    }
+    for gone in ["Google Chrome", "Docker VM", "其他", "zsh"] {
+        assert!(!frame.contains(gone), "{gone}\n{frame}");
+    }
+    // 分組與 session 的用量是命中行程的合計
+    let group = h.lines().into_iter().find(|l| l.contains("▾ Claude Code")).unwrap();
+    assert!(group.contains("600 MB"), "{group}");
+    assert_eq!(last_line(&h), "/node   1 · 600 MB");
+}
+
+#[test]
+fn typing_takes_command_keys_as_text() {
+    let mut h = H::new(Fake::new(vec![basic()]), loose());
+    h.keys("/qxsc?rgG");
+    assert!(!h.app.quit);
+    assert_eq!(h.app.query, "qxsc?rgG");
+    assert!(h.terminated().is_empty() && h.sys.transcripts.lock().unwrap().is_empty());
+    assert_eq!(h.collects(), 1);
+    assert!(!h.frame().contains("說明　任意鍵返回"));
+    // enter 之後 q 又是離開
+    h.press(&[Enter]);
+    h.keys("q");
+    assert!(h.app.quit);
+}
+
+#[test]
+fn esc_while_typing_cancels_and_clears() {
+    let mut h = H::new(Fake::new(vec![basic()]), loose());
+    h.keys("/node");
+    h.press(&[Esc]);
+    assert!(!h.app.typing && h.app.query.is_empty());
+    assert!(h.frame().contains("Google Chrome"));
+    assert_eq!(last_line(&h), KEYS_HINT);
+}
+
+#[test]
+fn enter_keeps_filter_and_esc_clears() {
+    let mut h = H::new(Fake::new(vec![basic()]), loose());
+    h.keys("/node");
+    h.press(&[Enter]);
+    assert!(!h.app.typing);
+    assert!(!h.frame().contains("Google Chrome"));
+    assert_eq!(last_line(&h), "/node  1 · 600 MB");
+    // j／k 照常
+    h.keys("k");
+    assert_eq!(h.app.current_id().as_deref(), Some("session:100"));
+    h.press(&[Esc]);
+    assert!(h.app.query.is_empty());
+    assert!(h.frame().contains("Google Chrome"));
+}
+
+#[test]
+fn backspace_to_empty_is_no_filter() {
+    let mut h = H::new(Fake::new(vec![basic()]), loose());
+    h.keys("/zz");
+    assert!(h.frame().contains("沒有符合的行程"));
+    assert_eq!(last_line(&h), "/zz   0 · 0 MB");
+    h.press(&[Bs, Bs]);
+    assert!(h.app.typing);
+    assert!(h.frame().contains("Google Chrome"));
+    h.press(&[Bs]);
+    h.keys("node");
+    h.press(&[Ctrl('u')]);
+    assert!(h.app.query.is_empty());
+}
+
+fn nodes() -> Snapshot {
+    snap_with(
+        &[
+            p(100, 1, CLAUDE, "1G").tty("ttys001"),
+            p(101, 100, "/opt/homebrew/bin/node", "300M"),
+            p(30, 1, "/opt/homebrew/bin/node", "400M"),
+            p(31, 1, "/opt/homebrew/bin/node", "350M"),
+            p(10, 1, CHROME, "500M"),
+        ],
+        |r| r.sessions = vec![meta(100)],
+        &Config::default(),
+    )
+}
+
+#[test]
+fn n_and_shift_n_cycle_through_matches() {
+    let mut h = H::new(Fake::new(vec![nodes()]), loose());
+    h.keys("/node");
+    h.press(&[Enter]);
+    let at = |h: &H| h.app.current_id().unwrap();
+    // 其他（node 30、31，750 MB）排在 Claude Code（node 101）前面；游標在第一個命中的行程
+    assert_eq!(at(&h), "proc:30");
+    let mut seen = vec![];
+    for _ in 0..3 {
+        h.keys("n");
+        seen.push(at(&h));
+    }
+    assert_eq!(seen, vec!["proc:31", "proc:101", "proc:30"]);
+    h.keys("N");
+    assert_eq!(at(&h), "proc:101");
+    h.keys("N");
+    assert_eq!(at(&h), "proc:31");
+}
+
+#[test]
+fn filter_lists_every_match_beyond_max_procs() {
+    let mut procs = vec![p(50, 1, "/bin/zsh", "5M")];
+    for i in 0..20 {
+        procs.push(p(200 + i, 50, "/opt/homebrew/bin/node", "10M"));
+    }
+    let mut h = H::new(Fake::new(vec![snap_from(&procs)]), loose());
+    h.keys("/node");
+    let rows = h.app.rows();
+    assert_eq!(rows.iter().filter(|r| r.id.starts_with("proc:")).count(), 20);
+    assert!(!rows.iter().any(|r| r.id.starts_with("more:")));
+}
+
+#[test]
+fn refresh_keeps_filter() {
+    let mut h = H::new(Fake::new(vec![basic()]), cfg(|c| c.refresh_seconds = 1.0));
+    h.keys("/node");
+    h.press(&[Enter]);
+    h.advance(1500);
+    h.keys("r");
+    assert!(h.collects() >= 3, "{}", h.collects());
+    assert_eq!(h.app.query, "node");
+    assert!(!h.frame().contains("Google Chrome"));
+    assert!(last_line(&h).starts_with("/node"));
+}
+
+#[test]
+fn kill_in_filter_takes_whole_tree() {
+    let mut h = H::new(Fake::new(vec![basic()]), loose());
+    h.keys("/node");
+    h.press(&[Enter]);
+    h.keys("k");
+    h.keys("x");
+    assert!(h.frame().contains("結束 ttys001 work　2 個行程 · 2.09 GB"), "{}", h.frame());
+    h.keys("n");
+    h.keys("k");
+    h.keys("x");
+    assert!(h.frame().contains("結束 整個 Claude Code　2 個行程"), "{}", h.frame());
+    h.keys("y");
+    let mut sent = h.terminated()[0].clone();
+    sent.sort();
+    assert_eq!(sent, vec![100, 101]);
+    // 結束後的刷新也保留篩選
+    assert_eq!(h.app.query, "node");
+}
+
+#[test]
+fn h_and_l_collapse_in_filter() {
+    let mut h = H::new(Fake::new(vec![basic()]), loose());
+    h.keys("/node");
+    h.press(&[Enter]);
+    h.keys("h");
+    assert_eq!(h.app.current_id().as_deref(), Some("session:100"));
+    assert!(!h.app.rows().iter().any(|r| r.id == "proc:101"));
+    h.keys("l");
+    assert!(h.app.rows().iter().any(|r| r.id == "proc:101"));
+}
+
+#[test]
+fn help_lists_search_keys() {
+    let mut h = H::sized(Fake::new(vec![help_snap()]), cfg(|_| {}), 100, 40);
+    h.keys("?");
+    let frame = h.frame();
+    assert!(re(r"(?m)^/ +搜尋").is_match(&frame), "{frame}");
+    assert!(re(r"(?m)^n  N +跳到").is_match(&frame));
+    assert!(re(r"(?m)^esc +清除搜尋").is_match(&frame));
+}
+
+#[test]
+fn pages_from_unfiltered_view_do_not_overflow_filter() {
+    let mut procs = vec![p(50, 1, "/bin/zsh", "5M")];
+    for i in 0..20 {
+        procs.push(p(200 + i, 50, "/opt/homebrew/bin/node", &format!("{}M", 20 - i)));
+    }
+    let mut h = H::new(Fake::new(vec![snap_from(&procs)]), loose());
+    // 沒篩選時在「… 另外 N 個」上按 l 多列一批
+    h.press(&[Enter]);
+    h.keys("G");
+    assert!(h.selected().contains("另外 6 個"), "{}", h.frame());
+    h.keys("l");
+    h.keys("/node");
+    assert_eq!(h.app.rows().iter().filter(|r| r.id.starts_with("proc:")).count(), 20);
+}
+
+#[test]
+fn early_returns_clear_pending_g() {
+    for keys in [&[Ch('g'), Ch('/'), Esc, Ch('g')][..], &[Ch('g'), Esc, Ch('g')], &[Ch('g'), Ch('n'), Ch('g')]] {
+        let mut h = H::new(Fake::new(vec![many_apps()]), cfg(|_| {}));
+        h.keys("G");
+        let bottom = h.selected();
+        h.press(keys);
+        assert_eq!(h.selected(), bottom, "單一個 g 不該跳到頂");
+    }
+}
+
+#[test]
+fn n_does_nothing_without_filter() {
+    let mut h = H::new(Fake::new(vec![many_apps()]), cfg(|_| {}));
+    h.keys("j");
+    let at = h.selected();
+    h.keys("nN");
+    assert_eq!(h.selected(), at);
+}
+
+#[test]
+fn refresh_moves_cursor_to_nearest_match_when_its_row_is_gone() {
+    let gone = snap_with(
+        &[
+            p(100, 1, CLAUDE, "1G").tty("ttys001"),
+            p(101, 100, "/opt/homebrew/bin/node", "300M"),
+            p(30, 1, "/opt/homebrew/bin/node", "400M"),
+            p(10, 1, CHROME, "500M"),
+        ],
+        |r| r.sessions = vec![meta(100)],
+        &Config::default(),
+    );
+    let mut h = H::new(Fake::new(vec![nodes(), gone]), loose());
+    h.keys("/node");
+    h.press(&[Enter]);
+    h.keys("n");
+    assert_eq!(h.app.current_id().as_deref(), Some("proc:31"));
+    h.keys("r");
+    let at = h.app.current_id().unwrap();
+    assert!(at == "proc:30" || at == "proc:101", "{at}");
+}
+
+#[test]
+fn esc_keeps_cursor_on_the_process() {
+    let mut h = H::new(Fake::new(vec![basic()]), loose());
+    h.keys("/node");
+    h.press(&[Enter, Esc]);
+    assert!(h.app.query.is_empty());
+    assert_eq!(h.app.current_id().as_deref(), Some("proc:101"));
+    assert!(h.frame().contains("Google Chrome"));
+    // 收在「… 另外 N 個」裡面的也一樣
+    let mut procs = vec![p(50, 1, "/bin/zsh", "5M")];
+    for i in 0..40 {
+        procs.push(p(200 + i, 50, "/opt/homebrew/bin/node", &format!("{}M", 50 - i)));
+    }
+    let mut h = H::new(Fake::new(vec![snap_from(&procs)]), loose());
+    h.keys("/node");
+    h.press(&[Enter, Ch('N'), Esc]);
+    assert_eq!(h.app.current_id().as_deref(), Some("proc:239"));
+    h.keys("/zz");
+    h.press(&[Bs, Bs]);
+    assert!(h.app.query.is_empty());
 }

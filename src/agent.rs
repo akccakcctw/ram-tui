@@ -5,7 +5,8 @@ use serde_json::{Value, json};
 
 use crate::config::Config;
 use crate::guard::{needs_strong_confirm, plan_kill};
-use crate::json::{mb, message_json, pretty, session_json, skipped_json, snapshot_json};
+use crate::json::{grep_json, mb, message_json, pretty, session_json, skipped_json, snapshot_json};
+use crate::search::filter_snapshot;
 use crate::system::System;
 use crate::types::{Action, Pid};
 
@@ -16,6 +17,7 @@ pub fn help(config: &Config) -> String {
 用法
   ram-tui                          開互動畫面（按 ? 看按鍵）
   ram-tui snapshot                 量一次，印 JSON：總量、可釋放清單、各分組與 agent session
+  ram-tui snapshot --grep <關鍵字> 只留命中的行程（comm、命令列、session 標題與 cwd，不分大小寫）
   ram-tui kill <目標>...           印出會結束哪些行程（JSON），不送訊號
   ram-tui kill <目標>... --yes     真的送 SIGTERM（整棵行程樹）
   ram-tui transcript <pid>         agent session 最後幾則對話（JSON）；pid 是 session 裡任一行程
@@ -32,6 +34,9 @@ pub fn help(config: &Config) -> String {
   pid 0、1 不接受（結束碼 2）。結束一個目標會連它的子孫一起結束。下列行程一律跳過，列在 skipped：
   別的使用者的、ram-tui 自己與它的上層（呼叫它的 shell、agent 所在的 session）。
   一次超過 {} 個行程或 {} MB 時，--yes 之外還要加 --force。
+
+  --grep 時 groups、sessions、reclaimable 只留命中的，groups／sessions 的 memMb 是命中行程的合計，
+  最上層多一個 match：{{ query, procs（命中的行程數）, memMb（合計，同一個 pid 只算一次） }}。
 
   名稱以 Mb 結尾的欄位單位是 MB（top 的 footprint，含壓縮與 swap）；physMem、swap 是 top／sysctl 的原始字串。
   agent session 是 Claude Code、Codex、Antigravity（agy），sessions[].agent 是 claude、codex、antigravity。
@@ -88,6 +93,21 @@ fn decimal_pid(s: &str) -> Pid {
 /// argv 不含程式名稱。
 pub fn run_agent(argv: &[String], sys: &dyn System, config: &Config) -> Outcome {
     let out = Outcome::default();
+    // --grep 帶一個值，先拿出來，剩下的照原本的規則看
+    let mut grep: Option<String> = None;
+    let mut rest_argv: Vec<String> = Vec::new();
+    let mut it = argv.iter();
+    while let Some(a) = it.next() {
+        if a == "--grep" {
+            let Some(v) = it.next() else { return out.usage("--grep 要給關鍵字") };
+            grep = Some(v.clone());
+        } else if let Some(v) = a.strip_prefix("--grep=") {
+            grep = Some(v.to_string());
+        } else {
+            rest_argv.push(a.clone());
+        }
+    }
+    let argv = rest_argv.as_slice();
     let flags: Vec<&str> = {
         let mut seen = Vec::new();
         for a in argv.iter().filter(|a| a.starts_with('-')) {
@@ -116,6 +136,12 @@ pub fn run_agent(argv: &[String], sys: &dyn System, config: &Config) -> Outcome 
     };
     let unknown: Vec<&str> = flags.iter().copied().filter(|f| !allowed.contains(f)).collect();
     if let Some(c) = cmd.filter(|c| !c.is_empty()) {
+        if grep.is_some() && c != "snapshot" {
+            return out.usage(&format!("{c} 不認得的參數：--grep"));
+        }
+        if grep.as_deref() == Some("") {
+            return out.usage("--grep 要給關鍵字");
+        }
         if !unknown.is_empty() {
             return out.usage(&format!("{c} 不認得的參數：{}", unknown.join(" ")));
         }
@@ -131,7 +157,10 @@ pub fn run_agent(argv: &[String], sys: &dyn System, config: &Config) -> Outcome 
 
     match cmd {
         Some("snapshot") => match sys.collect() {
-            Ok(snap) => out.json(&snapshot_json(&snap)),
+            Ok(snap) => match grep.as_deref().and_then(|q| Some((q, filter_snapshot(&snap, q, sys.self_pid())?))) {
+                Some((q, (view, summary))) => out.json(&grep_json(&view, q, &summary)),
+                None => out.json(&snapshot_json(&snap)),
+            },
             Err(e) => out.err(&e, 1),
         },
 

@@ -10,6 +10,7 @@ use crate::config::Config;
 use crate::format::basename;
 use crate::guard::{KillPlan, needs_strong_confirm, plan_kill, skip_reasons};
 use crate::model::OTHER_GROUP;
+use crate::search::{MatchSummary, filter_snapshot};
 use crate::system::{Failed, System, Transcript};
 use crate::types::{Action, AgentSession, Pid, Proc, Snapshot};
 use crate::ui::bar::baseline_of;
@@ -98,6 +99,14 @@ pub struct App {
     /// 自動重量的計時：狀態（忙不忙、哪個畫面、哪一次量測）一變就重新計時
     timer: Option<((bool, u8, u64), Instant)>,
     generation: u64,
+    /// 搜尋的關鍵字；空字串是沒在篩
+    pub query: String,
+    /// 正在輸入關鍵字（按 / 之後、enter 或 esc 之前），單鍵指令都當成文字
+    pub typing: bool,
+    /// 篩過的 snapshot 與命中的合計；關鍵字或量測一變就重算
+    view: Option<(Snapshot, MatchSummary)>,
+    /// 篩選時分組與 session 預設全展開，這裡記使用者收起來的
+    collapsed: HashSet<String>,
 }
 
 impl App {
@@ -120,6 +129,10 @@ impl App {
             quit: false,
             timer: None,
             generation: 0,
+            query: String::new(),
+            typing: false,
+            view: None,
+            collapsed: HashSet::new(),
         };
         (app, Task::Collect { reset_baseline: false })
     }
@@ -134,10 +147,121 @@ impl App {
         (self.size.1 as usize).saturating_sub(7).max(5)
     }
 
+    /// 畫面上的 snapshot：篩選中是篩過的那份
+    pub fn displayed(&self) -> Option<&Snapshot> {
+        self.view.as_ref().map(|(v, _)| v).or(self.snap.as_ref())
+    }
+
+    /// 篩選中：命中的行程數與合計
+    pub fn matches(&self) -> Option<&MatchSummary> {
+        self.view.as_ref().map(|(_, m)| m)
+    }
+
     pub fn rows(&self) -> Vec<Row<'_>> {
-        match &self.snap {
-            Some(s) => build_rows(s, &self.expanded, &self.pages, self.config.max_procs_per_group()),
-            None => vec![],
+        let Some(snap) = self.displayed() else { return vec![] };
+        if self.view.is_none() {
+            return build_rows(snap, &self.expanded, &self.pages, self.config.max_procs_per_group());
+        }
+        // 篩選中：命中的都要看得到，全部展開（使用者收起來的除外），也不限制列幾個
+        let open: HashSet<String> = snap
+            .groups
+            .iter()
+            .flat_map(|g| {
+                std::iter::once(format!("group:{}", g.name)).chain(g.sessions.iter().flatten().map(|s| format!("session:{}", s.root_pid)))
+            })
+            .filter(|id| !self.collapsed.contains(id))
+            .collect();
+        // 「… 另外 N 個」多列的批數是沒篩選時的，這裡用不到
+        build_rows(snap, &open, &Pages::new(), usize::MAX)
+    }
+
+    fn is_open(&self, id: &str) -> bool {
+        if self.view.is_some() { !self.collapsed.contains(id) } else { self.expanded.contains(id) }
+    }
+
+    fn refilter(&mut self) {
+        self.view = self.snap.as_ref().and_then(|s| filter_snapshot(s, &self.query, self.self_pid));
+    }
+
+    /// 清掉篩選時游標在某個行程上：展開它所屬的分組與 session（必要時多列幾批），游標留在它身上
+    fn reveal(&mut self, pid: Pid) {
+        let Some(snap) = &self.snap else { return };
+        let Some(group) = snap.groups.iter().find(|g| g.pids.contains(&pid)) else { return };
+        let mut open = vec![format!("group:{}", group.name)];
+        let (owner, index) = match group.sessions.iter().flatten().find(|s| s.pids.contains(&pid)) {
+            Some(session) => {
+                let mut procs: Vec<&Proc> = session.pids.iter().filter_map(|p| snap.procs.get(*p)).collect();
+                procs.sort_by(|a, b| b.mem.total_cmp(&a.mem));
+                let sid = format!("session:{}", session.root_pid);
+                open.push(sid.clone());
+                (sid, procs.iter().position(|p| p.pid == pid))
+            }
+            None => (format!("group:{}", group.name), group.procs.iter().position(|p| p.pid == pid)),
+        };
+        let page = index.unwrap_or(0) / self.config.max_procs_per_group().max(1);
+        for id in open {
+            self.set_open(&id, true);
+        }
+        if page > self.pages.get(&owner).copied().unwrap_or(0) {
+            self.set_page(&owner, page);
+        }
+    }
+
+    /// 換關鍵字：重新篩，游標移到第一個命中的行程。清掉篩選時游標留在原本那個行程上
+    fn set_query(&mut self, query: String) {
+        let was_filtering = self.view.is_some();
+        self.query = query;
+        self.collapsed.clear();
+        self.refilter();
+        if self.view.is_some() {
+            let first = self.rows().into_iter().find(|r| matches!(r.kind, RowKind::Proc { .. })).map(|r| r.id);
+            if first.is_some() {
+                self.cursor_id = first;
+            }
+        } else if was_filtering
+            && let Some(pid) = self.cursor_id.as_deref().and_then(|id| id.strip_prefix("proc:")).and_then(|p| p.parse().ok())
+        {
+            self.reveal(pid);
+        }
+    }
+
+    /// 篩選中刷新後游標那一列不見了：跳到離原本位置最近的命中行程，不要退回第一列
+    /// （第一列常是分組，按 x 會結束整組）
+    fn keep_cursor_on_match(&mut self, old_index: Option<usize>) {
+        if self.view.is_none() {
+            return;
+        }
+        let rows = self.rows();
+        if rows.iter().any(|r| Some(&r.id) == self.cursor_id.as_ref()) {
+            return;
+        }
+        let near = rows
+            .iter()
+            .enumerate()
+            .filter(|(_, r)| matches!(r.kind, RowKind::Proc { .. }))
+            .min_by_key(|(i, _)| old_index.map_or(*i, |o| i.abs_diff(o)))
+            .map(|(_, r)| r.id.clone());
+        drop(rows);
+        if near.is_some() {
+            self.cursor_id = near;
+        }
+    }
+
+    /// n／N：在命中的行程列之間跳，到底再從頭（篩選中列出來的行程都是命中的）
+    fn jump_match(&mut self, forward: bool) {
+        let rows = self.rows();
+        let procs: Vec<(usize, String)> =
+            rows.iter().enumerate().filter(|(_, r)| matches!(r.kind, RowKind::Proc { .. })).map(|(i, r)| (i, r.id.clone())).collect();
+        let cur = rows.iter().position(|r| Some(&r.id) == self.cursor_id.as_ref());
+        drop(rows);
+        let next = match (forward, cur) {
+            (true, Some(c)) => procs.iter().find(|(i, _)| *i > c).or(procs.first()),
+            (true, None) => procs.first(),
+            (false, Some(c)) => procs.iter().rev().find(|(i, _)| *i < c).or(procs.last()),
+            (false, None) => procs.last(),
+        };
+        if let Some((_, id)) = next {
+            self.cursor_id = Some(id.clone());
         }
     }
 
@@ -162,8 +286,11 @@ impl App {
                         if self.baseline.is_none() || reset_baseline {
                             self.baseline = Some(Baseline { at: next.at, mem: baseline_of(&next) });
                         }
+                        let old_index = self.rows().iter().position(|r| Some(&r.id) == self.cursor_id.as_ref());
                         self.snap = Some(*next);
                         self.generation += 1;
+                        self.refilter();
+                        self.keep_cursor_on_match(old_index);
                     }
                     Err(e) => self.notice = Some(format!("量測失敗：{e}")),
                 }
@@ -239,6 +366,14 @@ impl App {
     }
 
     fn set_open(&mut self, id: &str, open: bool) {
+        if self.view.is_some() {
+            if open {
+                self.collapsed.remove(id);
+            } else {
+                self.collapsed.insert(id.to_string());
+            }
+            return;
+        }
         if self.expanded.contains(id) == open {
             return;
         }
@@ -252,26 +387,35 @@ impl App {
 
     fn start_kill(&mut self, row_id: &str) {
         let Some(snap) = &self.snap else { return };
-        let rows = build_rows(snap, &self.expanded, &self.pages, self.config.max_procs_per_group());
+        let rows = self.rows();
         let Some(row) = rows.iter().find(|r| r.id == row_id) else { return };
-        let (pids, title): (Vec<Pid>, String) = match &row.kind {
+        // 篩選中的分組與 session 只含命中的行程；結束的範圍照原本整棵樹，從原本的 snapshot 拿
+        let picked: Result<(Vec<Pid>, String), Mode> = match &row.kind {
+            RowKind::Group { group, .. } if group.name == OTHER_GROUP => {
+                drop(rows);
+                self.notice = Some("「其他」要展開後選單一行程".into());
+                return;
+            }
             RowKind::Group { group, .. } => {
-                if group.name == OTHER_GROUP {
-                    self.notice = Some("「其他」要展開後選單一行程".into());
-                    return;
-                }
-                (group.pids.clone(), format!("整個 {}", group.name))
+                let full = snap.groups.iter().find(|g| g.name == group.name).unwrap_or(group);
+                Ok((full.pids.clone(), format!("整個 {}", group.name)))
             }
-            RowKind::Session { session, .. } => (session.pids.clone(), session.label()),
-            RowKind::Proc { proc_, .. } => (vec![proc_.pid], format!("{} {}", basename(&proc_.comm), proc_.pid)),
-            RowKind::Reclaim { item } => {
-                if item.action == Action::ColimaStop {
-                    self.mode = Mode::ConfirmColima;
-                    return;
-                }
-                (item.pids.clone(), item.title.clone())
+            RowKind::Session { session, .. } => {
+                let full = snap.sessions().find(|s| s.root_pid == session.root_pid).unwrap_or(session);
+                Ok((full.pids.clone(), full.label()))
             }
+            RowKind::Proc { proc_, .. } => Ok((vec![proc_.pid], format!("{} {}", basename(&proc_.comm), proc_.pid))),
+            RowKind::Reclaim { item } if item.action == Action::ColimaStop => Err(Mode::ConfirmColima),
+            RowKind::Reclaim { item } => Ok((item.pids.clone(), item.title.clone())),
             _ => return,
+        };
+        drop(rows);
+        let (pids, title) = match picked {
+            Ok(p) => p,
+            Err(mode) => {
+                self.mode = mode;
+                return;
+            }
         };
         let plan = plan_kill(&pids, &snap.procs, &snap.children, self.uid, self.self_pid);
         if plan.targets.is_empty() {
@@ -291,6 +435,32 @@ impl App {
         };
         let input = |c: char| ch == Some(c) && !ctrl;
         let quit_key = input('q') || (ctrl && ch == Some('c'));
+        // gg 只認連續兩個 g：任何別的鍵（包括下面提早 return 的）都要清掉前一個 g
+        let after_g = std::mem::take(&mut self.pending_g);
+
+        // 輸入關鍵字中：字元都是關鍵字的一部分，q、x 之類的單鍵指令不作用
+        if self.typing && matches!(self.mode, Mode::List) {
+            match key.code {
+                KeyCode::Char('c') if ctrl => self.quit = true,
+                KeyCode::Esc => {
+                    self.typing = false;
+                    self.set_query(String::new());
+                }
+                KeyCode::Enter => self.typing = false,
+                KeyCode::Backspace => {
+                    let mut q = self.query.clone();
+                    q.pop();
+                    self.set_query(q);
+                }
+                KeyCode::Char('u') if ctrl => self.set_query(String::new()),
+                KeyCode::Char(c) if !ctrl => {
+                    let q = format!("{}{c}", self.query);
+                    self.set_query(q);
+                }
+                _ => {}
+            }
+            return None;
+        }
 
         // 忙碌時（量測中、送 SIGTERM、colima stop、讀對話紀錄）照樣可以移動、展開、看說明；
         // 作用在清單上的動作不收：清單即將被換掉，r 也會讓兩次量測疊在一起。
@@ -335,7 +505,20 @@ impl App {
             return None;
         }
         self.notice = None;
-        let after_g = std::mem::take(&mut self.pending_g);
+        if input('/') {
+            self.typing = true;
+            return None;
+        }
+        if key.code == KeyCode::Esc {
+            if !self.query.is_empty() {
+                self.set_query(String::new());
+            }
+            return None;
+        }
+        if (input('n') || input('N')) && self.view.is_some() {
+            self.jump_match(input('n'));
+            return None;
+        }
 
         let rows = self.rows();
         let choices: Vec<&Row> = rows.iter().filter(|r| r.selectable()).collect();
@@ -427,7 +610,7 @@ impl App {
             }
         }
         if enter && expandable {
-            let open = !self.expanded.contains(&current_id);
+            let open = !self.is_open(&current_id);
             self.set_open(&current_id, open);
             return None;
         }
@@ -438,7 +621,7 @@ impl App {
             return None;
         }
         if input('h') {
-            if expandable && self.expanded.contains(&current_id) {
+            if expandable && self.is_open(&current_id) {
                 self.set_open(&current_id, false);
                 return None;
             }

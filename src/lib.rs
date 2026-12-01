@@ -7,6 +7,7 @@ pub mod guard;
 pub mod json;
 pub mod model;
 pub mod parse;
+pub mod search;
 pub mod transcript;
 pub mod types;
 pub mod agent;

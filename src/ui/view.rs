@@ -87,6 +87,8 @@ pub fn draw(app: &App, f: &mut Frame) {
         _ => {}
     }
 
+    // 篩選中畫篩過的那份；標頭的總量照舊是整台機器的
+    let shown = app.displayed().unwrap_or(snap);
     let cols = area.width as usize;
     let rows_total = area.height as usize;
     let rows = app.rows();
@@ -110,7 +112,7 @@ pub fn draw(app: &App, f: &mut Frame) {
     let used = 1 + name_w + MEM_W + 1 + DELTA_W + bar_w + PCT_W + 2;
     let extra_w = cols.saturating_sub(used);
     // 全畫面共用一個比例尺：最大的分組佔滿長條欄。
-    let scale_max = snap.groups.first().map_or(0.0, |g| g.mem);
+    let scale_max = shown.groups.first().map_or(0.0, |g| g.mem);
 
     let mut lines: Vec<Line> = Vec::new();
     let mut header = vec![Span::from(fmt_mem(snap.total)).bold()];
@@ -141,6 +143,8 @@ pub fn draw(app: &App, f: &mut Frame) {
         }
         let delta = match (&row.kind, &app.baseline) {
             (RowKind::Proc { .. } | RowKind::More { .. }, _) | (_, None) => String::new(),
+            // 篩選中分組與 session 的用量只算命中的行程，跟整組的基準比沒有意義
+            (RowKind::Group { .. } | RowKind::Session { .. }, _) if app.matches().is_some() => String::new(),
             (_, Some(b)) => delta_label(&row.id, d.mem, &b.mem, app.config.delta_min_mb),
         };
         let delta_color = if delta.starts_with('↑') || delta == "新" { Color::Red } else { Color::Green };
@@ -162,6 +166,10 @@ pub fn draw(app: &App, f: &mut Frame) {
         lines.push(Line::from(spans));
     }
 
+    if rows.is_empty() && app.matches().is_some() {
+        lines.push(Line::styled(" 沒有符合的行程", dim()));
+    }
+
     let list_area = Rect { height: (lines.len() as u16).min(area.height), ..area };
     f.render_widget(Paragraph::new(lines), list_area);
     let mut y = list_area.y + list_area.height;
@@ -179,7 +187,22 @@ pub fn draw(app: &App, f: &mut Frame) {
 
     let status = app.busy.clone().or_else(|| app.notice.clone()).unwrap_or_else(|| " ".into());
     let bottom = Rect { x: area.x, y, width: area.width, height: 2.min(area.height.saturating_sub(y - area.y)) };
-    f.render_widget(Paragraph::new(vec![Line::styled(status, Color::Yellow), Line::styled(KEYS_HINT, dim())]), bottom);
+    f.render_widget(Paragraph::new(vec![Line::styled(status, Color::Yellow), search_line(app)]), bottom);
+}
+
+/// 最底下一行：篩選或輸入關鍵字時是「/關鍵字  命中數 · 合計」，平常是按鍵提示
+fn search_line(app: &App) -> Line<'static> {
+    if !app.typing && app.matches().is_none() {
+        return Line::styled(KEYS_HINT, dim());
+    }
+    let mut spans = vec![Span::from(format!("/{}", app.query))];
+    if app.typing {
+        spans.push(Span::from(" ").reversed());
+    }
+    if let Some(m) = app.matches() {
+        spans.push(Span::styled(format!("  {} · {}", m.procs, fmt_mem(m.mem)), dim()));
+    }
+    Line::from(spans)
 }
 
 fn confirm_box(app: &App) -> Option<(Vec<Line<'static>>, ())> {

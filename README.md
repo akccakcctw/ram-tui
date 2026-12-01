@@ -32,6 +32,9 @@ brew install akccakcctw/tap/ram-tui
 | PgUp PgDn | 一次移動 10 列 |
 | enter | 展開／收合分組或 session |
 | l／enter、h（在「… 另外 N 個」上） | 行程超過 15 個時沒列出的收成這一列；l／enter 多列一批（由大到小），h 收回 |
+| / | 搜尋：comm、命令列、session 標題與 cwd，不分大小寫，邊打邊篩。分組與 session 的用量改成只算命中的行程，最底下那行是命中幾個、合計多少。enter 結束輸入、保留篩選 |
+| n N | 跳到下一個／上一個命中的行程 |
+| esc | 清除搜尋（輸入中按是取消） |
 | x | 結束選中的那一列（整棵行程樹）。先列出會結束哪些，按 `y` 才送 SIGTERM；超過 10 個行程或 1 GB 要按大寫 `Y` |
 | s | 看 agent session 最後幾則對話，判斷能不能關 |
 | c | `colima stop`（同樣要按 `y`） |
@@ -47,6 +50,7 @@ brew install akccakcctw/tap/ram-tui
 
 ```
 ram-tui snapshot                  # 總量、可釋放清單（含 id）、各分組與 agent session
+ram-tui snapshot --grep node      # 只留命中的行程，memMb 是命中的合計，另有 match: {query, procs, memMb}
 ram-tui kill <pid|id>...          # 只印會結束哪些
 ram-tui kill <pid|id>... --yes    # 送 SIGTERM；超過 10 個行程或 1 GB 還要 --force
 ram-tui transcript <pid>          # session 最後幾則對話

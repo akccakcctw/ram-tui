@@ -7,7 +7,7 @@ use crate::config::Config;
 
 const KEY_W: usize = 15;
 
-const KEYS: [(&str, &str); 13] = [
+const KEYS: [(&str, &str); 16] = [
     ("k j  ↑ ↓", "上下移動（hjkl 同 vim）"),
     ("l  h", "展開／收合；在子列上按 h 回到上層並收合"),
     ("gg  G", "跳到第一列／最後一列"),
@@ -15,6 +15,9 @@ const KEYS: [(&str, &str); 13] = [
     ("PgUp PgDn", "一次移動 10 列"),
     ("enter", "展開／收合分組或 session"),
     ("… 另外 N 個", "那一列按 l／enter 多列一批，h 收回"),
+    ("/", "搜尋：comm、命令列、session 標題與 cwd，邊打邊篩；分組與 session 的用量只算命中的行程"),
+    ("n  N", "跳到下一個／上一個命中的行程"),
+    ("esc", "清除搜尋（輸入中按是取消）；enter 結束輸入、保留篩選"),
     ("x", "結束選中那一列（整棵行程樹），先列出會結束哪些，按 y 才送 SIGTERM"),
     ("s", "看 agent session 最後幾則對話，判斷能不能關"),
     ("c", "colima stop（同樣要按 y）"),

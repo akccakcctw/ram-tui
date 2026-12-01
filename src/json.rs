@@ -4,6 +4,7 @@ use serde_json::{Map, Value, json};
 
 use crate::format::{iso_utc, js_round};
 use crate::guard::Skipped;
+use crate::search::MatchSummary;
 use crate::transcript::Message;
 use crate::types::{AgentSession, ColimaInfo, Snapshot};
 
@@ -94,6 +95,13 @@ pub fn snapshot_json(snap: &Snapshot) -> Value {
         "groups": groups,
         "colima": colima_json(&snap.colima),
     })
+}
+
+/// snapshot --grep：篩過的 snapshot 加上最上層的 match
+pub fn grep_json(view: &Snapshot, query: &str, summary: &MatchSummary) -> Value {
+    let mut v = snapshot_json(view);
+    v["match"] = json!({ "query": query, "procs": summary.procs, "memMb": mb(summary.mem) });
+    v
 }
 
 pub fn skipped_json(s: &Skipped) -> Value {
