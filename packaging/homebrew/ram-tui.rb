@@ -3,8 +3,8 @@
 class RamTui < Formula
   desc "依 app 分組看 RAM 用量、標出可釋放的行程，並在終端機上處理"
   homepage "https://github.com/akccakcctw/ram-tui"
-  url "https://github.com/akccakcctw/ram-tui/releases/download/v0.3.0/ram-tui-0.3.0.tar.gz"
-  sha256 "65cf7eea7e2aff4af75a3bd5d5b0a58d66fb50c0e93d95ffc1b84c083dda140f"
+  url "https://github.com/akccakcctw/ram-tui/releases/download/v0.4.0/ram-tui-0.4.0.tar.gz"
+  sha256 "28a7561b2b03c6c58532d716aae836531b3076b3a22fce8b474d7fce9c75d9d2"
   license "MIT"
 
   depends_on :macos
