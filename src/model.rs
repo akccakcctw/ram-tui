@@ -6,18 +6,24 @@ use std::collections::{HashMap, HashSet};
 use crate::config::{AppRule, Config};
 use crate::detect::detect_reclaimable;
 use crate::format::basename;
-use crate::parse::{parse_launchctl_list, parse_ps_args, parse_ps_comm, parse_swap, parse_top};
 use crate::types::{AgentKind, AgentSession, AgentThread, Children, ColimaInfo, Group, Pid, Proc, ProcTable, SessionMeta, Snapshot};
 
 pub const CLAUDE_GROUP: &str = "Claude Code";
 pub const OTHER_GROUP: &str = "其他";
 
+/// build_snapshot 吃的量測結果，跟平台無關。macOS 的 top／ps 文字由 parse::MacText 轉成這個，Linux 讀 /proc。
 #[derive(Debug, Clone, Default)]
 pub struct RawInput {
-    pub top: String,
-    pub ps_comm: String,
-    pub ps_args: String,
-    pub swap: String,
+    /// 所有行程（mem 已經填好），依這個順序列
+    pub procs: Vec<Proc>,
+    /// 實體記憶體的說明字串（macOS 是 top 的 PhysMem 那一行）
+    pub phys_mem: Option<String>,
+    /// "已用 / 總量 GB"
+    pub swap: Option<String>,
+    /// 刻意常駐的服務（macOS 的 LaunchAgent、Linux 的 systemd service）：不算孤兒
+    pub services: HashSet<Pid>,
+    /// Linux：桌面環境啟動的 app（cgroup 是 `app-*`、`snap.*.scope`）：不算孤兒
+    pub desktop_apps: HashSet<Pid>,
     pub sessions: Vec<SessionMeta>,
     pub colima: ColimaInfo,
     pub now: i64,
@@ -25,8 +31,6 @@ pub struct RawInput {
     pub uid: i64,
     /// sessionId → 標題
     pub titles: HashMap<String, String>,
-    /// `launchctl list` 的原始輸出；這些 pid 是刻意常駐的服務，不算孤兒
-    pub launchctl: String,
     /// 最近更新過的 Codex thread 與 agy conversation
     pub threads: Vec<AgentThread>,
     /// Codex／agy 行程的工作目錄，拿不到的不在裡面
@@ -222,37 +226,9 @@ fn sum(values: impl Iterator<Item = f64>) -> f64 {
 }
 
 pub fn build_snapshot(input: &RawInput, config: &Config) -> Snapshot {
-    let top = parse_top(&input.top);
-    let top_mem: HashMap<Pid, f64> = top.mem.iter().copied().collect();
-    let mut args = parse_ps_args(&input.ps_args);
     let mut procs = ProcTable::default();
-
-    for row in parse_ps_comm(&input.ps_comm) {
-        procs.insert(Proc {
-            args: args.remove(&row.pid).unwrap_or_default(),
-            mem: top_mem.get(&row.pid).copied().unwrap_or(0.0),
-            pid: row.pid,
-            ppid: row.ppid,
-            uid: row.uid,
-            etime_sec: row.etime_sec,
-            tty: row.tty,
-            comm: row.comm,
-        });
-    }
-    // top 有、ps 已經消失的行程：用量照算，歸「其他」，不讓畫面出錯。
-    for &(pid, mem) in &top.mem {
-        if !procs.contains(pid) {
-            procs.insert(Proc {
-                pid,
-                ppid: 0,
-                uid: -1,
-                etime_sec: 0,
-                tty: "??".into(),
-                comm: format!("(pid {pid} 已結束)"),
-                args: String::new(),
-                mem,
-            });
-        }
+    for p in &input.procs {
+        procs.insert(p.clone());
     }
 
     let mut children: Children = HashMap::new();
@@ -397,7 +373,8 @@ pub fn build_snapshot(input: &RawInput, config: &Config) -> Snapshot {
         &roots,
         config,
         input.uid,
-        &parse_launchctl_list(&input.launchctl),
+        &input.services,
+        &input.desktop_apps,
     );
     drop(roots);
 
@@ -407,8 +384,8 @@ pub fn build_snapshot(input: &RawInput, config: &Config) -> Snapshot {
         children,
         groups,
         total,
-        phys_mem: top.phys_mem,
-        swap: parse_swap(&input.swap),
+        phys_mem: input.phys_mem.clone(),
+        swap: input.swap.clone(),
         reclaimable,
         colima: input.colima.clone(),
     }

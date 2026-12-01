@@ -51,7 +51,7 @@ impl System for Fake {
 
 fn fake(g: &Value, c: &Value) -> Fake {
     Fake {
-        snap: build_snapshot(&raw_from_scenario(&g["scenario"]), &Config::default()),
+        snap: build_snapshot(&raw_from_scenario(&g["scenario"]).build(), &Config::default()),
         self_pid: c.get("selfPid").and_then(Value::as_i64).unwrap_or(9999),
         terminate_result: c
             .get("terminate")
@@ -172,4 +172,17 @@ fn grep_needs_value_and_only_for_snapshot() {
         assert_eq!(out(args).code, 2, "{args:?}");
     }
     assert_eq!(out(&["snapshot", "--grep"]).stderr, "--grep 要給關鍵字\n用 ram-tui --help 看用法\n");
+}
+
+#[test]
+fn kill_never_touches_systemd() {
+    // 使用者自己的 systemd --user（800）：ssh／tmux 裡它不是 ram-tui 的上層，結束它等於登出
+    let snap = snap_from(&[p(800, 1, "/usr/lib/systemd/systemd", "10M"), p(801, 800, "/usr/bin/node", "300M"), p(900, 1, "/usr/bin/bash", "5M")]);
+    let sys = Fake { snap, self_pid: 900, terminate_result: vec![], transcript: None, calls: Mutex::new(vec![]) };
+    let argv: Vec<String> = ["kill", "800", "--yes", "--force"].iter().map(|s| s.to_string()).collect();
+    let o = run_agent(&argv, &sys, &Config::default());
+    assert_eq!((o.code, o.stderr.as_str()), (2, "沒有可以結束的行程（見 skipped）\n"));
+    let v: Value = serde_json::from_str(&o.stdout).unwrap();
+    assert_eq!(v["skipped"], serde_json::json!([{ "pid": 800, "reason": "系統行程" }]));
+    assert!(!sys.calls.lock().unwrap().contains(&"terminate"));
 }

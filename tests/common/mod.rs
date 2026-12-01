@@ -1,10 +1,12 @@
 // 測試共用：用幾個行程拼出 top／ps 的文字輸出，走跟真機一樣的解析路徑（同 legacy/test/helpers.ts）。
 #![allow(dead_code)]
 
+use std::ops::{Deref, DerefMut};
 use std::path::PathBuf;
 
 use ram_tui::config::Config;
 use ram_tui::model::{RawInput, build_snapshot};
+use ram_tui::parse::MacText;
 use ram_tui::types::{ColimaInfo, SessionMeta, Snapshot};
 use serde_json::Value;
 
@@ -66,7 +68,35 @@ impl P {
     }
 }
 
-pub fn raw_from(procs: &[P]) -> RawInput {
+/// macOS 的文字輸出加上其他輸入。測試可以改文字（top、launchctl）或其他欄位（透過 Deref），build() 再解析
+#[derive(Debug, Clone, Default)]
+pub struct MacRaw {
+    pub text: MacText,
+    pub input: RawInput,
+}
+
+impl Deref for MacRaw {
+    type Target = RawInput;
+    fn deref(&self) -> &RawInput {
+        &self.input
+    }
+}
+
+impl DerefMut for MacRaw {
+    fn deref_mut(&mut self) -> &mut RawInput {
+        &mut self.input
+    }
+}
+
+impl MacRaw {
+    pub fn build(&self) -> RawInput {
+        let mut input = self.input.clone();
+        self.text.apply(&mut input);
+        input
+    }
+}
+
+pub fn raw_from(procs: &[P]) -> MacRaw {
     let mut top = vec![
         "PhysMem: 15G used (3000M wired, 5000M compressor), 100M unused.".to_string(),
         String::new(),
@@ -91,25 +121,26 @@ pub fn raw_from(procs: &[P]) -> RawInput {
         })
         .collect();
     let ps_args: Vec<String> = procs.iter().map(|p| format!("{} {}", p.pid, p.args.as_deref().unwrap_or(&p.comm))).collect();
-    RawInput {
-        top: top.join("\n"),
-        ps_comm: ps_comm.join("\n"),
-        ps_args: ps_args.join("\n"),
-        swap: "vm.swapusage: total = 8192.00M  used = 4096.00M  free = 4096.00M  (encrypted)".into(),
-        now: NOW,
-        uid: ME,
-        ..Default::default()
+    MacRaw {
+        text: MacText {
+            top: top.join("\n"),
+            ps_comm: ps_comm.join("\n"),
+            ps_args: ps_args.join("\n"),
+            swap: "vm.swapusage: total = 8192.00M  used = 4096.00M  free = 4096.00M  (encrypted)".into(),
+            launchctl: String::new(),
+        },
+        input: RawInput { now: NOW, uid: ME, ..Default::default() },
     }
 }
 
 pub fn snap_from(procs: &[P]) -> Snapshot {
-    build_snapshot(&raw_from(procs), &Config::default())
+    build_snapshot(&raw_from(procs).build(), &Config::default())
 }
 
-pub fn snap_with(procs: &[P], f: impl FnOnce(&mut RawInput), config: &Config) -> Snapshot {
+pub fn snap_with(procs: &[P], f: impl FnOnce(&mut MacRaw), config: &Config) -> Snapshot {
     let mut raw = raw_from(procs);
     f(&mut raw);
-    build_snapshot(&raw, config)
+    build_snapshot(&raw.build(), config)
 }
 
 pub fn meta(pid: i64) -> SessionMeta {
@@ -145,8 +176,8 @@ pub fn colima_from_json(v: &Value) -> ColimaInfo {
     }
 }
 
-/// golden 情境的輸入（procs ＋ extra）→ RawInput
-pub fn raw_from_scenario(s: &Value) -> RawInput {
+/// golden 情境的輸入（procs ＋ extra）
+pub fn raw_from_scenario(s: &Value) -> MacRaw {
     let procs: Vec<P> = s["procs"].as_array().unwrap().iter().map(P::from_json).collect();
     let mut raw = raw_from(&procs);
     if let Some(extra) = s.get("extra") {
@@ -157,10 +188,10 @@ pub fn raw_from_scenario(s: &Value) -> RawInput {
             raw.colima = colima_from_json(c);
         }
         if let Some(l) = extra.get("launchctl").and_then(Value::as_str) {
-            raw.launchctl = l.into();
+            raw.text.launchctl = l.into();
         }
         if let Some(t) = extra.get("top").and_then(Value::as_str) {
-            raw.top = t.into();
+            raw.text.top = t.into();
         }
     }
     raw

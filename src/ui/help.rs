@@ -7,6 +7,12 @@ use crate::config::Config;
 
 const KEY_W: usize = 15;
 
+/// 用量怎麼算，兩個平台不同
+#[cfg(target_os = "macos")]
+const USAGE: &str = "用量是 top 的 footprint（含壓縮與 swap），不是 RSS。";
+#[cfg(not(target_os = "macos"))]
+const USAGE: &str = "用量是 /proc 的 PSS＋SwapPss（共享的頁依共用的行程數分攤，含 swap），不是 RSS。";
+
 const KEYS: [(&str, &str); 16] = [
     ("k j  ↑ ↓", "上下移動（hjkl 同 vim）"),
     ("l  h", "展開／收合；在子列上按 h 回到上層並收合"),
@@ -77,7 +83,7 @@ pub fn help_text(c: &Config) -> Vec<Line<'static>> {
 
     lines.push(Line::default());
     lines.push(Line::from("分組與用量".bold()));
-    lines.push(Line::from("用量是 top 的 footprint（含壓縮與 swap），不是 RSS。長條全畫面共用一個比例尺，最大的分組佔滿。"));
+    lines.push(Line::from(format!("{USAGE}長條全畫面共用一個比例尺，最大的分組佔滿。")));
     lines.push(Line::from("Claude Code、Codex、Antigravity 依 session 分組並顯示對話標題，MCP、背景 session、MCP 開的瀏覽器算在 session 身上。"));
     lines.push(Line::from("Codex app-server 同時服務 VS Code 擴充與 codex app，不列進可以釋放的。"));
     lines.push(Line::from("Codex、agy 靠工作目錄對應對話：同一個目錄開了好幾個、或還沒對話時對不到，不判定閒置。"));

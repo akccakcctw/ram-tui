@@ -12,7 +12,7 @@ use crate::types::{Action, Pid};
 
 pub fn help(config: &Config) -> String {
     format!(
-        "ram-tui — 依 app 分組看 RAM 用量、標出可釋放的行程（macOS）
+        "ram-tui — 依 app 分組看 RAM 用量、標出可釋放的行程
 
 用法
   ram-tui                          開互動畫面（按 ? 看按鍵）
@@ -38,7 +38,8 @@ pub fn help(config: &Config) -> String {
   --grep 時 groups、sessions、reclaimable 只留命中的，groups／sessions 的 memMb 是命中行程的合計，
   最上層多一個 match：{{ query, procs（命中的行程數）, memMb（合計，同一個 pid 只算一次） }}。
 
-  名稱以 Mb 結尾的欄位單位是 MB（top 的 footprint，含壓縮與 swap）；physMem、swap 是 top／sysctl 的原始字串。
+  名稱以 Mb 結尾的欄位單位是 MB：macOS 是 top 的 footprint（含壓縮與 swap），Linux 是 /proc 的 PSS＋SwapPss。
+  physMem 是平台的原始字串（macOS 的 top、Linux 的 /proc/meminfo）；swap 是「已用 / 總量 GB」（sysctl、/proc/meminfo）。
   agent session 是 Claude Code、Codex、Antigravity（agy），sessions[].agent 是 claude、codex、antigravity。
   Codex app-server（daemon: true）同時服務好幾個對話，不列進 reclaimable。
   Codex／agy 靠工作目錄對應對話：同一個目錄開了好幾個、或還沒對話時對不到，sessionId 是 null，也不判定閒置。
@@ -168,7 +169,7 @@ pub fn run_agent(argv: &[String], sys: &dyn System, config: &Config) -> Outcome 
             if rest.is_empty() {
                 return out.usage("kill 要給至少一個 pid 或 reclaimable id");
             }
-            // pid 1 是 launchd：它本身會被跳過，但子孫就是你所有的行程。
+            // pid 1 是 launchd／systemd：它本身會被跳過，但子孫就是你所有的行程。
             let low: Vec<&str> = rest.iter().copied().filter(|t| is_decimal(t) && decimal_pid(t) <= 1).collect();
             if !low.is_empty() {
                 return out.usage(&format!("不接受 pid {}：它底下是整台機器的行程", low.join("、")));

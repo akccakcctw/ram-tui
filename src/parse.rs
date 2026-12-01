@@ -7,7 +7,8 @@ use regex::Regex;
 use serde_json::Value;
 
 use crate::format::{to_fixed, truncate};
-use crate::types::{AgentKind, AgentThread, Pid, SessionMeta};
+use crate::model::RawInput;
+use crate::types::{AgentKind, AgentThread, Pid, Proc, ProcTable, SessionMeta};
 
 macro_rules! re {
     ($name:ident, $pat:expr) => {
@@ -147,6 +148,60 @@ pub fn parse_swap(text: &str) -> Option<String> {
     let used = SWAP_USED.captures(text)?;
     let gb = |mb: &str| to_fixed(js_number(mb) / 1024.0, 1);
     Some(format!("{} / {} GB", gb(&used[1]), gb(&total[1])))
+}
+
+/// macOS 量到的原始文字：top、兩次 ps、sysctl vm.swapusage、launchctl list
+#[derive(Debug, Clone, Default)]
+pub struct MacText {
+    pub top: String,
+    pub ps_comm: String,
+    pub ps_args: String,
+    pub swap: String,
+    pub launchctl: String,
+}
+
+impl MacText {
+    /// 解析成平台無關的行程列表、記憶體、常駐服務，填進 input
+    pub fn apply(&self, input: &mut RawInput) {
+        let top = parse_top(&self.top);
+        let top_mem: HashMap<Pid, f64> = top.mem.iter().copied().collect();
+        let mut args = parse_ps_args(&self.ps_args);
+        // 同一個 pid 出現兩次：後面的取代前面的，位置不變
+        let mut procs = ProcTable::default();
+        for row in parse_ps_comm(&self.ps_comm) {
+            procs.insert(Proc {
+                args: args.remove(&row.pid).unwrap_or_default(),
+                mem: top_mem.get(&row.pid).copied().unwrap_or(0.0),
+                pid: row.pid,
+                ppid: row.ppid,
+                uid: row.uid,
+                etime_sec: row.etime_sec,
+                tty: row.tty,
+                comm: row.comm,
+                start: None,
+            });
+        }
+        // top 有、ps 已經消失的行程：用量照算，歸「其他」，不讓畫面出錯。
+        for &(pid, mem) in &top.mem {
+            if !procs.contains(pid) {
+                procs.insert(Proc {
+                    pid,
+                    ppid: 0,
+                    uid: -1,
+                    etime_sec: 0,
+                    tty: "??".into(),
+                    comm: format!("(pid {pid} 已結束)"),
+                    args: String::new(),
+                    mem,
+                    start: None,
+                });
+            }
+        }
+        input.procs = procs.iter().cloned().collect();
+        input.phys_mem = top.phys_mem;
+        input.swap = parse_swap(&self.swap);
+        input.services = parse_launchctl_list(&self.launchctl);
+    }
 }
 
 /// 讀不懂就回 None

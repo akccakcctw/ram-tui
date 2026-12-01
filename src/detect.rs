@@ -21,12 +21,13 @@ pub fn detect_reclaimable(
     roots: &AgentRoots,
     config: &Config,
     uid: i64,
-    launchd_pids: &HashSet<Pid>,
+    services: &HashSet<Pid>,
+    desktop_apps: &HashSet<Pid>,
 ) -> Vec<Reclaimable> {
     let vm_group = groups.iter().find(|g| g.name == "Docker VM");
     let mut found = Vec::new();
     found.extend(detect_idle_sessions(sessions, now, config));
-    found.extend(detect_orphans(procs, children, roots, uid, config, launchd_pids));
+    found.extend(detect_orphans(procs, children, roots, uid, config, services, desktop_apps));
     found.extend(detect_idle_colima(colima, vm_group, now, config));
     found.extend(detect_whisper(procs, children));
     found.sort_by(|a, b| a.advisory.cmp(&b.advisory).then(b.mem.total_cmp(&a.mem)));
@@ -73,24 +74,30 @@ pub fn detect_idle_sessions(sessions: &[AgentSession], now: i64, config: &Config
         .collect()
 }
 
-/// 上層行程已經不在（ppid = 1）的 node／python／瀏覽器行程。
+/// 上層行程已經不在的 node／python／瀏覽器行程。macOS 上它們被 pid 1 收養；Linux 上常被最近的
+/// subreaper 收養，多半是自己的 `systemd --user`，所以上層是同一個使用者的 systemd 也算。
+/// Linux 上 cgroup 是 `app-*`、`snap.*.scope` 的（dock、桌面啟動的 app）不論上層是誰都不算：它們本來就掛在
+/// systemd --user 底下，啟動器 double-fork 的 GUI app 上層還會是 pid 1。寧可漏列不要誤列：KDE konsole 裡的
+/// shell 也在 app-*.scope，從 konsole 留下的孤兒因此會漏列，這是刻意的取捨。
 /// 多半是某個 session 起的腳本，session 結束了它還在跑。
 /// agent session 本身（背景 session 的 pty host、Codex app-server 也是 ppid = 1）不算；
-/// launchd 管的 LaunchAgent（ppid 也是 1，例如用 `pnpm start` 常駐的服務）也不算。
+/// 刻意常駐的服務（launchd 的 LaunchAgent、systemd 的 service，例如用 `pnpm start` 常駐的）也不算。
 pub fn detect_orphans(
     procs: &ProcTable,
     children: &Children,
     roots: &AgentRoots,
     uid: i64,
     config: &Config,
-    launchd_pids: &HashSet<Pid>,
+    services: &HashSet<Pid>,
+    desktop_apps: &HashSet<Pid>,
 ) -> Vec<Reclaimable> {
     let mut out = Vec::new();
     for p in procs.iter() {
-        if p.ppid != 1 || p.uid != uid {
+        let by_user_systemd = procs.get(p.ppid).is_some_and(|q| q.uid == uid && basename(&q.comm) == "systemd");
+        if !(p.ppid == 1 || by_user_systemd) || p.uid != uid || desktop_apps.contains(&p.pid) {
             continue;
         }
-        if roots.root_of(p.pid).is_some() || launchd_pids.contains(&p.pid) {
+        if roots.root_of(p.pid).is_some() || services.contains(&p.pid) {
             continue;
         }
         if !config.orphan_match.iter().any(|re| re.is_match(&p.comm)) {
