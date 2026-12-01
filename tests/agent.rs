@@ -11,7 +11,7 @@ use ram_tui::config::Config;
 use ram_tui::model::build_snapshot;
 use ram_tui::system::{Failed, System, Transcript};
 use ram_tui::transcript::Message;
-use ram_tui::types::{ClaudeSession, Proc, Snapshot};
+use ram_tui::types::{AgentSession, Proc, Snapshot};
 use serde_json::Value;
 
 struct Fake {
@@ -35,7 +35,7 @@ impl System for Fake {
         self.calls.lock().unwrap().push("colima_stop");
         Ok("done".into())
     }
-    fn read_transcript(&self, _: &ClaudeSession) -> Transcript {
+    fn read_transcript(&self, _: &AgentSession) -> Transcript {
         match &self.transcript {
             Some(msg) => Err(msg.clone()),
             None => Ok(vec![Message { role: "你", at: "2026-11-02 06:15".into(), text: "hi".into() }]),

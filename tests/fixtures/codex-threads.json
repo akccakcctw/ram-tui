@@ -1,0 +1,6 @@
+[{"id":"019a0000-0000-7000-8000-00000000c0d1","rollout_path":"/Users/me/.codex/sessions/2026/11/04/rollout-2026-11-04T10-00-00-019a0000-0000-7000-8000-00000000c0d1.jsonl","cwd":"/Users/me/work/api","title":"修 API 的\n分頁   參數","updated_at_ms":1793790000000,"source":"vscode","originator":"codex-tui","thread_source":"user"},
+{"id":"019a0000-0000-7000-8000-00000000c0d2","rollout_path":"","cwd":"/Users/me/work/web","title":"","updated_at_ms":1793700000000,"source":"cli","originator":null,"thread_source":null},
+{"id":"019a0000-0000-7000-8000-00000000c0e1","rollout_path":"/Users/me/.codex/sessions/2026/11/04/rollout-exec.jsonl","cwd":"/Users/me/work/api","title":"exec 的任務","updated_at_ms":1793800000000,"source":"exec","originator":"codex_exec","thread_source":"user"},
+{"id":"019a0000-0000-7000-8000-00000000c0e2","rollout_path":"/Users/me/.codex/sessions/2026/11/04/rollout-sub.jsonl","cwd":"/Users/me/work/api","title":"subagent","updated_at_ms":1793810000000,"source":"{\"subagent\":{\"thread_spawn\":{\"depth\":1}}}","originator":"codex-tui","thread_source":"subagent"},
+{"id":"019a0000-0000-7000-8000-00000000c0e3","rollout_path":"/Users/me/.codex/sessions/2026/11/04/rollout-ext.jsonl","cwd":"/Users/me/work/api","title":"VS Code 擴充","updated_at_ms":1793820000000,"source":"vscode","originator":"codex_vscode","thread_source":"user"},
+{"id":"壞掉的一列"}]

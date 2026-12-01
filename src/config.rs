@@ -24,7 +24,7 @@ pub struct Config {
     pub delta_min_mb: f64,
     /// 讀 session 標題時只讀對話紀錄最後這麼多 bytes
     pub title_tail_bytes: f64,
-    /// Claude session 閒置超過幾天算可釋放
+    /// agent session（Claude Code、Codex、agy）閒置超過幾天算可釋放
     pub idle_session_days: f64,
     /// colima 在跑、存取紀錄超過幾小時沒動算可釋放
     pub colima_idle_hours: f64,
@@ -40,7 +40,7 @@ pub struct Config {
     /// 孤兒連同子孫小於這個 MB 數就不列（瀏覽器的 crashpad 之類），免得清單被雜訊淹掉
     pub orphan_min_mb: f64,
     /// 分組規則，依序比對，先中先贏。
-    /// Claude Code 不在這裡：它看的是行程樹（自己或上層是 claude），不是名字。
+    /// Claude Code、Codex、agy 不在這裡：它們看的是行程樹（自己或上層是 agent 本體），不是名字。
     /// 沒有任何規則命中時，用路徑裡的 .app 名稱分組；連 .app 都沒有就歸「其他」。
     pub app_rules: Vec<AppRule>,
     /// 合計小於這個 MB 數的分組併進「其他」，免得清單被幾十個小 app 撐長

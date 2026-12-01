@@ -5,7 +5,7 @@ use serde_json::{Map, Value, json};
 use crate::format::{iso_utc, js_round};
 use crate::guard::Skipped;
 use crate::transcript::Message;
-use crate::types::{ClaudeSession, ColimaInfo, Snapshot};
+use crate::types::{AgentSession, ColimaInfo, Snapshot};
 
 /// MB 取整數
 pub fn mb(n: f64) -> Value {
@@ -16,8 +16,9 @@ fn opt(s: &Option<String>) -> Value {
     s.as_ref().map_or(Value::Null, |s| json!(s))
 }
 
-pub fn session_json(s: &ClaudeSession) -> Value {
-    json!({
+pub fn session_json(s: &AgentSession) -> Value {
+    let mut v = json!({
+        "agent": s.agent.as_str(),
         "rootPid": s.root_pid,
         "pids": s.pids,
         "memMb": mb(s.mem),
@@ -28,7 +29,12 @@ pub fn session_json(s: &ClaudeSession) -> Value {
         "background": s.background,
         "tty": s.tty,
         "etimeSec": s.etime_sec,
-    })
+    });
+    // 只有 Codex app-server 帶：它不是一個 session，不會出現在 reclaimable
+    if s.daemon {
+        v["daemon"] = json!(true);
+    }
+    v
 }
 
 pub fn colima_json(c: &ColimaInfo) -> Value {

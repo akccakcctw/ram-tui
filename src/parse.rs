@@ -6,8 +6,8 @@ use std::sync::LazyLock;
 use regex::Regex;
 use serde_json::Value;
 
-use crate::format::to_fixed;
-use crate::types::{Pid, SessionMeta};
+use crate::format::{to_fixed, truncate};
+use crate::types::{AgentKind, AgentThread, Pid, SessionMeta};
 
 macro_rules! re {
     ($name:ident, $pat:expr) => {
@@ -163,6 +163,7 @@ pub fn parse_session_meta(text: &str) -> Option<SessionMeta> {
         status: s("status"),
         updated_at: o.get("updatedAt").and_then(Value::as_f64),
         name: s("name"),
+        transcript: None,
     })
 }
 
@@ -174,4 +175,102 @@ pub fn parse_launchctl_list(text: &str) -> HashSet<Pid> {
             (n.fract() == 0.0 && n > 1.0).then_some(n as Pid)
         })
         .collect()
+}
+
+/// sqlite3 -json 的輸出 → 每一列。沒有資料時 sqlite3 什麼都不印，當作空的。
+fn sqlite_rows(json: &str) -> Vec<serde_json::Map<String, Value>> {
+    match serde_json::from_str::<Value>(json) {
+        Ok(Value::Array(rows)) => rows.into_iter().filter_map(|r| match r {
+            Value::Object(o) => Some(o),
+            _ => None,
+        }).collect(),
+        _ => vec![],
+    }
+}
+
+/// 標題放在一列裡：連續空白換成一個空格，截短
+fn one_line_title(s: Option<&str>) -> Option<String> {
+    let line = s?.split_whitespace().collect::<Vec<_>>().join(" ");
+    (!line.is_empty()).then(|| truncate(&line, 40))
+}
+
+/// 互動 TUI 開的 thread 才能對應到終端機裡的 codex 行程。依這台機器 threads 表的實際分佈（2026-12）：
+/// - 舊版 TUI 是 source=cli；新版 TUI 走內建 app-server，source=vscode、originator=codex-tui。
+/// - `codex exec` 是 source=exec；subagent 的 source 是 `{"subagent":…}` 的 JSON、thread_source=subagent，
+///   originator 也可能是 codex-tui，所以要先排除。
+/// - VS Code 擴充／codex app 的 thread（source=vscode、originator 不是 codex-tui）屬於 daemon，不配給行程。
+pub fn is_tui_thread(source: &str, originator: &str, thread_source: &str) -> bool {
+    if source == "exec" || source.starts_with('{') || thread_source == "subagent" {
+        return false;
+    }
+    source == "cli" || originator == "codex-tui"
+}
+
+/// Codex `threads` 表（欄位：id, rollout_path, cwd, title, updated_at_ms, source, originator, thread_source）。
+/// 只留互動 TUI 的 thread（見 is_tui_thread）。
+pub fn parse_codex_threads(json: &str) -> Vec<AgentThread> {
+    sqlite_rows(json)
+        .iter()
+        .filter_map(|o| {
+            let s = |k: &str| o.get(k).and_then(Value::as_str);
+            if !is_tui_thread(s("source").unwrap_or(""), s("originator").unwrap_or(""), s("thread_source").unwrap_or("")) {
+                return None;
+            }
+            Some(AgentThread {
+                agent: AgentKind::Codex,
+                id: s("id")?.to_string(),
+                cwds: s("cwd").map(|c| vec![c.to_string()]).unwrap_or_default(),
+                title: one_line_title(s("title")),
+                updated_at: o.get("updated_at_ms")?.as_f64()?,
+                // threads 表沒有執行狀態
+                status: None,
+                transcript: s("rollout_path").filter(|p| !p.is_empty()).map(Into::into),
+            })
+        })
+        .collect()
+}
+
+/// agy `conversation_summaries` 表（欄位：conversation_id, title, preview, workspace_uris, status, updated_ms）。
+/// updated_ms 由 SQL 算好：last_modified_time 與 last_user_input_time 取較晚者。
+pub fn parse_agy_conversations(json: &str) -> Vec<AgentThread> {
+    sqlite_rows(json)
+        .iter()
+        .filter_map(|o| {
+            let s = |k: &str| o.get(k).and_then(Value::as_str);
+            let uris: Vec<String> = s("workspace_uris").and_then(|u| serde_json::from_str(u).ok()).unwrap_or_default();
+            Some(AgentThread {
+                agent: AgentKind::Antigravity,
+                id: s("conversation_id")?.to_string(),
+                cwds: uris.iter().filter_map(|u| file_uri_path(u)).collect(),
+                // 還沒取標題的 conversation 用 preview（第一句話）
+                title: one_line_title(s("title")).or_else(|| one_line_title(s("preview"))),
+                updated_at: o.get("updated_ms")?.as_f64()?,
+                status: s("status").filter(|st| !st.is_empty()).map(|st| {
+                    // IDLE 以外（例如 RUNNING）都當作正在跑，不判定閒置
+                    if st.ends_with("_IDLE") { "idle".to_string() } else { "busy".to_string() }
+                }),
+                transcript: None,
+            })
+        })
+        .collect()
+}
+
+/// `file:///Users/x/my%20repo` → `/Users/x/my repo`；不是 file:// 回 None
+pub fn file_uri_path(uri: &str) -> Option<String> {
+    let rest = uri.strip_prefix("file://")?;
+    let bytes = rest.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'%'
+            && let Some(b) = rest.get(i + 1..i + 3).and_then(|h| u8::from_str_radix(h, 16).ok())
+        {
+            out.push(b);
+            i += 3;
+            continue;
+        }
+        out.push(bytes[i]);
+        i += 1;
+    }
+    String::from_utf8(out).ok().filter(|p| p.starts_with('/'))
 }

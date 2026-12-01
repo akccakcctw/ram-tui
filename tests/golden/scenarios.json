@@ -172,6 +172,7 @@
           "memMb": 20,
           "sessions": [
             {
+              "agent": "claude",
               "rootPid": 12,
               "pids": [
                 12
@@ -359,6 +360,7 @@
           "memMb": 2149,
           "sessions": [
             {
+              "agent": "claude",
               "rootPid": 300,
               "pids": [
                 300
@@ -373,6 +375,7 @@
               "etimeSec": 60
             },
             {
+              "agent": "claude",
               "rootPid": 100,
               "pids": [
                 100,
@@ -389,6 +392,7 @@
               "etimeSec": 60
             },
             {
+              "agent": "claude",
               "rootPid": 200,
               "pids": [
                 200,

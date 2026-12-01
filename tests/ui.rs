@@ -15,7 +15,7 @@ use ram_tui::guard::KillPlan;
 use ram_tui::model::build_snapshot;
 use ram_tui::system::{Failed, System, Transcript};
 use ram_tui::transcript::Message;
-use ram_tui::types::{ClaudeSession, Proc, Snapshot};
+use ram_tui::types::{AgentSession, Proc, Snapshot};
 use ram_tui::ui::app::{App, Task, execute};
 use ram_tui::ui::bar::{bar_of, bar_width, baseline_of, delta_label, pct_of};
 use ram_tui::ui::rows::{Tone, build_rows, describe};
@@ -68,7 +68,7 @@ impl System for Fake {
         *self.colima_stops.lock().unwrap() += 1;
         Ok("done".into())
     }
-    fn read_transcript(&self, s: &ClaudeSession) -> Transcript {
+    fn read_transcript(&self, s: &AgentSession) -> Transcript {
         self.transcripts.lock().unwrap().push(s.root_pid);
         self.transcript.clone()
     }

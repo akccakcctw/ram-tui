@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 use std::io::Read;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::{LazyLock, Mutex};
 use std::thread;
@@ -11,10 +11,12 @@ use std::time::{Duration, Instant};
 use regex::Regex;
 
 use crate::config::Config;
-use crate::model::{RawInput, build_snapshot};
-use crate::parse::{parse_ps_comm, parse_session_meta};
-use crate::transcript::{DEFAULT_TAIL_BYTES, Message, last_messages, read_tail, session_title, transcript_path};
-use crate::types::{ClaudeSession, ColimaInfo, Pid, Proc, SessionMeta, Snapshot};
+use crate::model::{RawInput, agent_of, build_snapshot};
+use crate::parse::{parse_agy_conversations, parse_codex_threads, parse_ps_comm, parse_session_meta};
+use crate::transcript::{
+    DEFAULT_TAIL_BYTES, Message, agy_messages, codex_messages, last_messages, read_tail, session_title, transcript_path,
+};
+use crate::types::{AgentKind, AgentSession, AgentThread, ColimaInfo, Pid, Proc, SessionMeta, Snapshot};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Failed {
@@ -30,7 +32,7 @@ pub trait System: Send + Sync {
     fn collect(&self) -> Result<Snapshot, String>;
     fn terminate(&self, targets: &[Proc]) -> Vec<Failed>;
     fn colima_stop(&self) -> Result<String, String>;
-    fn read_transcript(&self, session: &ClaudeSession) -> Transcript;
+    fn read_transcript(&self, session: &AgentSession) -> Transcript;
     fn uid(&self) -> i64;
     fn self_pid(&self) -> Pid;
 }
@@ -106,6 +108,113 @@ fn read_sessions() -> Vec<SessionMeta> {
         .flatten()
         .filter(|e| e.file_name().to_string_lossy().ends_with(".json"))
         .filter_map(|e| parse_session_meta(&std::fs::read_to_string(e.path()).unwrap_or_default()))
+        .collect()
+}
+
+/// 行程的工作目錄（proc_pidinfo 的 PROC_PIDVNODEPATHINFO，不另外跑 lsof）。別人的行程、已經結束：None
+fn proc_cwd(pid: Pid) -> Option<String> {
+    let pid = libc::c_int::try_from(pid).ok()?;
+    // SAFETY: proc_vnodepathinfo 是純資料的 C struct，全零是合法的值
+    let mut info: libc::proc_vnodepathinfo = unsafe { std::mem::zeroed() };
+    let size = std::mem::size_of::<libc::proc_vnodepathinfo>() as libc::c_int;
+    // SAFETY: 給的 buffer 就是 size 那麼大，proc_pidinfo 不會寫超過
+    let n = unsafe { libc::proc_pidinfo(pid, libc::PROC_PIDVNODEPATHINFO, 0, (&raw mut info).cast(), size) };
+    if n != size {
+        return None;
+    }
+    let bytes: Vec<u8> = info.pvi_cdir.vip_path.as_flattened().iter().take_while(|&&c| c != 0).map(|&c| c as u8).collect();
+    String::from_utf8(bytes).ok().filter(|p| !p.is_empty())
+}
+
+/// Codex／agy 行程的工作目錄：它們不寫「pid → session」的檔案，要靠 cwd 對應 thread
+fn agent_cwds(ps_comm: &str) -> HashMap<Pid, String> {
+    parse_ps_comm(ps_comm)
+        .into_iter()
+        .filter(|r| matches!(agent_of(&r.comm), Some(AgentKind::Codex | AgentKind::Antigravity)))
+        .filter_map(|r| Some((r.pid, proc_cwd(r.pid)?)))
+        .collect()
+}
+
+/// sqlite 的 URI 檔名裡 % ? # 有特別意思
+fn sqlite_uri(path: &Path) -> String {
+    let mut out = String::from("file:");
+    for c in path.display().to_string().chars() {
+        match c {
+            '%' => out.push_str("%25"),
+            '?' => out.push_str("%3f"),
+            '#' => out.push_str("%23"),
+            c => out.push(c),
+        }
+    }
+    out.push_str("?immutable=1");
+    out
+}
+
+/// 用 macOS 內建的 sqlite3 唯讀查詢，回傳 -json 的輸出。沒裝、逾時、查詢失敗回 Err，由呼叫端沿用上一次的結果。
+fn sqlite_json(db: &Path, sql: &str) -> Result<String, String> {
+    // WAL 模式的 db 在沒有任何連線時沒有 -shm，-readonly 開不起來（unable to open database file）。
+    // 沒有 -shm、-wal 也是空的：沒有人在寫，資料都在主檔，用 immutable 直接讀。
+    // 有 -shm 時照常唯讀開，才讀得到 -wal 裡最新的資料。
+    // 沒有 -shm 卻有非空的 -wal：主檔不是最新的，immutable 會讀到舊資料，當作沒資料（不判定閒置）。
+    let side = |suffix: &str| std::fs::metadata(format!("{}{suffix}", db.display())).ok();
+    let target = if side("-shm").is_some() {
+        db.display().to_string()
+    } else if side("-wal").is_none_or(|m| m.len() == 0) {
+        sqlite_uri(db)
+    } else {
+        return Ok(String::new());
+    };
+    // 別人正在寫時等它一下，不要馬上回 database is locked
+    sh("/usr/bin/sqlite3", &["-readonly", "-json", "-cmd", ".timeout 2000", &target, sql], secs(5))
+}
+
+/// 指紋沒變就用 slot 裡的；變了就重新取，取失敗時沿用舊的值（不把失敗當成「沒有資料」寫進去）。
+/// 沒有舊的值又失敗：None。
+pub fn refresh_cached<K: PartialEq, V: Clone>(slot: &mut Option<(K, V)>, key: K, fetch: impl FnOnce() -> Result<V, String>) -> Option<V> {
+    if !slot.as_ref().is_some_and(|(k, _)| *k == key)
+        && let Ok(v) = fetch()
+    {
+        *slot = Some((key, v));
+    }
+    slot.as_ref().map(|(_, v)| v.clone())
+}
+
+/// ~/.codex/state_N.sqlite：N 是 schema 版本，會變，取最大的
+fn codex_state_db(home: &str) -> Option<PathBuf> {
+    let dir = PathBuf::from(home).join(".codex");
+    std::fs::read_dir(&dir)
+        .ok()?
+        .flatten()
+        .filter_map(|e| {
+            let name = e.file_name().to_string_lossy().into_owned();
+            let n: u64 = name.strip_prefix("state_")?.strip_suffix(".sqlite")?.parse().ok()?;
+            Some((n, e.path()))
+        })
+        .max_by_key(|(n, _)| *n)
+        .map(|(_, p)| p)
+}
+
+fn agy_dir(home: &str) -> PathBuf {
+    PathBuf::from(home).join(".gemini").join("antigravity-cli")
+}
+
+/// db 與它的 -wal 的 (mtime, size)
+type Fingerprint = Vec<Option<(std::time::SystemTime, u64)>>;
+
+/// sqlite3 -json 的輸出 → thread
+type ParseThreads = fn(&str) -> Vec<AgentThread>;
+
+/// 對話紀錄的文字 → 最後幾則
+type ParseMessages = Box<dyn Fn(&str) -> Vec<Message>>;
+
+/// 都沒變就不重查
+fn db_fingerprint(db: &Path) -> Fingerprint {
+    ["", "-wal"]
+        .iter()
+        .map(|suffix| {
+            let m = std::fs::metadata(format!("{}{suffix}", db.display())).ok()?;
+            Some((m.modified().ok()?, m.len()))
+        })
         .collect()
 }
 
@@ -196,16 +305,59 @@ fn errno_name(errno: i32) -> String {
     }
 }
 
+/// Codex／agy 對不到 thread 時（同一個目錄開了好幾個、或還沒對話）
+const UNMATCHED: &str = "對不到這個行程在用哪個對話，不知道對話紀錄在哪";
+
 /// 正式版：macOS 上的 top、ps、kill
 pub struct MacSystem {
     config: Config,
     /// 對話紀錄沒變大就不重讀：自動重量每 10 秒一次，十幾個 session 不需要每次都讀。
     title_cache: Mutex<HashMap<PathBuf, (u64, Option<String>)>>,
+    /// Codex／agy 的 sqlite 同理：db 與 -wal 沒變就用上次查到的
+    thread_cache: Mutex<HashMap<PathBuf, (Fingerprint, Vec<AgentThread>)>>,
 }
 
 impl MacSystem {
     pub fn new(config: Config) -> Self {
-        MacSystem { config, title_cache: Mutex::new(HashMap::new()) }
+        MacSystem { config, title_cache: Mutex::new(HashMap::new()), thread_cache: Mutex::new(HashMap::new()) }
+    }
+
+    /// 最近 idleSessionDays + 30 天內更新過、沒有封存的 Codex thread 與 agy conversation
+    fn read_threads(&self, now: i64) -> Vec<AgentThread> {
+        let home = home();
+        let since = now - ((self.config.idle_session_days + 30.0) * 86_400_000.0) as i64;
+        let mut queries: Vec<(PathBuf, String, ParseThreads)> = Vec::new();
+        if let Some(db) = codex_state_db(&home) {
+            let sql = format!(
+                "select id, rollout_path, cwd, title, updated_at_ms, source, originator, thread_source from threads \
+                 where archived = 0 and updated_at_ms >= {since} order by updated_at_ms desc limit 500"
+            );
+            queries.push((db, sql, parse_codex_threads));
+        }
+        // 時間是 '2026-11-30 08:18:49.13917+00:00' 這種字串，在 SQL 裡換成 ms
+        let sql = format!(
+            "select * from (select conversation_id, title, preview, workspace_uris, status, \
+             cast((max(julianday(last_modified_time), julianday(last_user_input_time)) - 2440587.5) * 86400000 as integer) as updated_ms \
+             from conversation_summaries) where updated_ms >= {since} order by updated_ms desc limit 500"
+        );
+        queries.push((agy_dir(&home).join("conversation_summaries.db"), sql, parse_agy_conversations));
+
+        let mut cache = self.thread_cache.lock().unwrap_or_else(|e| e.into_inner());
+        let mut out = Vec::new();
+        for (db, sql, parse) in queries {
+            let key = db_fingerprint(&db);
+            if key[0].is_none() {
+                continue;
+            }
+            let mut slot = cache.remove(&db);
+            if let Some(threads) = refresh_cached(&mut slot, key, || sqlite_json(&db, &sql).map(|json| parse(&json))) {
+                out.extend(threads);
+            }
+            if let Some(v) = slot {
+                cache.insert(db, v);
+            }
+        }
+        out
     }
 
     fn read_titles(&self, sessions: &[SessionMeta]) -> HashMap<String, String> {
@@ -231,7 +383,8 @@ impl MacSystem {
 
 impl System for MacSystem {
     fn collect(&self) -> Result<Snapshot, String> {
-        let (top, ps_comm, ps_args, swap, sessions, colima, launchctl) = thread::scope(|s| {
+        let now = jiff::Timestamp::now().as_millisecond();
+        let (top, ps_comm, ps_args, swap, sessions, colima, launchctl, threads) = thread::scope(|s| {
             let top = s.spawn(|| sh("top", &["-l", "1", "-o", "mem", "-n", "2000", "-stats", "pid,mem,command"], secs(15)));
             let ps_comm = s.spawn(|| sh("ps", &["-axww", "-o", "pid=,ppid=,uid=,etime=,tty=,comm="], secs(15)));
             let ps_args = s.spawn(|| sh("ps", &["-axww", "-o", "pid=,args="], secs(15)));
@@ -239,23 +392,27 @@ impl System for MacSystem {
             let sessions = s.spawn(read_sessions);
             let colima = s.spawn(|| read_colima(&self.config));
             let launchctl = s.spawn(|| sh("launchctl", &["list"], secs(5)).unwrap_or_default());
+            let threads = s.spawn(|| self.read_threads(now));
             fn j<T>(h: thread::ScopedJoinHandle<'_, T>) -> T {
                 h.join().expect("量測的 thread 不會 panic")
             }
-            (j(top), j(ps_comm), j(ps_args), j(swap), j(sessions), j(colima), j(launchctl))
+            (j(top), j(ps_comm), j(ps_args), j(swap), j(sessions), j(colima), j(launchctl), j(threads))
         });
         let sessions: Vec<SessionMeta> = sessions;
         let titles = self.read_titles(&sessions);
+        let ps_comm = ps_comm?;
         let input = RawInput {
             top: top?,
-            ps_comm: ps_comm?,
+            cwds: agent_cwds(&ps_comm),
+            ps_comm,
             ps_args: ps_args?,
             swap,
             sessions,
             colima,
             launchctl,
             titles,
-            now: jiff::Timestamp::now().as_millisecond(),
+            threads,
+            now,
             uid: self.uid(),
         };
         Ok(build_snapshot(&input, &self.config))
@@ -274,16 +431,31 @@ impl System for MacSystem {
         Ok(text.trim().split('\n').next_back().unwrap_or("").to_string())
     }
 
-    fn read_transcript(&self, session: &ClaudeSession) -> Transcript {
+    fn read_transcript(&self, session: &AgentSession) -> Transcript {
+        let n = self.config.transcript_messages as usize;
         let meta = session.meta.as_ref();
-        let (Some(id), Some(cwd)) = (meta.and_then(|m| m.session_id.as_ref()), meta.and_then(|m| m.cwd.as_ref())) else {
-            return Err("找不到這個 session 的 session 檔，不知道對話紀錄在哪".into());
+        let id = meta.and_then(|m| m.session_id.as_ref());
+        let (path, parse): (PathBuf, ParseMessages) = match session.agent {
+            AgentKind::Claude => {
+                let (Some(id), Some(cwd)) = (id, meta.and_then(|m| m.cwd.as_ref())) else {
+                    return Err("找不到這個 session 的 session 檔，不知道對話紀錄在哪".into());
+                };
+                (transcript_path(&home(), cwd, id), Box::new(move |t| last_messages(t, n)))
+            }
+            _ if session.daemon => return Err("app-server 同時服務好幾個對話，沒有單一的對話紀錄".into()),
+            AgentKind::Codex => {
+                let Some(path) = meta.and_then(|m| m.transcript.clone()) else { return Err(UNMATCHED.into()) };
+                (path, Box::new(move |t| codex_messages(t, n)))
+            }
+            AgentKind::Antigravity => {
+                let Some(id) = id.cloned() else { return Err(UNMATCHED.into()) };
+                (agy_dir(&home()).join("history.jsonl"), Box::new(move |t| agy_messages(t, &id, n)))
+            }
         };
-        let path = transcript_path(&home(), cwd, id);
         let Some(text) = read_tail(&path, DEFAULT_TAIL_BYTES) else {
             return Err(format!("找不到對話紀錄：{}", path.display()));
         };
-        let messages = last_messages(&text, self.config.transcript_messages as usize);
+        let messages = parse(&text);
         if messages.is_empty() {
             return Err(format!("對話紀錄裡沒有文字訊息：{}", path.display()));
         }

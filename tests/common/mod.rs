@@ -120,6 +120,7 @@ pub fn meta(pid: i64) -> SessionMeta {
         status: Some("idle".into()),
         updated_at: Some(NOW as f64),
         name: None,
+        transcript: None,
     }
 }
 
@@ -132,6 +133,7 @@ pub fn meta_from_json(v: &Value) -> SessionMeta {
         status: s("status"),
         updated_at: v.get("updatedAt").and_then(Value::as_f64),
         name: s("name"),
+        transcript: None,
     }
 }
 

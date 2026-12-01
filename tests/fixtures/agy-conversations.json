@@ -1,0 +1,3 @@
+[{"conversation_id":"a9e00000-0000-4000-8000-0000000000a1","title":"整理站會筆記","preview":"幫我整理站會筆記","workspace_uris":"[\"file:///Users/me/notes\",\"file:///Users/me/my%20docs\"]","status":"CASCADE_RUN_STATUS_IDLE","updated_ms":1793800000000},
+{"conversation_id":"a9e00000-0000-4000-8000-0000000000a2","title":"","preview":"還沒有標題的對話","workspace_uris":"[\"file:///Users/me/scratch\"]","status":"CASCADE_RUN_STATUS_RUNNING","updated_ms":1793830000000},
+{"conversation_id":"a9e00000-0000-4000-8000-0000000000a3","title":"沒有 workspace","preview":"","workspace_uris":"not json","status":"","updated_ms":1793830000000}]

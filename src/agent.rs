@@ -15,10 +15,10 @@ pub fn help(config: &Config) -> String {
 
 用法
   ram-tui                          開互動畫面（按 ? 看按鍵）
-  ram-tui snapshot                 量一次，印 JSON：總量、可釋放清單、各分組與 Claude session
+  ram-tui snapshot                 量一次，印 JSON：總量、可釋放清單、各分組與 agent session
   ram-tui kill <目標>...           印出會結束哪些行程（JSON），不送訊號
   ram-tui kill <目標>... --yes     真的送 SIGTERM（整棵行程樹）
-  ram-tui transcript <pid>         Claude session 最後幾則對話（JSON）；pid 是 session 裡任一行程
+  ram-tui transcript <pid>         agent session 最後幾則對話（JSON）；pid 是 session 裡任一行程
   ram-tui colima-stop --yes        colima stop
   ram-tui --help                   這個說明
   ram-tui --version                版本
@@ -30,10 +30,14 @@ pub fn help(config: &Config) -> String {
 
   <目標> 可以是 pid，或 snapshot 裡 reclaimable[].id（例如 orphan:123、idle-session:456）。
   pid 0、1 不接受（結束碼 2）。結束一個目標會連它的子孫一起結束。下列行程一律跳過，列在 skipped：
-  別的使用者的、ram-tui 自己與它的上層（呼叫它的 shell、agent 所在的 Claude session）。
+  別的使用者的、ram-tui 自己與它的上層（呼叫它的 shell、agent 所在的 session）。
   一次超過 {} 個行程或 {} MB 時，--yes 之外還要加 --force。
 
   名稱以 Mb 結尾的欄位單位是 MB（top 的 footprint，含壓縮與 swap）；physMem、swap 是 top／sysctl 的原始字串。
+  agent session 是 Claude Code、Codex、Antigravity（agy），sessions[].agent 是 claude、codex、antigravity。
+  Codex app-server（daemon: true）同時服務好幾個對話，不列進 reclaimable。
+  Codex／agy 靠工作目錄對應對話：同一個目錄開了好幾個、或還沒對話時對不到，sessionId 是 null，也不判定閒置。
+
   只認得上面列出的參數，其他的（包括拼錯的）一律回結束碼 2。
 
 結束碼
@@ -197,7 +201,7 @@ pub fn run_agent(argv: &[String], sys: &dyn System, config: &Config) -> Outcome 
                 Err(e) => return out.err(&e, 1),
             };
             let Some(session) = snap.sessions().find(|s| s.root_pid == pid || s.pids.contains(&pid)) else {
-                return out.usage(&format!("pid {pid} 不在任何 Claude session 裡"));
+                return out.usage(&format!("pid {pid} 不在任何 agent session 裡"));
             };
             match sys.read_transcript(session) {
                 Err(msg) => out.err(&msg, 1),

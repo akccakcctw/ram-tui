@@ -3,14 +3,13 @@
 use std::collections::{HashMap, HashSet};
 
 use crate::format::{basename, fmt_age_short, short_path};
-use crate::model::CLAUDE_GROUP;
-use crate::types::{ClaudeSession, Group, Proc, Reclaimable, Snapshot};
+use crate::types::{AgentSession, Group, Proc, Reclaimable, Snapshot};
 
 #[derive(Debug, Clone)]
 pub enum RowKind<'a> {
     Spacer,
     Group { group: &'a Group, expanded: bool },
-    Session { session: &'a ClaudeSession, expanded: bool },
+    Session { session: &'a AgentSession, expanded: bool },
     Proc { proc_: &'a Proc, depth: u8 },
     Reclaim { item: &'a Reclaimable },
     /// 超過上限沒列出的行程，收成一列。owner 是它所屬的分組或 session，last_pid 是全部列出時的最後一個
@@ -80,8 +79,8 @@ pub fn build_rows<'a>(snap: &'a Snapshot, expanded: &HashSet<String>, pages: &Pa
         if !open {
             continue;
         }
-        match (&group.sessions, group.name == CLAUDE_GROUP) {
-            (Some(sessions), true) => {
+        match &group.sessions {
+            Some(sessions) => {
                 for session in sessions {
                     let sid = format!("session:{}", session.root_pid);
                     let s_open = expanded.contains(&sid);

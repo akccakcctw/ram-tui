@@ -11,7 +11,7 @@ use crate::format::basename;
 use crate::guard::{KillPlan, needs_strong_confirm, plan_kill, skip_reasons};
 use crate::model::OTHER_GROUP;
 use crate::system::{Failed, System, Transcript};
-use crate::types::{Action, ClaudeSession, Pid, Proc, Snapshot};
+use crate::types::{Action, AgentSession, Pid, Proc, Snapshot};
 use crate::ui::bar::baseline_of;
 use crate::ui::rows::{Pages, Row, RowKind, build_rows};
 
@@ -42,7 +42,7 @@ pub enum Task {
     Collect { reset_baseline: bool },
     Terminate(Vec<Proc>),
     ColimaStop,
-    ReadTranscript { session: Box<ClaudeSession>, title: String },
+    ReadTranscript { session: Box<AgentSession>, title: String },
 }
 
 /// 背景做完的結果

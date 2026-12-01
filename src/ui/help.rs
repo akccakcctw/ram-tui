@@ -16,7 +16,7 @@ const KEYS: [(&str, &str); 13] = [
     ("enter", "展開／收合分組或 session"),
     ("… 另外 N 個", "那一列按 l／enter 多列一批，h 收回"),
     ("x", "結束選中那一列（整棵行程樹），先列出會結束哪些，按 y 才送 SIGTERM"),
-    ("s", "看 Claude session 最後幾則對話，判斷能不能關"),
+    ("s", "看 agent session 最後幾則對話，判斷能不能關"),
     ("c", "colima stop（同樣要按 y）"),
     ("r", "刷新：重新量一次，並把變化量的基準換成這一次"),
     ("?", "這個說明"),
@@ -50,7 +50,7 @@ pub fn help_text(c: &Config) -> Vec<Line<'static>> {
     lines.push(Line::from(vec![
         "紅色".red(),
         format!(
-            "：閒置超過 {} 天的 Claude session、上層已經不在的孤兒行程、超過 {} 小時沒人存取的 colima。",
+            "：閒置超過 {} 天的 agent session、上層已經不在的孤兒行程、超過 {} 小時沒人存取的 colima。",
             c.idle_session_days, c.colima_idle_hours
         )
         .into(),
@@ -75,7 +75,9 @@ pub fn help_text(c: &Config) -> Vec<Line<'static>> {
     lines.push(Line::default());
     lines.push(Line::from("分組與用量".bold()));
     lines.push(Line::from("用量是 top 的 footprint（含壓縮與 swap），不是 RSS。長條全畫面共用一個比例尺，最大的分組佔滿。"));
-    lines.push(Line::from("Claude Code 依 session 分組並顯示對話標題，MCP、背景 session、MCP 開的瀏覽器算在 session 身上。"));
+    lines.push(Line::from("Claude Code、Codex、Antigravity 依 session 分組並顯示對話標題，MCP、背景 session、MCP 開的瀏覽器算在 session 身上。"));
+    lines.push(Line::from("Codex app-server 同時服務 VS Code 擴充與 codex app，不列進可以釋放的。"));
+    lines.push(Line::from("Codex、agy 靠工作目錄對應對話：同一個目錄開了好幾個、或還沒對話時對不到，不判定閒置。"));
     lines.push(Line::from(format!("小於 {} MB 的分組併進「其他」，要展開後才能選單一行程結束。", c.min_group_mb)));
     lines
 }

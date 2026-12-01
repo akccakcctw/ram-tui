@@ -1,4 +1,4 @@
-// 讀 Claude session 的對話紀錄，取最後幾則使用者與 Claude 的文字。
+// 讀 agent session 的對話紀錄，取最後幾則使用者與 agent 的文字。
 
 use std::fs::File;
 use std::io::{Read, Seek, SeekFrom};
@@ -8,7 +8,7 @@ use serde_json::Value;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Message {
-    /// 「你」或「Claude」
+    /// 「你」、「Claude」或「Codex」
     pub role: &'static str,
     pub at: String,
     pub text: String,
@@ -16,6 +16,12 @@ pub struct Message {
 
 pub const USER: &str = "你";
 pub const CLAUDE: &str = "Claude";
+pub const CODEX: &str = "Codex";
+
+/// ISO 時間取到分鐘：`2026-11-02T06:15:30.000Z` → `2026-11-02 06:15`
+fn minute(ts: &str) -> String {
+    ts.chars().take(16).collect::<String>().replacen('T', " ", 1)
+}
 
 /// ~/.claude/projects/{cwd 的 / 與 . 換成 -}/{sessionId}.jsonl
 pub fn transcript_path(home: &str, cwd: &str, session_id: &str) -> PathBuf {
@@ -65,9 +71,71 @@ pub fn last_messages(jsonl: &str, n: usize) -> Vec<Message> {
         if text.is_empty() || text.starts_with('<') {
             continue;
         }
-        let ts = o.get("timestamp").and_then(Value::as_str).unwrap_or("");
-        let at: String = ts.chars().take(16).collect::<String>().replacen('T', " ", 1);
+        let at = minute(o.get("timestamp").and_then(Value::as_str).unwrap_or(""));
         out.push(Message { role, at, text });
+    }
+    let skip = out.len().saturating_sub(n);
+    out.split_off(skip)
+}
+
+/// Codex 的 rollout jsonl → 最後 n 則。每行 `{timestamp, type, payload}`，只看 response_item 裡的 message。
+/// developer 是系統指示，不顯示；user 訊息以 `<` 或 `# AGENTS.md` 開頭的是注入的（AGENTS.md、環境資訊），不是人打的字。
+pub fn codex_messages(jsonl: &str, n: usize) -> Vec<Message> {
+    let mut out = Vec::new();
+    for line in jsonl.split('\n') {
+        let Ok(o) = serde_json::from_str::<Value>(line) else { continue };
+        if o.get("type").and_then(Value::as_str) != Some("response_item") {
+            continue;
+        }
+        let Some(payload) = o.get("payload").filter(|p| p.get("type").and_then(Value::as_str) == Some("message")) else { continue };
+        let role = match payload.get("role").and_then(Value::as_str) {
+            Some("user") => USER,
+            Some("assistant") => CODEX,
+            _ => continue,
+        };
+        let text = payload
+            .get("content")
+            .and_then(Value::as_array)
+            .map(|items| {
+                items
+                    .iter()
+                    .filter(|c| matches!(c.get("type").and_then(Value::as_str), Some("input_text" | "output_text")))
+                    .filter_map(|c| c.get("text").and_then(Value::as_str))
+                    .collect::<Vec<_>>()
+                    .join("\n")
+            })
+            .unwrap_or_default()
+            .trim()
+            .to_string();
+        if text.is_empty() || (role == USER && (text.starts_with('<') || text.starts_with("# AGENTS.md"))) {
+            continue;
+        }
+        let at = minute(o.get("timestamp").and_then(Value::as_str).unwrap_or(""));
+        out.push(Message { role, at, text });
+    }
+    let skip = out.len().saturating_sub(n);
+    out.split_off(skip)
+}
+
+/// agy 的 history.jsonl → 這個 conversation 最後 n 則使用者輸入。
+/// 它只記使用者打的字（`{display, timestamp(ms), conversationId, type?}`）；slash command 不是對話，略過。
+/// agy 的回覆在 protobuf 裡，不解析，也不拿別的東西假裝成回覆。
+pub fn agy_messages(jsonl: &str, conversation_id: &str, n: usize) -> Vec<Message> {
+    let mut out = Vec::new();
+    for line in jsonl.split('\n') {
+        if !line.contains(conversation_id) {
+            continue;
+        }
+        let Ok(o) = serde_json::from_str::<Value>(line) else { continue };
+        if o.get("conversationId").and_then(Value::as_str) != Some(conversation_id) || o.get("type").and_then(Value::as_str) == Some("slash_command") {
+            continue;
+        }
+        let text = o.get("display").and_then(Value::as_str).unwrap_or("").trim().to_string();
+        if text.is_empty() {
+            continue;
+        }
+        let at = o.get("timestamp").and_then(Value::as_i64).map(|ms| minute(&crate::format::iso_utc(ms))).unwrap_or_default();
+        out.push(Message { role: USER, at, text });
     }
     let skip = out.len().saturating_sub(n);
     out.split_off(skip)

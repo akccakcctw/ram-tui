@@ -88,6 +88,7 @@
       "memMb": 8213,
       "sessions": [
         {
+          "agent": "claude",
           "rootPid": 32800,
           "pids": [
             1539,
@@ -119,6 +120,7 @@
           "etimeSec": 517730
         },
         {
+          "agent": "claude",
           "rootPid": 14204,
           "pids": [
             14204,
@@ -140,6 +142,7 @@
           "etimeSec": 492849
         },
         {
+          "agent": "claude",
           "rootPid": 61721,
           "pids": [
             12272,
@@ -165,6 +168,7 @@
           "etimeSec": 146542
         },
         {
+          "agent": "claude",
           "rootPid": 23478,
           "pids": [
             23478,
@@ -186,6 +190,7 @@
           "etimeSec": 490384
         },
         {
+          "agent": "claude",
           "rootPid": 49721,
           "pids": [
             50498,
@@ -207,6 +212,7 @@
           "etimeSec": 186
         },
         {
+          "agent": "claude",
           "rootPid": 31750,
           "pids": [
             32642,
@@ -227,6 +233,7 @@
           "etimeSec": 497697
         },
         {
+          "agent": "claude",
           "rootPid": 33315,
           "pids": [
             33487,
@@ -246,6 +253,7 @@
           "etimeSec": 774148
         },
         {
+          "agent": "claude",
           "rootPid": 57563,
           "pids": [
             58390,
@@ -266,6 +274,7 @@
           "etimeSec": 259944
         },
         {
+          "agent": "claude",
           "rootPid": 16441,
           "pids": [
             18329,
@@ -286,6 +295,7 @@
           "etimeSec": 153892
         },
         {
+          "agent": "claude",
           "rootPid": 64698,
           "pids": [
             62987,
@@ -309,6 +319,7 @@
           "etimeSec": 259868
         },
         {
+          "agent": "claude",
           "rootPid": 97394,
           "pids": [
             98132,
@@ -1341,7 +1352,7 @@
     },
     {
       "name": "其他",
-      "memMb": 5893,
+      "memMb": 5828,
       "procs": [
         {
           "pid": 93982,
@@ -1461,13 +1472,6 @@
           "comm": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd",
           "memMb": 55,
           "etimeSec": 1792307
-        },
-        {
-          "pid": 29158,
-          "ppid": 85958,
-          "comm": "/Users/me/.codex/packages/app-server-daemon/releases/0.166.0-aarch64-apple-darwin/bin/codex",
-          "memMb": 51,
-          "etimeSec": 535904
         },
         {
           "pid": 94605,
@@ -1909,13 +1913,6 @@
           "comm": "/System/Library/CoreServices/iconservicesagent",
           "memMb": 14,
           "etimeSec": 56604
-        },
-        {
-          "pid": 85958,
-          "ppid": 1,
-          "comm": "/Users/me/.codex/packages/app-server-daemon/releases/0.166.0-aarch64-apple-darwin/bin/codex",
-          "memMb": 14,
-          "etimeSec": 1159209
         },
         {
           "pid": 32565,
@@ -5429,6 +5426,45 @@
           "comm": "/Applications/Outline.app/Contents/MacOS/Outline",
           "memMb": 101,
           "etimeSec": 1165228
+        }
+      ]
+    },
+    {
+      "name": "Codex",
+      "memMb": 65,
+      "sessions": [
+        {
+          "agent": "codex",
+          "rootPid": 85958,
+          "pids": [
+            29158,
+            85958
+          ],
+          "memMb": 65,
+          "status": "未知",
+          "cwd": "?",
+          "title": "app-server",
+          "sessionId": null,
+          "background": true,
+          "tty": "??",
+          "etimeSec": 1159209,
+          "daemon": true
+        }
+      ],
+      "procs": [
+        {
+          "pid": 29158,
+          "ppid": 85958,
+          "comm": "/Users/me/.codex/packages/app-server-daemon/releases/0.166.0-aarch64-apple-darwin/bin/codex",
+          "memMb": 51,
+          "etimeSec": 535904
+        },
+        {
+          "pid": 85958,
+          "ppid": 1,
+          "comm": "/Users/me/.codex/packages/app-server-daemon/releases/0.166.0-aarch64-apple-darwin/bin/codex",
+          "memMb": 14,
+          "etimeSec": 1159209
         }
       ]
     }

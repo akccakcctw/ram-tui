@@ -7,18 +7,18 @@ use regex::Regex;
 
 use crate::config::Config;
 use crate::format::{basename, fmt_age_short, short_path, truncate};
-use crate::model::{descendants, ClaudeRoots};
-use crate::types::{Action, Children, ClaudeSession, ColimaInfo, Group, Pid, Proc, ProcTable, ReclaimKind, Reclaimable};
+use crate::model::{AgentRoots, descendants};
+use crate::types::{Action, AgentKind, AgentSession, Children, ColimaInfo, Group, Pid, Proc, ProcTable, ReclaimKind, Reclaimable};
 
 #[allow(clippy::too_many_arguments)]
 pub fn detect_reclaimable(
     procs: &ProcTable,
     children: &Children,
     groups: &[Group],
-    sessions: &[ClaudeSession],
+    sessions: &[AgentSession],
     colima: &ColimaInfo,
     now: i64,
-    roots: &ClaudeRoots,
+    roots: &AgentRoots,
     config: &Config,
     uid: i64,
     launchd_pids: &HashSet<Pid>,
@@ -37,11 +37,13 @@ fn mem_of(pids: &[Pid], procs: &ProcTable) -> f64 {
     pids.iter().fold(0.0, |a, pid| a + procs.get(*pid).map_or(0.0, |p| p.mem))
 }
 
-/// 閒置超過門檻天數的 Claude session。正在跑（busy）的不算；讀不到 updatedAt 的不判定。
-pub fn detect_idle_sessions(sessions: &[ClaudeSession], now: i64, config: &Config) -> Vec<Reclaimable> {
+/// 閒置超過門檻天數的 agent session。正在跑（busy）的不算；讀不到 updatedAt 的不判定
+/// （Codex／agy 對不到 thread 時就是這樣）。Codex app-server 不是一個 session，停掉會影響 VS Code 擴充，不列。
+pub fn detect_idle_sessions(sessions: &[AgentSession], now: i64, config: &Config) -> Vec<Reclaimable> {
     let threshold = config.idle_session_days * 86_400_000.0;
     sessions
         .iter()
+        .filter(|s| !s.daemon)
         .filter_map(|s| {
             let updated_at = s.meta.as_ref()?.updated_at?;
             if s.status == "busy" {
@@ -54,7 +56,12 @@ pub fn detect_idle_sessions(sessions: &[ClaudeSession], now: i64, config: &Confi
             Some(Reclaimable {
                 id: format!("idle-session:{}", s.root_pid),
                 kind: ReclaimKind::IdleSession,
-                title: s.label(),
+                // 這份清單沒有分組脈絡，Claude 以外的標出是哪個 agent
+                title: match s.agent {
+                    AgentKind::Claude => s.label(),
+                    AgentKind::Codex => format!("Codex {}", s.label()),
+                    AgentKind::Antigravity => format!("agy {}", s.label()),
+                },
                 reason: format!("閒置 {}", fmt_age_short(idle_ms / 1000.0)),
                 mem: s.mem,
                 pids: s.pids.clone(),
@@ -68,12 +75,12 @@ pub fn detect_idle_sessions(sessions: &[ClaudeSession], now: i64, config: &Confi
 
 /// 上層行程已經不在（ppid = 1）的 node／python／瀏覽器行程。
 /// 多半是某個 session 起的腳本，session 結束了它還在跑。
-/// Claude session 本身（背景 session 的 pty host 也是 ppid = 1）不算；
+/// agent session 本身（背景 session 的 pty host、Codex app-server 也是 ppid = 1）不算；
 /// launchd 管的 LaunchAgent（ppid 也是 1，例如用 `pnpm start` 常駐的服務）也不算。
 pub fn detect_orphans(
     procs: &ProcTable,
     children: &Children,
-    roots: &ClaudeRoots,
+    roots: &AgentRoots,
     uid: i64,
     config: &Config,
     launchd_pids: &HashSet<Pid>,

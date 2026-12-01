@@ -18,9 +18,10 @@ brew install akccakcctw/tap/ram-tui
 
 ## 畫面
 
-- **可以釋放的**（最上面）：閒置超過 3 天的 Claude session、上層已經不在的孤兒行程、沒人存取的 colima。黃色 `?` 的只是提醒（例如 whisper-server：工具不知道你有沒有在開會）。
+- **可以釋放的**（最上面）：閒置超過 3 天的 agent session（Claude Code、Codex、Antigravity）、上層已經不在的孤兒行程、沒人存取的 colima。黃色 `?` 的只是提醒（例如 whisper-server：工具不知道你有沒有在開會）。
 - **變化量**：每一列旁邊標出跟基準相比長了（紅 ↑）或少了（綠 ↓）多少，基準之後才出現的標「新」。基準是打開時那一次，按 `r` 換成當下；標頭的 `11:15 → 11:20:19` 就是「基準 → 這次量測」。畫面每 10 秒自動刷新，確認框、對話或說明畫面開著時暫停。
-- **依 app 分組**：用量是 top 的 footprint（含壓縮與 swap），不是 RSS。Claude Code 依 session 分組，每個 session 顯示它的對話標題，子行程（MCP、背景 session、MCP 開的瀏覽器）算在 session 身上。小於 100 MB 的分組併進「其他」。
+- **依 app 分組**：用量是 top 的 footprint（含壓縮與 swap），不是 RSS。Claude Code、Codex、Antigravity（agy）各自一個分組，依 session 分列，每個 session 顯示它的對話標題，子行程（MCP、背景 session、MCP 開的瀏覽器）算在 session 身上。小於 100 MB 的分組併進「其他」。
+- **Codex 與 agy**：它們不記哪個行程在用哪個對話，所以用行程的工作目錄對應（Codex 讀 `~/.codex/state_*.sqlite`，agy 讀 `~/.gemini/antigravity-cli/conversation_summaries.db`）。同一個目錄開了好幾個、或剛開還沒對話時對不到：標題用目錄名稱，不判定閒置。Codex app-server（VS Code 擴充與 codex app 共用的常駐行程）列在 Codex 分組裡，但不列進可以釋放的。agy 的 `s` 只看得到你說過的話（它的回覆存成 protobuf，不解析）。
 
 | 鍵 | 動作 |
 |---|---|
@@ -32,7 +33,7 @@ brew install akccakcctw/tap/ram-tui
 | enter | 展開／收合分組或 session |
 | l／enter、h（在「… 另外 N 個」上） | 行程超過 15 個時沒列出的收成這一列；l／enter 多列一批（由大到小），h 收回 |
 | x | 結束選中的那一列（整棵行程樹）。先列出會結束哪些，按 `y` 才送 SIGTERM；超過 10 個行程或 1 GB 要按大寫 `Y` |
-| s | 看 Claude session 最後幾則對話，判斷能不能關 |
+| s | 看 agent session 最後幾則對話，判斷能不能關 |
 | c | `colima stop`（同樣要按 `y`） |
 | r | 刷新：重新量一次，並把變化量的基準換成這一次 |
 | ? | 說明：每個鍵與畫面各部分的意思，任意鍵返回 |
@@ -45,7 +46,7 @@ brew install akccakcctw/tap/ram-tui
 帶參數時不開畫面，結果以 JSON 印到 stdout。完整說明見 `ram-tui --help`。
 
 ```
-ram-tui snapshot                  # 總量、可釋放清單（含 id）、各分組與 Claude session
+ram-tui snapshot                  # 總量、可釋放清單（含 id）、各分組與 agent session
 ram-tui kill <pid|id>...          # 只印會結束哪些
 ram-tui kill <pid|id>... --yes    # 送 SIGTERM；超過 10 個行程或 1 GB 還要 --force
 ram-tui transcript <pid>          # session 最後幾則對話
@@ -81,7 +82,7 @@ ram-tui colima-stop --yes
 - 新的偵測規則：`src/detect.rs` 加一個函式，然後加進 `detect_reclaimable`。
 - 畫面：`src/ui/app.rs`（狀態與按鍵）、`src/ui/view.rs`（怎麼畫）、`src/ui/rows.rs`。
 - 非互動指令與 `--help`：`src/agent.rs`。
-- 碰到機器的地方（top、ps、kill、colima、讀對話紀錄）：`src/system.rs`。
+- 碰到機器的地方（top、ps、kill、colima、sqlite3、讀對話紀錄）：`src/system.rs`。
 
 ```
 cargo run                 # 開互動畫面
@@ -91,6 +92,6 @@ cargo clippy --all-targets
 scripts/release.sh        # 打出 dist/ram-tui-<版本>.tar.gz（universal binary）並印出 sha256，給 Homebrew formula 用
 ```
 
-`tests/golden/` 是舊版（TypeScript）的輸出，測試拿來確認行為沒變。
+`tests/golden/` 原本是舊版（TypeScript）的輸出，測試拿來確認行為沒變；之後刻意改的行為（例如 session 多了 `agent` 欄位）直接改在 golden 上。
 
 Homebrew formula 範本在 `packaging/homebrew/ram-tui.rb`。
