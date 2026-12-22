@@ -232,6 +232,37 @@ pub fn parse_launchctl_list(text: &str) -> HashSet<Pid> {
         .collect()
 }
 
+/// colima 的 profile 簡稱：沒指定、`colima` 都是 default；`colima-x` 就是 `x`
+fn colima_profile(name: &str) -> &str {
+    match name {
+        "" | "colima" => "default",
+        n => n.strip_prefix("colima-").unwrap_or(n),
+    }
+}
+
+/// `colima list -j`（一行一個 profile）裡，這個 profile 是不是在跑
+pub fn colima_profile_running(list: &str, profile: &str) -> bool {
+    list.lines().filter_map(|l| serde_json::from_str::<Value>(l).ok()).any(|v| {
+        v.get("status").and_then(Value::as_str) == Some("Running")
+            && v.get("name").and_then(Value::as_str).is_some_and(|n| colima_profile(n) == colima_profile(profile))
+    })
+}
+
+/// colima 替這個 profile 建的 docker context
+pub fn colima_context(profile: &str) -> String {
+    match colima_profile(profile) {
+        "default" => "colima".into(),
+        p => format!("colima-{p}"),
+    }
+}
+
+/// 每個存取紀錄的修改時間（秒，一行一個）→ 最近的一個，ms。
+/// 有任何一行不是時間（紀錄寫到 stdout、沒有紀錄檔）就不知道最後一次存取是什麼時候：None
+pub fn parse_access_times(text: &str) -> Option<i64> {
+    let times: Option<Vec<i64>> = text.lines().map(|l| l.trim().parse().ok().filter(|s| *s > 0)).collect();
+    times?.into_iter().max()?.checked_mul(1000)
+}
+
 /// sqlite3 -json 的輸出 → 每一列。沒有資料時 sqlite3 什麼都不印，當作空的。
 fn sqlite_rows(json: &str) -> Vec<serde_json::Map<String, Value>> {
     match serde_json::from_str::<Value>(json) {

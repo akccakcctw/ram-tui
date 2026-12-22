@@ -1,7 +1,8 @@
 // 讀 agent session 的對話紀錄，取最後幾則使用者與 agent 的文字。
 
-use std::fs::File;
+use std::fs::{File, OpenOptions};
 use std::io::{Read, Seek, SeekFrom};
+use std::os::unix::fs::OpenOptionsExt;
 use std::path::{Path, PathBuf};
 
 use serde_json::Value;
@@ -166,14 +167,29 @@ pub fn session_title(jsonl: &str, max_len: usize) -> Option<String> {
     Some(crate::format::truncate(&one_line, max_len))
 }
 
-/// 紀錄可能有幾十 MB，只讀尾巴。找不到檔案回 None。
+/// 只開一般檔案，回傳檔案與大小。O_NONBLOCK：FIFO 沒有人寫時，一般的 open 會一直等
+fn open_regular(path: &Path) -> Option<(File, u64)> {
+    let f = OpenOptions::new().read(true).custom_flags(libc::O_NONBLOCK).open(path).ok()?;
+    let m = f.metadata().ok()?;
+    m.is_file().then_some((f, m.len()))
+}
+
+/// 讀整個小檔。不是一般檔案、超過 max bytes、不是 UTF-8 都回 None。
+pub fn read_small(path: &Path, max: u64) -> Option<String> {
+    let (f, _) = open_regular(path)?;
+    let mut text = String::new();
+    f.take(max + 1).read_to_string(&mut text).ok()?;
+    (text.len() as u64 <= max).then_some(text)
+}
+
+/// 紀錄可能有幾十 MB，只讀尾巴。找不到檔案、不是一般檔案回 None。
 pub fn read_tail(path: &Path, bytes: u64) -> Option<String> {
-    let mut f = File::open(path).ok()?;
-    let size = f.metadata().ok()?.len();
+    let (mut f, size) = open_regular(path)?;
     let start = size.saturating_sub(bytes);
     f.seek(SeekFrom::Start(start)).ok()?;
     let mut buf = Vec::with_capacity((size - start) as usize);
-    f.read_to_end(&mut buf).ok()?;
+    // 讀的時候檔案可能還在長，只讀到剛才量的大小
+    f.take(size - start).read_to_end(&mut buf).ok()?;
     let text = String::from_utf8_lossy(&buf).into_owned();
     // 從中間切開的第一行不完整，丟掉。
     if start > 0 {

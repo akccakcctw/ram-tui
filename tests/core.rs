@@ -12,7 +12,7 @@ use ram_tui::guard::{Skipped, plan_kill};
 use ram_tui::json::snapshot_json;
 use ram_tui::model::{CLAUDE_GROUP, OTHER_GROUP, RawInput, build_snapshot, descendants, is_claude_cli};
 use ram_tui::parse::*;
-use ram_tui::transcript::{last_messages, read_tail, session_title, transcript_path};
+use ram_tui::transcript::{last_messages, read_small, read_tail, session_title, transcript_path};
 use ram_tui::types::{ColimaInfo, Snapshot};
 use serde_json::{Value, json};
 
@@ -258,7 +258,7 @@ fn ids(snap: &Snapshot) -> Vec<String> {
 }
 
 fn two_sessions() -> Vec<P> {
-    vec![p(100, 50, CLAUDE, "300M").tty("ttys001"), p(200, 50, CLAUDE, "300M").tty("ttys002")]
+    vec![p(100, 50, CLAUDE, "300M").tty("ttys001").etime("11-00:00:00"), p(200, 50, CLAUDE, "300M").tty("ttys002").etime("11-00:00:00")]
 }
 
 #[test]
@@ -572,6 +572,39 @@ fn read_tail_drops_partial_first_line() {
     assert_eq!(read_tail(&path, 9).as_deref(), Some("bbb\nccc\n"));
     assert_eq!(read_tail(&path, 4 * 1024 * 1024).as_deref(), Some("aaaaaaaaaa\nbbb\nccc\n"));
     std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn read_small_rejects_big_and_non_regular() {
+    let dir = std::env::temp_dir().join(format!("ram-tui-small-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("s.json");
+    std::fs::write(&path, "12345").unwrap();
+    assert_eq!(read_small(&path, 5).as_deref(), Some("12345"));
+    assert_eq!(read_small(&path, 4), None);
+    assert_eq!(read_small(&dir, 100), None);
+    assert_eq!(read_tail(&dir, 100), None);
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn colima_profiles() {
+    let list = "{\"name\":\"default\",\"status\":\"Stopped\"}\n{\"name\":\"work\",\"status\":\"Running\"}\n";
+    assert!(!colima_profile_running(list, ""));
+    assert!(!colima_profile_running(list, "default"));
+    assert!(colima_profile_running(list, "work"));
+    assert!(colima_profile_running(list, "colima-work"));
+    assert!(!colima_profile_running("", ""));
+    let contexts = ["", "default", "colima", "work", "colima-work"].map(colima_context);
+    assert_eq!(contexts, ["colima", "colima", "colima", "colima-work", "colima-work"]);
+}
+
+#[test]
+fn access_times_need_every_log_to_be_a_file() {
+    assert_eq!(parse_access_times("100\n300\n200\n"), Some(300_000));
+    for text in ["", "-\n", "100\n-\n", "0\n", "9223372036854775807\n"] {
+        assert_eq!(parse_access_times(text), None, "{text:?}");
+    }
 }
 
 #[test]

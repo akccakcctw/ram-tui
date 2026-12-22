@@ -322,7 +322,7 @@ fn recent_busy_unmatched_and_daemon_are_not_reclaimable() {
 
 #[test]
 fn nested_claude_keeps_outer_session_from_idle() {
-    let procs = [p(100, 50, CODEX, "200M").tty("ttys003").etime("10-00:00:00"), p(101, 100, CLAUDE, "300M")];
+    let procs = [p(100, 50, CODEX, "200M").tty("ttys003").etime("12-00:00:00"), p(101, 100, CLAUDE, "300M").etime("11-00:00:00")];
     let threads = vec![thread(AgentKind::Codex, "c", "/w/api", 5.0 * DAY)];
     let with_claude = |status: &str, ago: f64| {
         let mut m = meta(101);
@@ -349,6 +349,41 @@ fn nested_claude_keeps_outer_session_from_idle() {
     // 兩個都舊：照樣判定，閒置時間以較新的為準
     let old = with_claude("idle", 4.0 * DAY);
     assert_eq!(old.reclaimable.iter().map(|r| r.reason.as_str()).collect::<Vec<_>>(), vec!["閒置 4 天"]);
+}
+
+fn claude_meta(pid: i64, status: &str, ago: f64) -> ram_tui::types::SessionMeta {
+    let mut m = meta(pid);
+    m.status = Some(status.into());
+    m.updated_at = Some(NOW as f64 - ago);
+    m
+}
+
+#[test]
+fn stale_claude_session_file_is_ignored() {
+    // 檔案是 5 天前的，行程 10 秒前才啟動：pid 被重用，檔案是上一個 session 留下的
+    let run = |etime: &str, ago: f64| {
+        snap_with(&[p(100, 50, CLAUDE, "300M").tty("ttys001").etime(etime)], |r| r.sessions = vec![claude_meta(100, "idle", ago)], &Config::default())
+    };
+    let snap = run("00:10", 5.0 * DAY);
+    assert_eq!(snap.reclaimable, vec![]);
+    assert!(sessions(&snap, "Claude Code")[0].meta.is_none());
+    // etime 只到秒：剛啟動時寫的檔差個一兩秒，還是它的
+    assert!(sessions(&run("00:10", 12_000.0), "Claude Code")[0].meta.is_some());
+    // 行程真的開了那麼久：照樣判定
+    assert_eq!(run("6-00:00:00", 5.0 * DAY).reclaimable.len(), 1);
+}
+
+#[test]
+fn inner_claude_does_not_override_outer() {
+    // ps 不保證上層先出現：裡面那個 claude 排在前面
+    let snap = snap_with(
+        &[p(90, 95, CLAUDE, "100M").etime("9-00:00:00"), p(95, 100, "/bin/zsh", "5M").etime("9-00:00:00"), p(100, 50, CLAUDE, "300M").tty("ttys001").etime("10-00:00:00")],
+        |r| r.sessions = vec![claude_meta(90, "idle", 8.0 * DAY), claude_meta(100, "busy", 0.0)],
+        &Config::default(),
+    );
+    assert_eq!(snap.reclaimable, vec![]);
+    let s = &sessions(&snap, "Claude Code")[0];
+    assert_eq!((s.root_pid, s.status.as_str()), (100, "busy"));
 }
 
 // ───────────── sqlite 的 cache ─────────────

@@ -337,7 +337,7 @@ fn golden_bars_and_deltas() {
 fn basic() -> Snapshot {
     snap_with(
         &[
-            p(100, 1, CLAUDE, "1.5G").tty("ttys001"),
+            p(100, 1, CLAUDE, "1.5G").tty("ttys001").etime("11-00:00:00"),
             p(101, 100, "node", "600M"),
             p(20, 1, "/opt/homebrew/bin/limactl", "1G"),
             p(10, 1, CHROME, "500M"),
@@ -458,7 +458,7 @@ fn colima_stop_needs_y() {
 // ───────────── v2：大範圍、自動重量、變化量、標題 ─────────────
 
 fn big(session_mem: &str, extra: &[P]) -> Snapshot {
-    let mut procs = vec![p(100, 1, CLAUDE, session_mem).tty("ttys001"), p(101, 100, "node", "600M"), p(10, 1, CHROME, "500M")];
+    let mut procs = vec![p(100, 1, CLAUDE, session_mem).tty("ttys001").etime("11-00:00:00"), p(101, 100, "node", "600M"), p(10, 1, CHROME, "500M")];
     procs.extend(extra.iter().cloned());
     snap_with(
         &procs,
@@ -602,7 +602,7 @@ fn deltas_on_screen() {
 #[test]
 fn titles_in_rows_and_reclaim() {
     assert_eq!(big("1.5G", &[]).reclaimable[0].title, "ttys001 Claude Artifact 最新數據");
-    let without = snap_with(&[p(100, 1, CLAUDE, "1G").tty("ttys001")], |r| r.sessions = vec![idle(100, 5.0)], &Config::default());
+    let without = snap_with(&[p(100, 1, CLAUDE, "1G").tty("ttys001").etime("11-00:00:00")], |r| r.sessions = vec![idle(100, 5.0)], &Config::default());
     assert_eq!(without.reclaimable[0].title, "ttys001 work");
 }
 
@@ -611,7 +611,7 @@ fn titles_in_rows_and_reclaim() {
 fn with_reclaim() -> Snapshot {
     snap_with(
         &[
-            p(100, 1, CLAUDE, "1.5G").tty("ttys001"),
+            p(100, 1, CLAUDE, "1.5G").tty("ttys001").etime("11-00:00:00"),
             p(101, 100, "node", "600M"),
             p(300, 1, "node", "200M").args("node /x/bench.cjs run05").etime("7-00:00:00"),
             p(10, 1, CHROME, "500M"),
@@ -702,7 +702,7 @@ fn confirm_box_contents() {
 #[test]
 fn deltas_and_titles_together() {
     let second = snap_with(
-        &[p(100, 1, CLAUDE, "1.8G").tty("ttys001"), p(101, 100, "node", "600M"), p(10, 1, CHROME, "500M")],
+        &[p(100, 1, CLAUDE, "1.8G").tty("ttys001").etime("11-00:00:00"), p(101, 100, "node", "600M"), p(10, 1, CHROME, "500M")],
         |r| {
             r.sessions = vec![idle(100, 5.0)];
             r.titles = titles(&[("s-100", "新增語系經驗圖表")]);
@@ -758,7 +758,7 @@ fn bar_proportional() {
 fn bars_snap() -> Snapshot {
     snap_with(
         &[
-            p(100, 1, CLAUDE, "1G").tty("ttys001"),
+            p(100, 1, CLAUDE, "1G").tty("ttys001").etime("11-00:00:00"),
             p(300, 1, "node", "200M").args("node /x/bench.cjs").etime("7-00:00:00"),
             p(10, 1, CHROME, "4G"),
             p(11, 10, "/Applications/Google Chrome.app/Contents/Frameworks/x/Google Chrome Helper", "4G"),

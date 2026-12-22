@@ -168,7 +168,7 @@
         "ppid": 1,
         "comm": "/Users/me/.local/share/claude/versions/2.1.314",
         "mem": "700M",
-        "etime": "3-00:00:00"
+        "etime": "11-00:00:00"
       },
       {
         "pid": 300,
@@ -425,7 +425,7 @@
           "kind": "session",
           "name": "  ▾ 背景 work",
           "mem": 700,
-          "extra": "3 天",
+          "extra": "11 天",
           "tone": "warn"
         },
         {
@@ -433,7 +433,7 @@
           "kind": "proc",
           "name": "      2.1.314",
           "mem": 700,
-          "extra": "3 天  200  /Users/me/.local/share/claude/versions/2.1.314"
+          "extra": "11 天  200  /Users/me/.local/share/claude/versions/2.1.314"
         },
         {
           "id": "group:其他",
@@ -668,7 +668,7 @@
           "kind": "session",
           "name": "  ▾ 背景 work",
           "mem": 700,
-          "extra": "3 天",
+          "extra": "11 天",
           "tone": "warn"
         },
         {
@@ -676,7 +676,7 @@
           "kind": "proc",
           "name": "      2.1.314",
           "mem": 700,
-          "extra": "3 天  200  /Users/me/.local/share/claude/versions/2.1.314"
+          "extra": "11 天  200  /Users/me/.local/share/claude/versions/2.1.314"
         },
         {
           "id": "group:其他",

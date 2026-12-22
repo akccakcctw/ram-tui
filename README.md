@@ -80,7 +80,7 @@ ram-tui colima-stop --yes
 
 - 數字：`idleSessionDays`、`colimaIdleHours`、`bigKillProcs`、`bigKillMb`、`refreshSeconds`、`deltaMinMb`、`orphanMinMb`、`minGroupMb`、`maxProcsPerGroup`、`transcriptMessages`、`titleTailBytes`。
 - regex 用字串寫，語法是 Rust 的 [regex](https://docs.rs/regex/latest/regex/#syntax)：不支援 lookaround（`(?=…)`、`(?<!…)`）與 backreference（`\1`）。`orphanMatch`、`orphanIgnore` 加在預設規則之後；`appRules` 加在預設規則之前（先中先贏）。
-- `colimaAccessContainer`：哪個 container 的 nginx access log 代表 colima 有人在用；沒有符合的 container 就不判定 colima。
+- `colimaAccessContainer`：哪個 container 的 nginx access log 代表 colima 有人在用；沒有符合的 container、或紀錄寫到 stdout（官方 nginx image 的預設）就不判定 colima。只看 `COLIMA_PROFILE` 指定的 profile（沒設是 default）。
 - 寫錯（拼錯欄位、型別不對、regex 不合法）會說出是哪個欄位並以結束碼 2 離開，不會默默用預設值。
 
 預設值與每個欄位的說明在 `src/config.rs`。

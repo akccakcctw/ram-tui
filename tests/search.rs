@@ -26,7 +26,7 @@ fn idle(pid: i64, days: f64) -> ram_tui::types::SessionMeta {
 fn snap() -> Snapshot {
     snap_with(
         &[
-            p(100, 1, CLAUDE, "1G").tty("ttys001"),
+            p(100, 1, CLAUDE, "1G").tty("ttys001").etime("11-00:00:00"),
             p(101, 100, "/opt/homebrew/bin/node", "300M").args("/opt/homebrew/bin/node /Users/me/mcp/Server.mjs"),
             p(10, 1, CHROME, "500M"),
             p(11, 10, CHROME_HELPER, "200M"),

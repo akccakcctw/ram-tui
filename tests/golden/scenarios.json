@@ -281,20 +281,23 @@
         "pid": 200,
         "ppid": 1,
         "comm": "/Users/me/.local/share/claude/ClaudeCode.app/Contents/MacOS/claude",
-        "mem": "40M"
+        "mem": "40M",
+        "etime": "11-00:00:00"
       },
       {
         "pid": 201,
         "ppid": 200,
         "comm": "/Users/me/.local/share/claude/versions/2.1.314",
-        "mem": "300M"
+        "mem": "300M",
+        "etime": "11-00:00:00"
       },
       {
         "pid": 300,
         "ppid": 50,
         "comm": "/Users/me/.local/share/claude/versions/2.1.314",
         "mem": "1.2G",
-        "tty": "ttys003"
+        "tty": "ttys003",
+        "etime": "11-00:00:00"
       }
     ],
     "extra": {
@@ -372,7 +375,7 @@
               "sessionId": "s-300",
               "background": false,
               "tty": "ttys003",
-              "etimeSec": 60
+              "etimeSec": 950400
             },
             {
               "agent": "claude",
@@ -405,7 +408,7 @@
               "sessionId": "s-201",
               "background": true,
               "tty": "??",
-              "etimeSec": 60
+              "etimeSec": 950400
             }
           ],
           "procs": [
@@ -414,7 +417,7 @@
               "ppid": 50,
               "comm": "/Users/me/.local/share/claude/versions/2.1.314",
               "memMb": 1229,
-              "etimeSec": 60
+              "etimeSec": 950400
             },
             {
               "pid": 100,
@@ -428,7 +431,7 @@
               "ppid": 200,
               "comm": "/Users/me/.local/share/claude/versions/2.1.314",
               "memMb": 300,
-              "etimeSec": 60
+              "etimeSec": 950400
             },
             {
               "pid": 102,
@@ -449,7 +452,7 @@
               "ppid": 1,
               "comm": "/Users/me/.local/share/claude/ClaudeCode.app/Contents/MacOS/claude",
               "memMb": 40,
-              "etimeSec": 60
+              "etimeSec": 950400
             }
           ]
         }

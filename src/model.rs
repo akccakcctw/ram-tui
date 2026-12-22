@@ -221,6 +221,26 @@ pub fn match_threads<'a>(
     out
 }
 
+/// etime 只到秒、量測本身也要時間：session 檔最多早這麼多還算是同一個行程寫的
+const START_SLACK_MS: f64 = 5_000.0;
+
+/// session 檔是不是這個行程寫的。最後更新早於行程啟動：上一個用這個 pid 的 session 留下來的，不能拿來判定閒置
+fn meta_is_current(m: &SessionMeta, p: &Proc, now: i64) -> bool {
+    let started = now as f64 - p.etime_sec as f64 * 1000.0;
+    m.updated_at.is_none_or(|t| t >= started - START_SLACK_MS)
+}
+
+/// pid 在 root 底下第幾層（root 是 0）
+fn depth_below(pid: Pid, root: Pid, procs: &ProcTable) -> usize {
+    let mut seen = HashSet::new();
+    let mut cur = pid;
+    while cur != root && seen.insert(cur) {
+        let Some(p) = procs.get(cur) else { break };
+        cur = p.ppid;
+    }
+    seen.len()
+}
+
 fn sum(values: impl Iterator<Item = f64>) -> f64 {
     values.fold(0.0, |a, b| a + b)
 }
@@ -272,7 +292,12 @@ pub fn build_snapshot(input: &RawInput, config: &Config) -> Snapshot {
         by_group.entry(&OTHER_GROUP.to_string(), Vec::new).extend(list);
     }
 
-    let meta_by_pid: HashMap<Pid, &SessionMeta> = input.sessions.iter().map(|m| (m.pid, m)).collect();
+    let meta_by_pid: HashMap<Pid, &SessionMeta> = input
+        .sessions
+        .iter()
+        .filter(|m| procs.get(m.pid).is_some_and(|p| meta_is_current(m, p, input.now)))
+        .map(|m| (m.pid, m))
+        .collect();
     let session_root = |pid: &Pid| {
         let root = procs.get(*pid).expect("session 的根一定在 procs 裡");
         let (_, agent) = roots.root_of(*pid).expect("session 的根一定是 agent");
@@ -295,7 +320,12 @@ pub fn build_snapshot(input: &RawInput, config: &Config) -> Snapshot {
             let (meta, title) = match agent {
                 AgentKind::Claude => {
                     // 背景 session 的 json 記的是子行程那個 claude 的 pid，所以整棵樹都找一遍。
-                    let meta = list.iter().find_map(|p| meta_by_pid.get(&p.pid)).map(|m| (*m).clone());
+                    // 取離根最近的：裡面再開的 claude 也有自己的檔，不能蓋過外層的。
+                    let meta = list
+                        .iter()
+                        .filter_map(|p| meta_by_pid.get(&p.pid))
+                        .min_by_key(|m| depth_below(m.pid, *root_pid, &procs))
+                        .map(|m| (*m).clone());
                     let title = meta.as_ref().and_then(|m| m.session_id.as_ref()).and_then(|id| input.titles.get(id).cloned());
                     (meta, title)
                 }

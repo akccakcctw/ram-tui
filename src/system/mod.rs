@@ -22,17 +22,15 @@ use std::collections::HashMap;
 use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
-use std::sync::{LazyLock, Mutex};
+use std::sync::{Mutex, mpsc};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use regex::Regex;
-
 use crate::config::Config;
 use crate::model::{agent_of, build_snapshot};
-use crate::parse::{parse_agy_conversations, parse_codex_threads, parse_session_meta};
+use crate::parse::{colima_context, colima_profile_running, parse_access_times, parse_agy_conversations, parse_codex_threads, parse_session_meta};
 use crate::transcript::{
-    DEFAULT_TAIL_BYTES, Message, agy_messages, codex_messages, last_messages, read_tail, session_title, transcript_path,
+    DEFAULT_TAIL_BYTES, Message, agy_messages, codex_messages, last_messages, read_small, read_tail, session_title, transcript_path,
 };
 use crate::types::{AgentKind, AgentSession, AgentThread, ColimaInfo, Pid, Proc, SessionMeta, Snapshot};
 
@@ -61,7 +59,19 @@ struct Output {
     stderr: String,
 }
 
-/// 跑一個指令，超過 timeout 就砍掉
+/// 在另一條 thread 讀到 EOF，讀完送回來
+fn read_all(mut r: impl Read + Send + 'static) -> mpsc::Receiver<Vec<u8>> {
+    let (tx, rx) = mpsc::channel();
+    thread::spawn(move || {
+        let mut buf = Vec::new();
+        let _ = r.read_to_end(&mut buf);
+        let _ = tx.send(buf);
+    });
+    rx
+}
+
+/// 跑一個指令，超過 timeout 就砍掉。輸出也要在期限內讀完：指令自己結束了，
+/// 但它留下的背景行程還握著 stdout／stderr 時，EOF 不會來。
 fn run(cmd: &str, args: &[&str], timeout: Duration) -> Result<Output, String> {
     let mut child = Command::new(cmd)
         .args(args)
@@ -70,34 +80,27 @@ fn run(cmd: &str, args: &[&str], timeout: Duration) -> Result<Output, String> {
         .stderr(Stdio::piped())
         .spawn()
         .map_err(|e| format!("{cmd}：{e}"))?;
-    let mut out = child.stdout.take().expect("piped");
-    let mut err = child.stderr.take().expect("piped");
-    let out_reader = thread::spawn(move || {
-        let mut buf = Vec::new();
-        let _ = out.read_to_end(&mut buf);
-        buf
-    });
-    let err_reader = thread::spawn(move || {
-        let mut buf = Vec::new();
-        let _ = err.read_to_end(&mut buf);
-        buf
-    });
+    let out = read_all(child.stdout.take().expect("piped"));
+    let err = read_all(child.stderr.take().expect("piped"));
     let deadline = Instant::now() + timeout;
+    let late = || format!("{cmd} 超過 {} 秒沒結束", timeout.as_secs());
     let status = loop {
         match child.try_wait() {
             Ok(Some(s)) => break s,
             Ok(None) if Instant::now() >= deadline => {
                 let _ = child.kill();
                 let _ = child.wait();
-                return Err(format!("{cmd} 超過 {} 秒沒結束", timeout.as_secs()));
+                return Err(late());
             }
             Ok(None) => thread::sleep(Duration::from_millis(10)),
             Err(e) => return Err(format!("{cmd}：{e}")),
         }
     };
-    let stdout = String::from_utf8_lossy(&out_reader.join().unwrap_or_default()).into_owned();
-    let stderr = String::from_utf8_lossy(&err_reader.join().unwrap_or_default()).into_owned();
-    Ok(Output { ok: status.success(), stdout, stderr })
+    let text = |rx: mpsc::Receiver<Vec<u8>>| {
+        let buf = rx.recv_timeout(deadline.saturating_duration_since(Instant::now())).map_err(|_| late())?;
+        Ok::<_, String>(String::from_utf8_lossy(&buf).into_owned())
+    };
+    Ok(Output { ok: status.success(), stdout: text(out)?, stderr: text(err)? })
 }
 
 /// 跑一個指令，非零結束碼算失敗
@@ -119,13 +122,16 @@ pub fn home() -> String {
     std::env::var("HOME").unwrap_or_default()
 }
 
+/// session 檔只有幾百 bytes，超過這個大小的不是它
+const MAX_SESSION_BYTES: u64 = 1024 * 1024;
+
 fn read_sessions() -> Vec<SessionMeta> {
     let dir = PathBuf::from(home()).join(".claude").join("sessions");
     let Ok(entries) = std::fs::read_dir(dir) else { return vec![] };
     entries
         .flatten()
         .filter(|e| e.file_name().to_string_lossy().ends_with(".json"))
-        .filter_map(|e| parse_session_meta(&std::fs::read_to_string(e.path()).unwrap_or_default()))
+        .filter_map(|e| parse_session_meta(&read_small(&e.path(), MAX_SESSION_BYTES)?))
         .collect()
 }
 
@@ -221,29 +227,30 @@ fn db_fingerprint(db: &Path) -> Fingerprint {
         .collect()
 }
 
-static RUNNING: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#""status"\s*:\s*"Running""#).unwrap());
+/// 每個存取紀錄最後修改的時間，一行一個；不是一般檔案的印 `-`。
+/// 官方 nginx image 的 access.log 連到 /dev/stdout：它的時間不代表最後存取。
+const ACCESS_TIMES: &str = r#"for f in /var/log/nginx/*access*.log; do if [ -f "$f" ]; then stat -L -c %Y "$f"; else echo -; fi; done"#;
 
 fn read_colima(config: &Config) -> ColimaInfo {
     // 沒裝 colima／docker、VM 正在開關：當作量不到，不判定。
     let try_read = || -> Result<ColimaInfo, String> {
         let list = sh("colima", &["list", "-j"], secs(5))?;
-        if !list.split('\n').any(|l| RUNNING.is_match(l)) {
+        // `colima stop` 停的是這個 profile，所以也只看它
+        let profile = std::env::var("COLIMA_PROFILE").unwrap_or_default();
+        if !colima_profile_running(&list, &profile) {
             return Ok(ColimaInfo::default());
         }
-        let names = sh("docker", &["ps", "--format", "{{.Names}}"], secs(5))?;
+        // 指定 context：使用者目前的 context（或 DOCKER_HOST）可能是別台機器
+        let context = colima_context(&profile);
+        let names = sh("docker", &["--context", &context, "ps", "--format", "{{.Names}}"], secs(5))?;
         let Some(nginx) = names.split('\n').find(|n| config.colima_access_container.is_match(n)) else {
             return Ok(ColimaInfo { running: true, ..Default::default() });
         };
-        let out = sh(
-            "docker",
-            &["exec", nginx, "sh", "-c", "stat -c %Y $(ls -t /var/log/nginx/*access*.log 2>/dev/null | head -1)"],
-            secs(5),
-        )?;
-        let sec: f64 = out.trim().parse().unwrap_or(f64::NAN);
+        let out = sh("docker", &["--context", &context, "exec", nginx, "sh", "-c", ACCESS_TIMES], secs(5))?;
         Ok(ColimaInfo {
             running: true,
             nginx_container: Some(nginx.to_string()),
-            last_access_ms: (sec.is_finite() && sec > 0.0).then_some((sec * 1000.0) as i64),
+            last_access_ms: parse_access_times(&out),
         })
     };
     try_read().unwrap_or_default()
