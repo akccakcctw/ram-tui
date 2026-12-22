@@ -386,6 +386,38 @@ fn inner_claude_does_not_override_outer() {
     assert_eq!((s.root_pid, s.status.as_str()), (100, "busy"));
 }
 
+#[test]
+fn any_busy_claude_in_the_tree_keeps_it() {
+    // 根（背景 session 的 host）沒有檔，底下兩個 claude
+    let run = |a, b| {
+        snap_with(
+            &[p(100, 1, CLAUDE, "50M").etime("10-00:00:00"), p(101, 100, CLAUDE, "300M").etime("9-00:00:00"), p(102, 100, CLAUDE, "300M").etime("9-00:00:00")],
+            |r| r.sessions = vec![a, b],
+            &Config::default(),
+        )
+    };
+    let busy = run(claude_meta(101, "idle", 8.0 * DAY), claude_meta(102, "busy", 8.0 * DAY));
+    assert_eq!(busy.reclaimable, vec![]);
+    assert_eq!(sessions(&busy, "Claude Code")[0].status, "busy");
+    // 都閒置：以較新的為準
+    let idle = run(claude_meta(101, "idle", 8.0 * DAY), claude_meta(102, "idle", 5.0 * DAY));
+    assert_eq!(idle.reclaimable.iter().map(|r| r.reason.as_str()).collect::<Vec<_>>(), vec!["閒置 5 天"]);
+    assert_eq!(run(claude_meta(101, "idle", 8.0 * DAY), claude_meta(102, "idle", 1.0 * DAY)).reclaimable, vec![]);
+    // 有一個不知道時間：不判定
+    let unknown = ram_tui::types::SessionMeta { updated_at: None, ..claude_meta(102, "idle", 0.0) };
+    assert_eq!(run(claude_meta(101, "idle", 8.0 * DAY), unknown).reclaimable, vec![]);
+}
+
+#[test]
+fn outer_claude_without_its_own_file_is_not_judged() {
+    let snap = snap_with(
+        &[p(100, 50, CLAUDE, "300M").tty("ttys001").etime("10-00:00:00"), p(101, 100, CLAUDE, "300M").tty("ttys001").etime("9-00:00:00")],
+        |r| r.sessions = vec![claude_meta(101, "idle", 8.0 * DAY)],
+        &Config::default(),
+    );
+    assert_eq!(snap.reclaimable, vec![]);
+}
+
 // ───────────── sqlite 的 cache ─────────────
 
 #[test]

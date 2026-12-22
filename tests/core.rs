@@ -346,6 +346,20 @@ fn not_orphans() {
 }
 
 #[test]
+fn script_running_an_agent_is_not_orphan() {
+    let tree = |leaf: P| {
+        ids(&snap_from(&[
+            p(500, 1, "/opt/homebrew/bin/python3.13", "50M").args("python3 loop.py"),
+            p(501, 500, "/bin/zsh", "5M"),
+            leaf,
+        ]))
+    };
+    assert_eq!(tree(p(502, 501, "node", "100M")), vec!["orphan:500"]);
+    // 結束 python 會連正在工作的 session 一起結束
+    assert!(tree(p(502, 501, CLAUDE, "300M")).is_empty());
+}
+
+#[test]
 fn launch_agents_are_not_orphans() {
     let procs = [p(700, 1, "pnpm", "200M").args("pnpm start")];
     assert!(ids(&snap_from(&procs)).contains(&"orphan:700".to_string()));
@@ -585,6 +599,34 @@ fn read_small_rejects_big_and_non_regular() {
     assert_eq!(read_small(&dir, 100), None);
     assert_eq!(read_tail(&dir, 100), None);
     std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn read_tail_stays_within_bytes_while_file_grows() {
+    use std::io::Write;
+    use std::sync::atomic::{AtomicBool, Ordering};
+    let dir = std::env::temp_dir().join(format!("ram-tui-grow-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("t.jsonl");
+    std::fs::write(&path, "x".repeat(4096)).unwrap();
+    let done = AtomicBool::new(false);
+    let longest = std::thread::scope(|s| {
+        s.spawn(|| {
+            let mut f = std::fs::OpenOptions::new().append(true).open(&path).unwrap();
+            // 有上限，不會寫滿磁碟
+            for _ in 0..200_000 {
+                if done.load(Ordering::Relaxed) {
+                    break;
+                }
+                f.write_all(&[b'x'; 64]).unwrap();
+            }
+        });
+        let longest = (0..2000).filter_map(|_| read_tail(&path, 1024)).map(|t| t.len()).max();
+        done.store(true, Ordering::Relaxed);
+        longest
+    });
+    std::fs::remove_dir_all(&dir).unwrap();
+    assert_eq!(longest, Some(1024));
 }
 
 #[test]

@@ -19,10 +19,12 @@ pub use platform::identify;
 pub type Identities = std::collections::HashMap<Pid, (String, i64, Option<u64>)>;
 
 use std::collections::HashMap;
-use std::io::Read;
+use std::fs::File;
+use std::io::{ErrorKind, Read};
+use std::os::fd::{AsRawFd, OwnedFd};
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
-use std::sync::{Mutex, mpsc};
+use std::process::{Command, ExitStatus, Stdio};
+use std::sync::Mutex;
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -59,48 +61,98 @@ struct Output {
     stderr: String,
 }
 
-/// 在另一條 thread 讀到 EOF，讀完送回來
-fn read_all(mut r: impl Read + Send + 'static) -> mpsc::Receiver<Vec<u8>> {
-    let (tx, rx) = mpsc::channel();
-    thread::spawn(move || {
-        let mut buf = Vec::new();
-        let _ = r.read_to_end(&mut buf);
-        let _ = tx.send(buf);
-    });
-    rx
+/// 一條讀指令輸出的 pipe。讀到 EOF 就關掉
+struct Pipe {
+    file: Option<File>,
+    buf: Vec<u8>,
 }
 
-/// 跑一個指令，超過 timeout 就砍掉。輸出也要在期限內讀完：指令自己結束了，
-/// 但它留下的背景行程還握著 stdout／stderr 時，EOF 不會來。
+impl Pipe {
+    fn new(fd: OwnedFd) -> std::io::Result<Pipe> {
+        // SAFETY: fd 是我們自己的、還開著；這兩個 fcntl 只讀寫它的旗標
+        let ok = unsafe {
+            let flags = libc::fcntl(fd.as_raw_fd(), libc::F_GETFL);
+            flags >= 0 && libc::fcntl(fd.as_raw_fd(), libc::F_SETFL, flags | libc::O_NONBLOCK) >= 0
+        };
+        if !ok {
+            return Err(std::io::Error::last_os_error());
+        }
+        Ok(Pipe { file: Some(File::from(fd)), buf: Vec::new() })
+    }
+
+    /// 讀一塊現在就有的資料，不等。有讀到東西回 true
+    fn read_ready(&mut self) -> bool {
+        let Some(f) = &mut self.file else { return false };
+        let mut chunk = [0; 64 * 1024];
+        match f.read(&mut chunk) {
+            Ok(n) if n > 0 => {
+                self.buf.extend_from_slice(&chunk[..n]);
+                true
+            }
+            Err(e) if matches!(e.kind(), ErrorKind::WouldBlock | ErrorKind::Interrupted) => false,
+            _ => {
+                self.file = None;
+                false
+            }
+        }
+    }
+
+    fn text(&self) -> String {
+        String::from_utf8_lossy(&self.buf).into_owned()
+    }
+}
+
+/// 等到任何一條 pipe 有動靜，最多 10 ms
+fn wait_ready(pipes: &[Pipe; 2]) {
+    // fd 是 -1 的 poll 會略過
+    let mut fds = pipes.each_ref().map(|p| libc::pollfd { fd: p.file.as_ref().map_or(-1, |f| f.as_raw_fd()), events: libc::POLLIN, revents: 0 });
+    // SAFETY: fds 是有效的陣列，長度相符
+    unsafe { libc::poll(fds.as_mut_ptr(), fds.len() as libc::nfds_t, 10) };
+}
+
+/// 指令結束後，還有別的行程握著它的輸出時，再等多久
+const PIPE_GRACE: Duration = Duration::from_millis(300);
+
+/// 跑一個指令，超過 timeout 就砍掉。指令自己結束了、但它留下的背景行程還握著 stdout／stderr 時 EOF 不會來：
+/// 指令寫的東西這時都已經在 pipe 裡，讀完就回去，不等那個背景行程。
 fn run(cmd: &str, args: &[&str], timeout: Duration) -> Result<Output, String> {
+    let fail = |e: std::io::Error| format!("{cmd}：{e}");
     let mut child = Command::new(cmd)
         .args(args)
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
-        .map_err(|e| format!("{cmd}：{e}"))?;
-    let out = read_all(child.stdout.take().expect("piped"));
-    let err = read_all(child.stderr.take().expect("piped"));
+        .map_err(fail)?;
     let deadline = Instant::now() + timeout;
-    let late = || format!("{cmd} 超過 {} 秒沒結束", timeout.as_secs());
-    let status = loop {
-        match child.try_wait() {
-            Ok(Some(s)) => break s,
-            Ok(None) if Instant::now() >= deadline => {
+    let mut pipes = [
+        Pipe::new(child.stdout.take().expect("piped").into()).map_err(fail)?,
+        Pipe::new(child.stderr.take().expect("piped").into()).map_err(fail)?,
+    ];
+    let mut exited = None;
+    loop {
+        // 兩條都要讀，不能短路
+        let got = pipes.iter_mut().fold(false, |got, p| p.read_ready() | got);
+        if let Some((status, at)) = exited {
+            let closed = pipes.iter().all(|p| p.file.is_none());
+            if closed || (!got && Instant::now() >= deadline.min(at + PIPE_GRACE)) {
+                let status: ExitStatus = status;
+                return Ok(Output { ok: status.success(), stdout: pipes[0].text(), stderr: pipes[1].text() });
+            }
+        } else if let Some(status) = child.try_wait().map_err(fail)? {
+            // 結束前寫的可能還沒讀到，再讀一輪
+            exited = Some((status, Instant::now()));
+            continue;
+        }
+        if Instant::now() >= deadline && (exited.is_none() || got) {
+            if exited.is_none() {
                 let _ = child.kill();
                 let _ = child.wait();
-                return Err(late());
             }
-            Ok(None) => thread::sleep(Duration::from_millis(10)),
-            Err(e) => return Err(format!("{cmd}：{e}")),
+            return Err(format!("{cmd} 超過 {} 秒沒結束", timeout.as_secs()));
         }
-    };
-    let text = |rx: mpsc::Receiver<Vec<u8>>| {
-        let buf = rx.recv_timeout(deadline.saturating_duration_since(Instant::now())).map_err(|_| late())?;
-        Ok::<_, String>(String::from_utf8_lossy(&buf).into_owned())
-    };
-    Ok(Output { ok: status.success(), stdout: text(out)?, stderr: text(err)? })
+        wait_ready(&pipes);
+    }
 }
 
 /// 跑一個指令，非零結束碼算失敗
@@ -227,9 +279,16 @@ fn db_fingerprint(db: &Path) -> Fingerprint {
         .collect()
 }
 
-/// 每個存取紀錄最後修改的時間，一行一個；不是一般檔案的印 `-`。
+/// nginx 正開著的存取紀錄最後修改的時間，一行一個；不是一般檔案的印 `-`。
 /// 官方 nginx image 的 access.log 連到 /dev/stdout：它的時間不代表最後存取。
-const ACCESS_TIMES: &str = r#"for f in /var/log/nginx/*access*.log; do if [ -f "$f" ]; then stat -L -c %Y "$f"; else echo -; fi; done"#;
+/// 沒有行程開著的不算：設定直接寫 /dev/stdout 時，目錄裡可能留著以前的紀錄檔。
+const ACCESS_TIMES: &str = r#"for f in /var/log/nginx/*access*.log; do
+  if [ ! -f "$f" ]; then echo -; continue; fi
+  for d in /proc/[0-9]*/fd/*; do
+    if [ "$d" -ef "$f" ]; then stat -L -c %Y "$f"; break; fi
+  done
+done 2>/dev/null
+exit 0"#;
 
 fn read_colima(config: &Config) -> ColimaInfo {
     // 沒裝 colima／docker、VM 正在開關：當作量不到，不判定。
@@ -243,15 +302,16 @@ fn read_colima(config: &Config) -> ColimaInfo {
         // 指定 context：使用者目前的 context（或 DOCKER_HOST）可能是別台機器
         let context = colima_context(&profile);
         let names = sh("docker", &["--context", &context, "ps", "--format", "{{.Names}}"], secs(5))?;
-        let Some(nginx) = names.split('\n').find(|n| config.colima_access_container.is_match(n)) else {
-            return Ok(ColimaInfo { running: true, ..Default::default() });
-        };
-        let out = sh("docker", &["--context", &context, "exec", nginx, "sh", "-c", ACCESS_TIMES], secs(5))?;
-        Ok(ColimaInfo {
-            running: true,
-            nginx_container: Some(nginx.to_string()),
-            last_access_ms: parse_access_times(&out),
-        })
+        // 有好幾個時取最近的一次；任何一個不知道，就不知道 colima 有沒有人在用
+        let mut last: Option<(i64, &str)> = None;
+        for name in names.lines().filter(|n| config.colima_access_container.is_match(n)) {
+            let out = sh("docker", &["--context", &context, "exec", name, "sh", "-c", ACCESS_TIMES], secs(5));
+            let Some(at) = out.ok().and_then(|t| parse_access_times(&t)) else {
+                return Ok(ColimaInfo { running: true, nginx_container: Some(name.to_string()), last_access_ms: None });
+            };
+            last = last.max(Some((at, name)));
+        }
+        Ok(ColimaInfo { running: true, nginx_container: last.map(|(_, n)| n.to_string()), last_access_ms: last.map(|(at, _)| at) })
     };
     try_read().unwrap_or_default()
 }

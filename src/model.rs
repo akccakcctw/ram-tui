@@ -241,6 +241,14 @@ fn depth_below(pid: Pid, root: Pid, procs: &ProcTable) -> usize {
     seen.len()
 }
 
+/// 一棵樹裡有好幾個 session 檔時，整棵樹的 (status, updated_at)：任何一個正在跑就是 busy，
+/// 時間取最新的；有任何一個不知道時間就是不知道，不判定閒置
+fn merge_activity(status: Option<String>, updated_at: Option<f64>, metas: &[&SessionMeta]) -> (Option<String>, Option<f64>) {
+    let busy = metas.iter().any(|m| m.status.as_deref() == Some("busy"));
+    let latest = metas.iter().try_fold(updated_at, |a, m| Some(Some(a?.max(m.updated_at?)))).flatten();
+    (if busy { Some("busy".into()) } else { status }, latest)
+}
+
 fn sum(values: impl Iterator<Item = f64>) -> f64 {
     values.fold(0.0, |a, b| a + b)
 }
@@ -317,15 +325,17 @@ pub fn build_snapshot(input: &RawInput, config: &Config) -> Snapshot {
         .iter()
         .map(|(root_pid, list)| {
             let (root, agent, daemon) = session_root(root_pid);
+            let metas: Vec<&SessionMeta> = list.iter().filter_map(|p| meta_by_pid.get(&p.pid).copied()).collect();
             let (meta, title) = match agent {
                 AgentKind::Claude => {
                     // 背景 session 的 json 記的是子行程那個 claude 的 pid，所以整棵樹都找一遍。
-                    // 取離根最近的：裡面再開的 claude 也有自己的檔，不能蓋過外層的。
-                    let meta = list
-                        .iter()
-                        .filter_map(|p| meta_by_pid.get(&p.pid))
-                        .min_by_key(|m| depth_below(m.pid, *root_pid, &procs))
-                        .map(|m| (*m).clone());
+                    // 是哪個 session 看離根最近的：裡面再開的 claude 也有自己的檔，不能蓋過外層的。
+                    let meta = metas.iter().min_by_key(|m| depth_below(m.pid, *root_pid, &procs)).map(|m| {
+                        let (status, updated_at) = merge_activity(m.status.clone(), m.updated_at, &metas);
+                        // 終端機裡的 claude 自己沒有檔：找到的是裡面另外開的，外層多久沒動不知道
+                        let own = root.tty == "??" || m.pid == *root_pid;
+                        SessionMeta { status, updated_at: updated_at.filter(|_| own), ..(*m).clone() }
+                    });
                     let title = meta.as_ref().and_then(|m| m.session_id.as_ref()).and_then(|id| input.titles.get(id).cloned());
                     (meta, title)
                 }
@@ -333,20 +343,14 @@ pub fn build_snapshot(input: &RawInput, config: &Config) -> Snapshot {
                 _ => match matched.get(root_pid) {
                     Some(t) => {
                         // 底下巢狀的 Claude session 正在跑、或比 thread 更新：整棵樹以它為準，免得外層被判閒置
-                        let nested: Vec<&SessionMeta> = list.iter().filter_map(|p| meta_by_pid.get(&p.pid).copied()).collect();
-                        let status = if nested.iter().any(|m| m.status.as_deref() == Some("busy")) {
-                            Some("busy".to_string())
-                        } else {
-                            t.status.clone()
-                        };
-                        let updated_at = nested.iter().filter_map(|m| m.updated_at).fold(t.updated_at, f64::max);
+                        let (status, updated_at) = merge_activity(t.status.clone(), Some(t.updated_at), &metas);
                         (
                             Some(SessionMeta {
                                 pid: *root_pid,
                                 session_id: Some(t.id.clone()),
                                 cwd: input.cwds.get(root_pid).cloned(),
                                 status,
-                                updated_at: Some(updated_at),
+                                updated_at,
                                 name: None,
                                 transcript: t.transcript.clone(),
                             }),

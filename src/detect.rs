@@ -80,7 +80,8 @@ pub fn detect_idle_sessions(sessions: &[AgentSession], now: i64, config: &Config
 /// systemd --user 底下，啟動器 double-fork 的 GUI app 上層還會是 pid 1。寧可漏列不要誤列：KDE konsole 裡的
 /// shell 也在 app-*.scope，從 konsole 留下的孤兒因此會漏列，這是刻意的取捨。
 /// 多半是某個 session 起的腳本，session 結束了它還在跑。
-/// agent session 本身（背景 session 的 pty host、Codex app-server 也是 ppid = 1）不算；
+/// agent session 本身（背景 session 的 pty host、Codex app-server 也是 ppid = 1）不算；底下有 agent session 的也不算：
+/// 那是啟動它的腳本，結束整棵樹會連 session 一起結束。
 /// 刻意常駐的服務（launchd 的 LaunchAgent、systemd 的 service，例如用 `pnpm start` 常駐的）也不算。
 pub fn detect_orphans(
     procs: &ProcTable,
@@ -108,6 +109,9 @@ pub fn detect_orphans(
         }
         let mut pids = vec![p.pid];
         pids.extend(descendants(p.pid, children));
+        if pids.iter().any(|pid| roots.root_of(*pid).is_some()) {
+            continue;
+        }
         let mem = mem_of(&pids, procs);
         if mem < config.orphan_min_mb {
             continue;
